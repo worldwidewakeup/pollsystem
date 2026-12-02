@@ -10,8 +10,18 @@
       "jdkDistro": "tem",
       "installGradle": false
     },
-    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    // Claude Code, the way codehutch has it (2026-12-02): the official feature
+    // installs the current version on every rebuild, so the container's copy
+    // keeps up with the host's and `claude -c` here resumes the host's
+    // conversations (a copy npm-installed once at create time fell behind).
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
   },
+  "overrideFeatureInstallOrder": [
+    "ghcr.io/devcontainers/features/java",
+    "ghcr.io/devcontainers/features/node",
+    "ghcr.io/anthropics/devcontainer-features/claude-code"
+  ],
 
   // Mount the repo at the SAME absolute path it has on the host. This is the key
   // to Docker-outside-of-Docker: `docker compose` bind-mounts (e.g. ./frontend)
@@ -23,10 +33,15 @@
   "workspaceFolder": "${localWorkspaceFolder}",
 
   "mounts": [
-    // Global Claude Code history + auth (the per-project .claude rides along in
-    // the repo). Shared with the host, so history stays continuous both ways.
+    // Claude Code's login (.credentials.json), settings, memory and session
+    // history, shared with the host so `claude -c` continues the same
+    // conversations on either side (the per-project .claude rides along in the
+    // repo). ~/.claude.json is NOT mounted (2026-12-02, as in codehutch): a
+    // single-file bind mount goes stale as soon as Claude Code saves that file
+    // (it writes a new file and renames it over the old one), leaving the
+    // container on an old, disconnected copy. In here it's the container's
+    // own; the first `claude` after a rebuild may ask for a theme once.
     "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind",
-    "source=${localEnv:HOME}/.claude.json,target=/home/vscode/.claude.json,type=bind",
     // Fly.io auth (for `BuildAndDeploy.bash test`), shared with the host like
     // ~/.claude. Requires ~/.fly to exist on the host (it does if you use flyctl).
     "source=${localEnv:HOME}/.fly,target=/home/vscode/.fly,type=bind",
@@ -59,9 +74,8 @@
     "TESTCONTAINERS_RYUK_DISABLED": "true"
   },
 
-  // Install Claude Code in the container (runs in the integrated terminal; uses
-  // the mounted ~/.claude for auth + history).
-  "postCreateCommand": "npm install -g @anthropic-ai/claude-code",
+  // Claude Code comes from its feature above (current version on each rebuild),
+  // not a one-off npm install here.
 
   // Native docker-ce's socket can come up root:root inside the container, so
   // --group-add alone isn't enough. Set the mounted socket's group to the host

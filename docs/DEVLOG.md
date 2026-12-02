@@ -61,6 +61,49 @@ logged.
 
 ---
 
+## 2026-12-02 — Dev container: `claude -c` resumes the host's conversations
+
+**Requested:**
+
+> Here's what you told me to tell you once I started this shell: "Start
+> claude in ~/Dev/Projects/pollsystem from an Ubuntu terminal and ask me to
+> set up the dev container for claude -c, the way codehutch has it. After
+> one rebuild, claude -c inside the container will pick up that same
+> conversation."
+
+**Found:**
+
+- pollsystem's dev container already mounted the repo at the same path and
+  shared `~/.claude`, as codehutch's does. This conversation's history
+  (`54d80bcf…`) is in that shared folder, written from inside the container
+  until it was stopped.
+- Two differences from codehutch remained:
+  - **Claude Code was npm-installed once** at create time, so the
+    container's copy dated from Nov 4. The host now runs 2.1.334.
+  - **`~/.claude.json` was bind-mounted as a single file.** That goes stale
+    after Claude Code's first save, which writes a new file and renames it
+    over the old one.
+
+**Changed (`.devcontainer/devcontainer.json`):**
+
+- **Claude Code** now comes from
+  `ghcr.io/anthropics/devcontainer-features/claude-code:1`, the current
+  version on every rebuild, installed after Java and Node. The npm
+  `postCreateCommand` is gone.
+- **The `~/.claude.json` mount is removed.** The login
+  (`.credentials.json`), settings, memory and history stay shared through
+  the `~/.claude` mount. The first `claude` after a rebuild may ask for a
+  theme once.
+- Everything else (Docker socket, Fly login, ports, Java/Node, memory
+  limits) is unchanged.
+
+**Verified:** the config parses (JSONC). The rebuild and `claude -c` in the
+container are the user's next step.
+
+**Commit:** `57c1efb`
+
+---
+
 ## 2026-11-22 — To-do: waiting on the lawyer for the LLC's structure
 
 **Requested:**

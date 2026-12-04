@@ -962,5 +962,23 @@
     "all": "Todos",
     "none": "Ninguno",
     "count": "{n} seleccionados"
+  },
+  "respondentMap": {
+    "link": "Mapa de dónde viven quienes respondieron",
+    "title": "Dónde viven quienes respondieron",
+    "backToResults": "Volver a los resultados",
+    "intro": "Cada burbuja indica cuántas personas respondieron desde ese estado, o desde ese condado al acercarse a un estado. Cuanto más grande la burbuja, más respuestas. Solo muestra cantidades, nunca cómo respondió nadie.",
+    "pickGroup": "Marca al menos uno de los dos grupos.",
+    "hidden": "Aún no hay resultados, así que tampoco hay mapa.",
+    "suppressed": "Hay menos de {n} personas en este grupo, así que no se muestra.",
+    "wholeCountry": "Todo el país",
+    "backToCountry": "Volver a todo el país",
+    "clickState": "Haz clic en un estado para ver sus condados.",
+    "total": "{n} personas en esta vista.",
+    "zoomedRest": "{n} más en {state} viven en condados con menos de {min} respuestas, así que solo cuentan en la burbuja del estado.",
+    "notShown": "{n} más viven en lugares con muy pocas respuestas para mostrarse, o no han dado un código postal.",
+    "privacyNote": "Por privacidad, un condado o estado con menos de {n} respuestas no se muestra por separado.",
+    "liveNote": "Cifras en vivo (super): se muestran todos los lugares, por pocas que sean.",
+    "loadFailed": "No se pudo cargar el mapa"
   }
 }

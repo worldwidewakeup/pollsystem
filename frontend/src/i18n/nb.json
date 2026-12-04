@@ -1015,5 +1015,23 @@
     "all": "Alle",
     "none": "Ingen",
     "count": "{n} valgt"
+  },
+  "respondentMap": {
+    "link": "Kart over hvor deltakerne bor",
+    "title": "Hvor deltakerne bor",
+    "backToResults": "Tilbake til resultatene",
+    "intro": "Hver boble viser hvor mange som svarte fra den delstaten, eller fra det countyet når du zoomer inn på en delstat. Jo større boble, jo flere svar. Bare antall vises, aldri hvordan noen svarte.",
+    "pickGroup": "Kryss av minst én av de to gruppene.",
+    "hidden": "Det er ingen resultater ennå, så det er heller ikke noe kart.",
+    "suppressed": "Denne gruppen har færre enn {n} personer, så den vises ikke.",
+    "wholeCountry": "Hele landet",
+    "backToCountry": "Tilbake til hele landet",
+    "clickState": "Klikk på en delstat for å se countyene.",
+    "total": "{n} deltakere i denne visningen.",
+    "zoomedRest": "{n} til i {state} bor i countyer med færre enn {min} deltakere, så de telles bare i delstatens boble.",
+    "notShown": "{n} til bor på steder med for få deltakere til å vises, eller har ikke oppgitt postnummer.",
+    "privacyNote": "Av personvernhensyn vises ikke et county eller en delstat med færre enn {n} deltakere for seg.",
+    "liveNote": "Sanntidstall (super): alle steder vises.",
+    "loadFailed": "Kunne ikke laste kartet"
   }
 }

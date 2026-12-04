@@ -4,7 +4,7 @@ title: Privacy Policy
 
 # Privacy Policy
 
-**Effective date:** November 4, 2026
+**Effective date:** December 4, 2026
 
 This policy explains what World Wide Wakeup, LLC ("we", "us") collects when you
 use BallotBox at ballotbox.us.com ("the service"), why, and who can see it.
@@ -40,6 +40,8 @@ small items for the service to work:
   answer polls.
 - To match you with polls for your area: your zipcode places you inside or
   outside a poll's area.
+- To show where a poll's respondents live: your zipcode's county and state are
+  counted on the poll's respondents map (below).
 - To keep results private and trustworthy (below).
 - To prevent abuse, for example by limiting how often sign-in links can be
   requested.
@@ -55,6 +57,12 @@ We don't sell your information.
   Results update in steps of that size. A narrowed group (one area, or the
   people inside or outside a poll's area) is never shown on its own when
   smaller than **4**, whatever the minimum.
+- **Where respondents live:** each poll's results link to a map of **how
+  many** respondents live in each state and county. It shows counts only, never
+  how anyone answered, and never your zipcode. A county or state with fewer
+  than **4** respondents isn't shown on its own: it's counted only in its
+  state, or not at all. The numbers are also never arranged so that a smaller
+  group could be worked out by subtraction.
 - **Public comments** are shown without your name, under the same rules.
   Comments are private unless you make them public.
 - **Poll creators** see combined results and a report about their own polls:

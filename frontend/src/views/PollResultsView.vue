@@ -430,8 +430,16 @@ function purviewCount(n: number | null): string {
       <p v-if="data" class="mb-4 text-sm text-slate-600" data-test="purview-area">
         {{ $t('results.purviewArea', { area: purviewArea }) }}
       </p>
-      <p v-if="stateMap" class="-mt-3 mb-4 text-sm">
+      <p v-if="stateMap" class="-mt-3 mb-1 text-sm">
         <router-link :to="`/maps/${stateMap.code}?year=${stateMap.year}`" class="underline" data-test="state-map-link">{{ $t('stateMap.link', { state: stateMap.name }) }}</router-link>
+      </p>
+      <!-- Where respondents live (2026-12-04), with the two purview checkboxes as they are now. -->
+      <p v-if="data" class="mb-4 text-sm" :class="stateMap ? '' : '-mt-3'">
+        <router-link
+          :to="{ path: `/polls/${type}/${id}/results/map`, query: { within: withinPurview ? '1' : '0', outside: outsidePurview ? '1' : '0' } }"
+          class="underline"
+          data-test="respondent-map-link"
+        >{{ $t('respondentMap.link') }}</router-link>
       </p>
       <h1 v-else class="mb-4 text-2xl font-semibold text-slate-800">{{ $t('results.heading') }}</h1>
 

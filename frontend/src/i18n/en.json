@@ -1289,5 +1289,23 @@
     "all": "All",
     "none": "None",
     "count": "{n} selected"
+  },
+  "respondentMap": {
+    "link": "Map of where respondents live",
+    "title": "Where respondents live",
+    "backToResults": "Back to the results",
+    "intro": "Each bubble is how many people responded from that state, or from that county when you zoom into a state. The bigger the bubble, the more respondents. It shows counts only, never how anyone answered.",
+    "pickGroup": "Tick at least one of the two groups.",
+    "hidden": "There are no results yet, so there's no map either.",
+    "suppressed": "Fewer than {n} people are in this group, so it isn't shown.",
+    "wholeCountry": "The whole country",
+    "backToCountry": "Back to the whole country",
+    "clickState": "Click a state to see its counties.",
+    "total": "{n} respondents in this view.",
+    "zoomedRest": "{n} more in {state} live in counties with fewer than {min} respondents, so they're counted only in the state's bubble.",
+    "notShown": "{n} more live in places with too few respondents to show, or haven't given a zipcode.",
+    "privacyNote": "For privacy, a county or state with fewer than {n} respondents isn't shown on its own.",
+    "liveNote": "Live counts (super): every place is shown, however few.",
+    "loadFailed": "Couldn't load the map"
   }
 }

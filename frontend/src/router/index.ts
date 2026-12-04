@@ -40,6 +40,12 @@ const routes: RouteRecordRaw[] = [
     name: 'PollResults',
     component: () => import('@/views/PollResultsView.vue')
   },
+  // Where a poll's respondents live (public, like results; 2026-12-04), linked from every results page.
+  {
+    path: '/polls/:type/:id/results/map',
+    name: 'RespondentMap',
+    component: () => import('@/views/RespondentMapView.vue')
+  },
   // A state's district map (public, like results), linked from its midterm results pages.
   {
     path: '/maps/:state',

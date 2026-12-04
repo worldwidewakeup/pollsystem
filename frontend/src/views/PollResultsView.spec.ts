@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { mount, flushPromises } from '@vue/test-utils'
+import { mount, flushPromises, RouterLinkStub } from '@vue/test-utils'
 import axios from 'axios'
 import PollResultsView from './PollResultsView.vue'
 
@@ -70,6 +70,20 @@ describe('PollResultsView: small-poll privacy', () => {
     const withheld = await mountWith(measure({ purviewCounts: { inside: null, outside: null } }))
     expect(withheld.find('[data-test="within-count"]').text()).toBe('(fewer than 10)')
     expect(withheld.find('[data-test="outside-count"]').text()).toBe('(fewer than 10)')
+  })
+})
+
+describe('PollResultsView: the respondents map link (2026-12-04)', () => {
+  it('links every poll to its map, carrying the two purview checkboxes', async () => {
+    vi.mocked(axios.get).mockImplementation(async (url: string) => ({ data: url.includes('/results') ? measure() : [] }))
+    const w = mount(PollResultsView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+    const link = () => w.find('[data-test="respondent-map-link"]').findComponent(RouterLinkStub)
+    expect(link().props('to')).toEqual({ path: '/polls/ballot-measure/97/results/map', query: { within: '1', outside: '1' } })
+    const boxes = w.findAll('input[type="checkbox"]')
+    await boxes[1].setValue(false)          // "outside the poll's purview" off
+    await flushPromises()
+    expect(link().props('to')).toEqual({ path: '/polls/ballot-measure/97/results/map', query: { within: '1', outside: '0' } })
   })
 })
 

@@ -1015,5 +1015,23 @@
     "all": "Tous",
     "none": "Aucun",
     "count": "{n} sélectionnés"
+  },
+  "respondentMap": {
+    "link": "Carte des lieux de résidence des répondants",
+    "title": "Où vivent les répondants",
+    "backToResults": "Retour aux résultats",
+    "intro": "Chaque bulle indique combien de personnes ont répondu depuis cet État, ou depuis ce comté quand on zoome sur un État. Plus la bulle est grande, plus il y a de réponses. Seuls les nombres sont montrés, jamais les réponses.",
+    "pickGroup": "Cochez au moins un des deux groupes.",
+    "hidden": "Pas encore de résultats, donc pas de carte non plus.",
+    "suppressed": "Ce groupe compte moins de {n} personnes, il n'est donc pas affiché.",
+    "wholeCountry": "Tout le pays",
+    "backToCountry": "Revenir à tout le pays",
+    "clickState": "Cliquez sur un État pour voir ses comtés.",
+    "total": "{n} répondants dans cette vue.",
+    "zoomedRest": "{n} autres en {state} vivent dans des comtés de moins de {min} répondants : ils ne comptent que dans la bulle de l'État.",
+    "notShown": "{n} autres vivent dans des lieux trop peu représentés pour être montrés, ou n'ont pas donné de code postal.",
+    "privacyNote": "Par respect de la vie privée, un comté ou un État de moins de {n} répondants n'est pas affiché seul.",
+    "liveNote": "Chiffres en direct (super) : tous les lieux sont affichés.",
+    "loadFailed": "Impossible de charger la carte"
   }
 }

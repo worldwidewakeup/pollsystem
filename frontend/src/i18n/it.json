@@ -962,5 +962,23 @@
     "all": "Tutti",
     "none": "Nessuno",
     "count": "{n} selezionati"
+  },
+  "respondentMap": {
+    "link": "Mappa di dove vivono i partecipanti",
+    "title": "Dove vivono i partecipanti",
+    "backToResults": "Torna ai risultati",
+    "intro": "Ogni bolla indica quante persone hanno risposto da quello Stato, o da quella contea ingrandendo uno Stato. Più grande la bolla, più risposte. Mostra solo i numeri, mai come ha risposto qualcuno.",
+    "pickGroup": "Seleziona almeno uno dei due gruppi.",
+    "hidden": "Non ci sono ancora risultati, quindi nemmeno la mappa.",
+    "suppressed": "Questo gruppo ha meno di {n} persone, quindi non viene mostrato.",
+    "wholeCountry": "Tutto il paese",
+    "backToCountry": "Torna a tutto il paese",
+    "clickState": "Fai clic su uno Stato per vederne le contee.",
+    "total": "{n} partecipanti in questa vista.",
+    "zoomedRest": "Altri {n} in {state} vivono in contee con meno di {min} partecipanti, quindi contano solo nella bolla dello Stato.",
+    "notShown": "Altri {n} vivono in luoghi con troppo pochi partecipanti per essere mostrati, o non hanno indicato un CAP.",
+    "privacyNote": "Per la privacy, una contea o uno Stato con meno di {n} partecipanti non viene mostrato da solo.",
+    "liveNote": "Dati in tempo reale (super): tutti i luoghi sono mostrati.",
+    "loadFailed": "Impossibile caricare la mappa"
   }
 }

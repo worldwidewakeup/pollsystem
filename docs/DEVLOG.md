@@ -61,6 +61,89 @@ logged.
 
 ---
 
+## 2026-12-04 — Results: a map of where each poll's respondents live
+
+**Requested:**
+
+> For results pages like this page:
+> https://ballotbox.us.com/polls/election/3/results, can we add a link
+> directly underneath the "Washington district map" link that brings up the
+> same map as the districts map that shows locations of respondents by
+> zipcode and represents the responses with a bubble and the more the number
+> of responses the larger the bubble. That scenario is scenario One and is
+> the scenario when only the checkbox for "Show responses from within the
+> poll's purview" is checked. If both checkmarks are checked then the map
+> would be a map of the US with bubbles mostly in Washington and a few in
+> other states. That'd be scenario Two. The last scenario is when only the
+> "Show responses from outside the poll's purview" checkbox is checked in
+> which case the map of the US would highlight states with responses and
+> bubbles that list total from state and if zoomed in then it would break
+> it down to the zipcode level. Does this sound reasonable?
+
+> a) fold them into the county or state b) county bubbles c) All polls d)
+> Counts only
+
+**Decided:**
+
+- One map whose detail follows the zoom: state bubbles on the US, county
+  bubbles inside a state. The checkboxes pick which respondents count.
+- Places under the results' group minimum (4) fold into the county or state.
+- County bubbles, not zipcodes.
+- All polls get the map.
+- Counts only, never answers.
+
+**Changed:**
+
+- **Backend:** `GET …/{id}/results/map?withinPurview=&outsidePurview=` in
+  the new `RespondentMap.kt`. It builds on `ResultsAccess`, the results'
+  own answers, filters, minimum and hidden/suppressed states, so it never
+  shows more than the results page.
+- **The folding rule (`RespondentMapFold`):**
+  - a county under the minimum folds into its state;
+  - a state under it folds into "not shown", with anyone who has no
+    zipcode;
+  - no working backwards: a remainder of 1–3 folds the smallest shown
+    county or state too;
+  - supers see every place raw, as with live results.
+- **V50:** FIPS codes for states (51) and all 3,143 counties, from the
+  Census code list V8 seeded from. It uses V8's suffix rule, checking
+  " City and Borough" first.
+- **Frontend:**
+  - the new `RespondentMapView` at `/polls/:type/:id/results/map`: the
+    us-atlas map (public-domain Census boundaries, with Alaska and Hawaii
+    inset), drawn with `d3-geo` and `topojson-client`;
+  - bubble area grows with the count;
+  - click a state to zoom to its counties;
+  - "within" only opens zoomed into the poll's state;
+  - notes say what was folded and why;
+  - a link on every results page, under the district-map link, carrying
+    the checkboxes;
+  - 9 languages.
+- **Privacy Policy:** the zipcode use and a "Where respondents live"
+  paragraph (counts only, the minimum, no subtraction). Effective date
+  December 4, 2026.
+
+**Verified:**
+
+- `RespondentMapFoldTest` (3) and `RespondentMapTest` (2) pass.
+  - With 5 LA, 4 SF, 1 San Diego and 4 Whatcom voters, the public view
+    shows California 10 with only LA, because SF is folded so San Diego's 1
+    can't be worked out. Washington shows Whatcom 4.
+  - Outside only → WA; within only → CA; a super sees all three CA counties.
+  - One voter: suppressed, with no bubble.
+- V50 dry-run, then applied on local: every county has a code. Spot checks:
+  Whatcom 53073, Richmond city 51760, Richmond County 51159, Juneau 02110.
+- vue-tsc clean; frontend 219 pass, including the new link test.
+- Headless Chrome on local, WA-2 (5 respondents, all in Whatcom):
+  - the results page links to `…/results/map?within=1&outside=1`;
+  - the US view shows Washington's bubble (5), with the coasts, Alaska and
+    Hawaii;
+  - zooming in shows the county lines and Whatcom's bubble.
+
+**Commit:** `4778059`
+
+---
+
 ## 2026-12-02 — Dev container: `claude -c` resumes the host's conversations
 
 **Requested:**

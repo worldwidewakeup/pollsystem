@@ -61,6 +61,37 @@ logged.
 
 ---
 
+## 2026-12-05 — Sign-in code: a pasted code keeps all 6 digits
+
+**Requested:**
+
+> The app used to be able to parse a sign in code of 3 digits followed by a
+> space followed by 3 digits but now when that's pasted into the code textbox
+> only 3 digits a space and 2 digits get pasted. Can we fix that to the way it
+> was before?
+
+**Found:** the code box (`SignInCodeForm.vue`) has had `maxlength="7"`
+since it was added (`73a712e`): exactly "123 456". The email shows the code
+on an indented line, so copying the line brings leading spaces (or a line
+break, or non-breaking spaces) along. The browser cut the paste at 7
+characters, so it lost its last digit. The server already keeps only the
+digits (`MagicLinkService.redeemCode`).
+
+**Changed:** the box keeps only the digits of whatever is typed or pasted,
+up to 6, and shows them as "123 456". It no longer has a character limit.
+
+**Verified:**
+
+- New `SignInCodeForm.spec` 10 pass: plain, indented, trailing line break,
+  non-breaking spaces, no space, "Code: 123-456 (…)", partial, and a 7th
+  digit dropped; submitting sends the 6 digits shown.
+- vue-tsc clean.
+- e2e `user-signs-in-with-code-on-phone` passes.
+
+**Commit:** `1e8ed01`
+
+---
+
 ## 2026-12-05 — CI: a test still expected three poll types
 
 **Requested:**

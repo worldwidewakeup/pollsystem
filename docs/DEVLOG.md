@@ -61,6 +61,38 @@ logged.
 
 ---
 
+## 2026-12-05 — An area refusal says what the creator's access covers
+
+**Requested:**
+
+> Ok, that does sound like a better message, let's go your message
+> suggestion.
+
+**Changed:** When a poll's area is outside the creator's access, the 403
+(`CreatorGrantGuard.requireCovers`) now names what the access covers:
+
+- before: "Your creator access doesn't cover Whatcom (WA) for Referendum
+  polls" (read like a missing poll type);
+- now: "Your creator access covers Colorado. It doesn't cover Whatcom (WA)."
+- with no access of that type anywhere: "You don't have creator access for
+  Questionnaire polls in 90001."
+
+The covered list counts only grants usable for the poll's type (a Ballot
+Measure grant counts for a referendum).
+
+**Verified:**
+
+- ReferendumTest 4 (with the new message for a Colorado creator), plus
+  CreatorGrantGuard 8, AdminCreatorGrants 2, BallotMeasureService 5,
+  QuestionnaireService 6, ElectionService 6 pass.
+- Local, as demo-creator-colo, the screenshot's save (a referendum for
+  Whatcom) now returns "Your creator access covers Colorado. It doesn't cover
+  Whatcom (WA)." and leaves no draft.
+
+**Commit:** `46dcdcf`
+
+---
+
 ## 2026-12-05 — A referendum stays within the creator's access area (decision)
 
 **Requested:**

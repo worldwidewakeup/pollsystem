@@ -182,7 +182,8 @@
       "typeAny": "任意",
       "typeQuestionnaire": "问卷",
       "typeElection": "选举",
-      "typeBallotMeasure": "投票提案"
+      "typeBallotMeasure": "投票提案",
+      "typeReferendum": "公投"
     },
     "search": "搜索",
     "searching": "搜索中…",

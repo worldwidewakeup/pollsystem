@@ -264,10 +264,15 @@ class PollSearchController(
             }
         }
 
-        if (type == null || type.equals("BallotMeasure", ignoreCase = true)) {
+        // Type "BallotMeasure" is election measures only; "Referendum" only
+        // referendums (2026-12-05). Both come back as type "BallotMeasure".
+        val wantMeasures = type == null || type.equals("BallotMeasure", ignoreCase = true)
+        val wantReferendums = type == null || type.equals("Referendum", ignoreCase = true)
+        if (wantMeasures || wantReferendums) {
             val pool = ballotMeasures.findActive(now) +
                 if (includeClosed) ballotMeasures.findExpiredBallotMeasures(now) else emptyList()
             for (bm in pool) {
+                if (if (bm.isReferendum) !wantReferendums else !wantMeasures) continue
                 // Ballot measures have no candidates, so only the title can hit.
                 if (!textMatch(titleHit = titleHit(bm.title, titleQuery), candidateHit = false)) continue
                 if (!matches(bm.creator.email, creatorEmail)) continue

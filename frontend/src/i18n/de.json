@@ -182,7 +182,8 @@
       "typeAny": "Beliebig",
       "typeQuestionnaire": "Fragebogen",
       "typeElection": "Wahl",
-      "typeBallotMeasure": "Abstimmungsvorlage"
+      "typeBallotMeasure": "Abstimmungsvorlage",
+      "typeReferendum": "Volksentscheid"
     },
     "search": "Suchen",
     "searching": "Suchen…",

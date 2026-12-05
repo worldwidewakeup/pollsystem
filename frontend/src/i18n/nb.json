@@ -182,7 +182,8 @@
       "typeAny": "Alle",
       "typeQuestionnaire": "Spørreskjema",
       "typeElection": "Valg",
-      "typeBallotMeasure": "Avstemningssak"
+      "typeBallotMeasure": "Avstemningssak",
+      "typeReferendum": "Folkeavstemning"
     },
     "search": "Søk",
     "searching": "Søker…",

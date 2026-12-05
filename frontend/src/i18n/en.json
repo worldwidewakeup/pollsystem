@@ -206,6 +206,7 @@
       "typeQuestionnaire": "Questionnaire",
       "typeElection": "Election",
       "typeBallotMeasure": "Ballot Measure",
+      "typeReferendum": "Referendum",
       "excludeNationwide": "Exclude nationwide polls",
       "includeClosed": "See closed polls too"
     },

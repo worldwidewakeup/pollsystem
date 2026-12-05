@@ -70,7 +70,10 @@ class ReferendumTest : AbstractIntegrationTest() {
             .isInstanceOfSatisfying(ResponseStatusException::class.java) { assertThat(it.statusCode.value()).isEqualTo(403) }
 
         // A county search finds it; the search marks it a referendum.
-        val found = search.search(null, null, listOf(waCounty("Whatcom")), null, null, null, "BallotMeasure", false).single { it.id == r.id }
+        val found = search.search(null, null, listOf(waCounty("Whatcom")), null, null, null, "Referendum", false).single { it.id == r.id }
+        // The Type filter: "Ballot Measure" is election measures only (2026-12-05).
+        assertThat(search.search(null, null, listOf(waCounty("Whatcom")), null, null, null, "BallotMeasure", false).map { it.id }).doesNotContain(r.id)
+        assertThat(search.search(null, null, listOf(waCounty("Whatcom")), null, null, null, null, false).map { it.id }).contains(r.id)
         assertThat(found.referendum).isTrue()
         assertThat(found.electionId).isNull()
 

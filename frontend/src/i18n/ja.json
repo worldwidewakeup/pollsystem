@@ -182,7 +182,8 @@
       "typeAny": "すべて",
       "typeQuestionnaire": "アンケート",
       "typeElection": "選挙",
-      "typeBallotMeasure": "投票案件"
+      "typeBallotMeasure": "投票案件",
+      "typeReferendum": "住民投票"
     },
     "search": "検索",
     "searching": "検索中…",

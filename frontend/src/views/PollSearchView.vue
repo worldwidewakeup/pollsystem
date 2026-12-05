@@ -825,6 +825,7 @@ onMounted(() => {
           <option value="Questionnaire">{{ $t('search.filters.typeQuestionnaire') }}</option>
           <option value="Election">{{ $t('search.filters.typeElection') }}</option>
           <option value="BallotMeasure">{{ $t('search.filters.typeBallotMeasure') }}</option>
+          <option value="Referendum">{{ $t('search.filters.typeReferendum') }}</option>
         </select>
       </label>
       <label class="flex items-center gap-2 text-xs font-semibold text-slate-700">

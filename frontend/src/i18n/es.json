@@ -182,7 +182,8 @@
       "typeAny": "Cualquiera",
       "typeQuestionnaire": "Cuestionario",
       "typeElection": "Elección",
-      "typeBallotMeasure": "Medida electoral"
+      "typeBallotMeasure": "Medida electoral",
+      "typeReferendum": "Referéndum"
     },
     "search": "Buscar",
     "searching": "Buscando…",

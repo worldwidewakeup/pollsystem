@@ -118,9 +118,13 @@ class CreatorGrantGuard(
         }.distinct()
     }
 
+    // A Ballot Measure grant also covers Referendum (decided 2026-12-05): the
+    // same kind of poll, voted on by itself.
     private fun usable(g: RoleAssignment, user: User, pollType: PollType): Boolean =
         g.enabled && g.role == AccessLevel.CREATOR &&
-            (g.pollType == null || g.pollType.id == pollType.id)
+            (g.pollType == null || g.pollType.id == pollType.id ||
+                (pollType.id == org.kodewerks.pollsystem.model.BallotMeasure.REFERENDUM_TYPE_ID &&
+                    g.pollType.id == org.kodewerks.pollsystem.model.BallotMeasure.BALLOT_MEASURE_TYPE_ID))
 
     private companion object {
         val NATIONWIDE = PollPurview(

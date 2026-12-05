@@ -22,19 +22,27 @@ import java.time.LocalDate
 
 data class BallotMeasureDraftRequest(
     val pollTypeId: Long,
-    val electionId: Long,
+    /** A ballot measure's election (required); a referendum's optional "Parent Election", which copies it there. */
+    val electionId: Long? = null,
     @field:NotBlank @field:Size(max = 500) val title: String,
     @field:NotBlank val summary: String,
     val effectiveDate: LocalDate,
-    val closeDate: Instant? = null
+    val closeDate: Instant? = null,
+    /** A referendum's own area (V52): NATIONAL, STATE or COUNTY, with the states' or counties' ids. */
+    val scopeLevel: org.kodewerks.pollsystem.model.ScopeLevel? = null,
+    val regionIds: List<Long>? = null
 )
+
+/** A ballot measure copied from a referendum, as the referendum's page lists it. */
+data class MeasureCopyDto(val id: Long, val electionId: Long, val electionTitle: String, val status: PollStatus)
 
 data class BallotMeasureDto(
     val id: Long,
     val pollTypeId: Long,
     val creatorId: Long,
-    val electionId: Long,
-    val electionTitle: String,
+    /** Null for a referendum (V52). */
+    val electionId: Long?,
+    val electionTitle: String?,
     val title: String,
     val summary: String,
     val effectiveDate: LocalDate,
@@ -43,23 +51,36 @@ data class BallotMeasureDto(
     val status: PollStatus,
     val closeDate: Instant?,
     val dateCreated: Instant,
-    val lastUpdated: Instant
+    val lastUpdated: Instant,
+    /** A referendum (poll type 4): its own area, voted on by itself. */
+    val referendum: Boolean = false,
+    /** A referendum's area, for the edit form: NATIONAL, STATE or COUNTY and the ids (plus the counties' states). */
+    val scopeLevel: org.kodewerks.pollsystem.model.ScopeLevel? = null,
+    val regionIds: List<Long> = emptyList(),
+    val regionStateIds: List<Long> = emptyList(),
+    /** A copy: the referendum it came from. */
+    val copiedFromId: Long? = null,
+    val copiedFromTitle: String? = null,
+    /** A referendum: the ballot measures copied from it. */
+    val copies: List<MeasureCopyDto> = emptyList()
 ) {
     companion object {
         fun from(b: BallotMeasure) = BallotMeasureDto(
             id = b.id,
             pollTypeId = b.pollType.id,
             creatorId = b.creator.id,
-            electionId = b.election.id,
-            electionTitle = b.election.title,
+            electionId = b.election?.id,
+            electionTitle = b.election?.title,
             title = b.title,
             summary = b.summary,
             effectiveDate = b.effectiveDate,
-            zipcode = b.election.zipcode,
+            zipcode = b.election?.zipcode,
             status = b.status,
             closeDate = b.closeDate,
             dateCreated = b.dateCreated,
-            lastUpdated = b.lastUpdated
+            lastUpdated = b.lastUpdated,
+            referendum = b.isReferendum,
+            copiedFromId = b.copiedFromId
         )
     }
 }
@@ -71,8 +92,25 @@ class BallotMeasureController(
     private val measures: org.kodewerks.pollsystem.repository.BallotMeasureRepository,
     private val blocks: PollBlockService,
     private val ballotResponses: org.kodewerks.pollsystem.repository.BallotResponseRepository,
-    private val badWords: org.kodewerks.pollsystem.moderation.BadWords
+    private val badWords: org.kodewerks.pollsystem.moderation.BadWords,
+    private val purviews: PollPurviewService
 ) {
+    /** The full view of one measure: a referendum's area and copies, a copy's referendum. */
+    private fun detailed(b: BallotMeasure): BallotMeasureDto {
+        val base = BallotMeasureDto.from(b)
+        if (b.isReferendum) {
+            val rows = purviews.purviewOf(org.kodewerks.pollsystem.model.PollKind.BALLOT_MEASURE, b.id)
+            return base.copy(
+                scopeLevel = purviews.scopeLevelOf(rows),
+                regionIds = purviews.regionIdsOf(rows),
+                regionStateIds = purviews.regionStateIdsOf(rows),
+                copies = measures.findByCopiedFromId(b.id).sortedBy { it.id }.mapNotNull { c ->
+                    c.election?.let { MeasureCopyDto(c.id, it.id, it.title, c.status) }
+                }
+            )
+        }
+        return b.copiedFromId?.let { rid -> base.copy(copiedFromTitle = measures.findById(rid).map { it.title }.orElse(null)) } ?: base
+    }
 
     /**
      * An election's ballot measures. Its creator gets all of them (the edit
@@ -89,7 +127,7 @@ class BallotMeasureController(
         @RequestParam(required = false, defaultValue = "false") review: Boolean = false
     ): List<BallotMeasureDto> {
         val all = measures.findByElectionId(electionId).sortedBy { it.id }
-        if (all.isNotEmpty() && all.first().election.creator.id == principal.user.id) return all.map(BallotMeasureDto::from)
+        if (all.isNotEmpty() && all.first().election?.creator?.id == principal.user.id) return all.map(BallotMeasureDto::from)
         val now = Instant.now()
         val answered = if (review) all.filter { ballotResponses.findByUserIdAndMeasureId(principal.user.id, it.id) != null }.map { it.id }.toSet()
                        else emptySet()
@@ -109,7 +147,7 @@ class BallotMeasureController(
         // The summary is often official ballot language: the page asks, the server doesn't refuse it.
         badWords.requireClean("the title" to body.title)
         val saved = service.saveDraft(principal.user, body)
-        return ResponseEntity.status(HttpStatus.CREATED).body(BallotMeasureDto.from(saved))
+        return ResponseEntity.status(HttpStatus.CREATED).body(detailed(saved))
     }
 
     @PutMapping("/{id}")
@@ -119,7 +157,7 @@ class BallotMeasureController(
         @Valid @RequestBody body: BallotMeasureDraftRequest
     ): BallotMeasureDto {
         badWords.requireClean("the title" to body.title)
-        return BallotMeasureDto.from(service.update(id, principal.user, body))
+        return detailed(service.update(id, principal.user, body))
     }
 
     @PostMapping("/{id}/publish")
@@ -130,5 +168,15 @@ class BallotMeasureController(
     ): BallotMeasureDto = BallotMeasureDto.from(service.publish(id, principal.user, confirmed))
 
     @GetMapping("/{id}")
-    fun get(@PathVariable id: Long): BallotMeasureDto = BallotMeasureDto.from(service.get(id))
+    @org.springframework.transaction.annotation.Transactional(readOnly = true)
+    fun get(@PathVariable id: Long): BallotMeasureDto = detailed(service.get(id))
+
+    /** Copy a referendum onto one of your elections as a draft ballot measure (V52). */
+    @PostMapping("/{id}/copy-to-election")
+    fun copyToElection(
+        @AuthenticationPrincipal principal: AppUserDetails,
+        @PathVariable id: Long,
+        @RequestParam electionId: Long
+    ): ResponseEntity<BallotMeasureDto> =
+        ResponseEntity.status(HttpStatus.CREATED).body(detailed(service.copyToElection(id, electionId, principal.user)))
 }

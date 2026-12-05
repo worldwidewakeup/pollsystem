@@ -33,12 +33,16 @@ class PollPurviewService(
     private val counties: CountyRepository
 ) {
 
-    /** The purview rows governing this poll (ballot measures resolve to their election's). */
+    /**
+     * The purview rows governing this poll. A ballot measure resolves to its
+     * election's; a referendum (no election, V52) has its own.
+     */
     @Transactional(readOnly = true)
     fun purviewOf(kind: PollKind, pollId: Long): List<PollPurview> {
         if (kind == PollKind.BALLOT_MEASURE) {
-            val electionId = ballotMeasures.findById(pollId).map { it.election.id }.orElse(null)
-                ?: return emptyList()
+            val measure = ballotMeasures.findById(pollId).orElse(null) ?: return emptyList()
+            val electionId = measure.election?.id
+                ?: return purviews.findByPollTypeAndPollId(PollKind.BALLOT_MEASURE, pollId)
             return purviews.findByPollTypeAndPollId(PollKind.ELECTION, electionId)
         }
         return purviews.findByPollTypeAndPollId(kind, pollId)
@@ -97,7 +101,7 @@ class PollPurviewService(
      * QuestionnaireService.replaceDomains). Fans a {scopeLevel, regionIds,
      * zipcodes} selection out into rows, setting only the level's own geo column
      * (per the V22 CHECK). Ballot measures inherit their election's purview, so
-     * writing rows for one is rejected.
+     * writing rows for one is rejected; a referendum (V52) has its own.
      */
     @Transactional
     fun replacePurview(
@@ -107,7 +111,7 @@ class PollPurviewService(
         regionIds: List<Long> = emptyList(),
         zipcodes: List<String> = emptyList()
     ) {
-        if (kind == PollKind.BALLOT_MEASURE) {
+        if (kind == PollKind.BALLOT_MEASURE && ballotMeasures.findById(pollId).map { !it.isReferendum }.orElse(true)) {
             throw bad("Ballot measures inherit their election's purview")
         }
         purviews.deleteByPollTypeAndPollId(kind, pollId)

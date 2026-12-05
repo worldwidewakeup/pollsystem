@@ -32,7 +32,9 @@ data class PollSearchResult(
     val electionId: Long? = null,
     val electionTitle: String? = null,
     /** How many people have responded (public, like the results page's "so far" count). */
-    val respondents: Int = 0
+    val respondents: Int = 0,
+    /** A referendum (V52): a ballot measure with its own area, voted on by itself. */
+    val referendum: Boolean = false
 )
 
 /** Distinct values that feed the autocomplete datalists on the search form. */
@@ -269,10 +271,12 @@ class PollSearchController(
                 // Ballot measures have no candidates, so only the title can hit.
                 if (!textMatch(titleHit = titleHit(bm.title, titleQuery), candidateHit = false)) continue
                 if (!matches(bm.creator.email, creatorEmail)) continue
-                val zip = bm.election.zipcode
-                // Ballot measures inherit their election's purview.
-                if (geoFilter != null && !purviewIncludesSearch(PollKind.ELECTION, bm.election.id)) continue
-                if (excludeNationwide && isNationwide(PollKind.ELECTION, bm.election.id)) continue
+                val election = bm.election
+                val zip = election?.zipcode
+                // Ballot measures inherit their election's purview; a referendum (V52) has its own.
+                val (areaKind, areaId) = if (election != null) PollKind.ELECTION to election.id else PollKind.BALLOT_MEASURE to bm.id
+                if (geoFilter != null && !purviewIncludesSearch(areaKind, areaId)) continue
+                if (excludeNationwide && isNationwide(areaKind, areaId)) continue
                 results += PollSearchResult(
                     id = bm.id,
                     type = "BallotMeasure",
@@ -280,9 +284,10 @@ class PollSearchController(
                     creatorEmail = shownEmail(bm.creator.email),
                     closeDate = bm.closeDate,
                     zipcodes = listOfNotNull(zip?.let { ZipState(it, stateOfZip(it)) }),
-                    regionLabel = labelOf(rowsOf(PollKind.ELECTION, bm.election.id)),
-                    electionId = bm.election.id,
-                    electionTitle = bm.election.title
+                    regionLabel = labelOf(rowsOf(areaKind, areaId)),
+                    electionId = election?.id,
+                    electionTitle = election?.title,
+                    referendum = bm.isReferendum
                 )
             }
         }

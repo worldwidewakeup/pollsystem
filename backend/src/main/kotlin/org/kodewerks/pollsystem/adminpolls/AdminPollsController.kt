@@ -58,7 +58,9 @@ data class AdminPollRow(
     /** Covers the whole country (or declares no area): hidden unless "Show nationwide". */
     val nationwide: Boolean = false,
     /** Questionnaires and ballot measures (elections have none): editable in Edit. */
-    val summary: String? = null
+    val summary: String? = null,
+    /** A referendum (poll type 4, V52): a ballot measure with its own area and no election. */
+    val referendum: Boolean = false
 )
 
 data class NoteDto(
@@ -273,11 +275,11 @@ class AdminPollsController(
         if (PollKind.BALLOT_MEASURE in parsedKinds) {
             for (bm in measurePool) {
                 if (needle != null && !bm.title.contains(needle, ignoreCase = true)) continue
-                // A measure's area is its election's (as in PollPurviewService.purviewOf).
-                val electionId = bm.election.id
-                val pollRows = purviewRowsOf(PollKind.ELECTION, electionId)
+                // A measure's area is its election's; a referendum's is its own (as in PollPurviewService.purviewOf).
+                val electionId = bm.election?.id
+                val pollRows = if (electionId != null) purviewRowsOf(PollKind.ELECTION, electionId) else purviewRowsOf(PollKind.BALLOT_MEASURE, bm.id)
                 if (!matches(pollRows)) continue
-                val zip = electionsById[electionId]?.zipcode
+                val zip = electionId?.let { electionsById[it]?.zipcode }
                 rows += AdminPollRow(
                     id = bm.id, type = PollKind.BALLOT_MEASURE.name, title = bm.title, status = bm.status,
                     creatorEmail = bm.creator.email, closeDate = bm.closeDate, summary = bm.summary,
@@ -286,7 +288,8 @@ class AdminPollsController(
                     countyName = zipCountyName(zip),
                     regionLabel = label(pollRows),
                     blocked = false, latestNote = null,
-                    nationwide = isNationwide(pollRows)
+                    nationwide = isNationwide(pollRows),
+                    referendum = bm.isReferendum
                 )
             }
         }
@@ -868,7 +871,7 @@ class AdminPollsController(
             }.zipcode)
             PollKind.BALLOT_MEASURE -> listOfNotNull(ballotMeasures.findById(id).orElseThrow {
                 ResponseStatusException(HttpStatus.NOT_FOUND, "Ballot measure not found")
-            }.election.zipcode)
+            }.election?.zipcode)
         }
         return kind to zips
     }

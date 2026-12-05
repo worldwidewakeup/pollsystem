@@ -1,5 +1,9 @@
 package org.kodewerks.pollsystem.poll
 
+import org.kodewerks.pollsystem.model.PollEventType
+import org.kodewerks.pollsystem.model.ScopeLevel
+import org.kodewerks.pollsystem.model.Election
+import org.kodewerks.pollsystem.model.PollType
 import org.kodewerks.pollsystem.model.BallotMeasure
 import org.kodewerks.pollsystem.model.PollKind
 import org.kodewerks.pollsystem.model.PollStatus
@@ -29,18 +33,9 @@ class BallotMeasureService(
     @Transactional
     fun saveDraft(creator: User, dto: BallotMeasureDraftRequest): BallotMeasure {
         requireCreator(creator)
-        val pt = pollTypes.findById(dto.pollTypeId).orElseThrow {
-            ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown poll type")
-        }
-        val election = elections.findById(dto.electionId).orElseThrow {
-            ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown election")
-        }
-        if (election.creator.id != creator.id) {
-            throw ResponseStatusException(
-                HttpStatus.FORBIDDEN,
-                "You can only attach ballot measures to elections you created"
-            )
-        }
+        val pt = pollTypeOf(dto)
+        if (pt.id == BallotMeasure.REFERENDUM_TYPE_ID) return saveReferendum(creator, pt, dto, null)
+        val election = ownElection(dto.electionId ?: throw bad("Choose the election this ballot measure belongs to"), creator)
         // A ballot measure inherits its election's purview; check it against
         // the measure's own poll type.
         grants.requireCovers(creator, pt, purviews.purviewOf(PollKind.ELECTION, election.id))
@@ -65,18 +60,12 @@ class BallotMeasureService(
         if (existing.status != PollStatus.DRAFT) {
             throw ResponseStatusException(HttpStatus.CONFLICT, "Only DRAFT can be edited")
         }
-        val pt = pollTypes.findById(dto.pollTypeId).orElseThrow {
-            ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown poll type")
+        val pt = pollTypeOf(dto)
+        if (existing.isReferendum != (pt.id == BallotMeasure.REFERENDUM_TYPE_ID)) {
+            throw bad("A referendum and a ballot measure can't be turned into each other; copy a referendum onto an election instead")
         }
-        val election = elections.findById(dto.electionId).orElseThrow {
-            ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown election")
-        }
-        if (election.creator.id != creator.id) {
-            throw ResponseStatusException(
-                HttpStatus.FORBIDDEN,
-                "You can only attach ballot measures to elections you created"
-            )
-        }
+        if (existing.isReferendum) return saveReferendum(creator, pt, dto, existing)
+        val election = ownElection(dto.electionId ?: throw bad("Choose the election this ballot measure belongs to"), creator)
         grants.requireCovers(creator, pt, purviews.purviewOf(PollKind.ELECTION, election.id))
         return measures.save(
             existing.copy(
@@ -93,10 +82,91 @@ class BallotMeasureService(
     }
 
     /**
+     * A referendum (V52, decided 2026-12-05): its own area (nationwide, or one
+     * or more states or counties), no election. Saved, its area stored, then the
+     * creator's grants checked against that area (a refusal rolls it all back).
+     * Its optional "Parent Election" (dto.electionId) copies it onto that
+     * election as a draft ballot measure, as [copyToElection] does.
+     */
+    private fun saveReferendum(creator: User, pt: PollType, dto: BallotMeasureDraftRequest, existing: BallotMeasure?): BallotMeasure {
+        val scope = dto.scopeLevel ?: throw bad("Choose the referendum's area: Nationwide, states or counties")
+        if (scope == ScopeLevel.ZIP) throw bad("A referendum's area is Nationwide, states or counties")
+        val regions = dto.regionIds.orEmpty().distinct()
+        if (scope != ScopeLevel.NATIONAL && regions.isEmpty()) throw bad("Choose at least one ${if (scope == ScopeLevel.STATE) "state" else "county"}")
+        val now = Instant.now()
+        val saved = measures.save(
+            existing?.copy(
+                title = dto.title.trim(), summary = dto.summary.trim(), effectiveDate = dto.effectiveDate,
+                closeDate = dto.closeDate, lastUpdated = now, creatorEditedAt = now
+            ) ?: BallotMeasure(
+                creator = creator, pollType = pt, title = dto.title.trim(), summary = dto.summary.trim(),
+                election = null, effectiveDate = dto.effectiveDate, status = PollStatus.DRAFT, closeDate = dto.closeDate
+            )
+        )
+        purviews.replacePurview(PollKind.BALLOT_MEASURE, saved.id, scope, if (scope == ScopeLevel.NATIONAL) emptyList() else regions)
+        grants.requireCovers(creator, pt, purviews.purviewOf(PollKind.BALLOT_MEASURE, saved.id))
+        dto.electionId?.let { copyToElection(saved.id, it, creator) }
+        return saved
+    }
+
+    /**
+     * Copy a referendum onto one of your elections (decided 2026-12-05): a new
+     * draft ballot measure with the same title, summary and effective date, the
+     * election's area and close date, and 0 votes, which remembers its referendum.
+     * The referendum and its votes stay as they are; the two are separate polls.
+     * At most once per election. Both polls' History records it.
+     */
+    @Transactional
+    fun copyToElection(referendumId: Long, electionId: Long, creator: User): BallotMeasure {
+        requireCreator(creator)
+        val ref = loadOwned(referendumId, creator)
+        if (!ref.isReferendum) throw bad("Only a referendum can be copied onto an election")
+        val election = ownElection(electionId, creator)
+        if (election.status == PollStatus.ARCHIVED) throw bad("That election is archived")
+        if (measures.findByCopiedFromId(ref.id).any { it.election?.id == election.id }) {
+            throw ResponseStatusException(HttpStatus.CONFLICT, "This referendum is already on \"${election.title}\"")
+        }
+        val measureType = pollTypes.findById(BallotMeasure.BALLOT_MEASURE_TYPE_ID).orElseThrow { bad("Unknown poll type") }
+        grants.requireCovers(creator, measureType, purviews.purviewOf(PollKind.ELECTION, election.id))
+        val copy = measures.save(
+            BallotMeasure(
+                creator = creator, pollType = measureType, title = ref.title, summary = ref.summary,
+                election = election, effectiveDate = ref.effectiveDate, status = PollStatus.DRAFT,
+                closeDate = election.closeDate, copiedFromId = ref.id
+            )
+        )
+        history.record(PollKind.BALLOT_MEASURE, ref.id, PollEventType.EDITED, creator,
+            "Copied onto the election \"${election.title}\" as a ballot measure (#${copy.id})")
+        history.record(PollKind.BALLOT_MEASURE, copy.id, PollEventType.EDITED, creator,
+            "Copied from the referendum \"${ref.title}\" (#${ref.id}), as a draft on \"${election.title}\"")
+        return copy
+    }
+
+    private fun pollTypeOf(dto: BallotMeasureDraftRequest): PollType {
+        val pt = pollTypes.findById(dto.pollTypeId).orElseThrow { bad("Unknown poll type") }
+        if (pt.id != BallotMeasure.BALLOT_MEASURE_TYPE_ID && pt.id != BallotMeasure.REFERENDUM_TYPE_ID) throw bad("Not a ballot measure or referendum type")
+        return pt
+    }
+
+    private fun ownElection(electionId: Long, creator: User): Election {
+        val election = elections.findById(electionId).orElseThrow { bad("Unknown election") }
+        if (election.creator.id != creator.id) {
+            throw ResponseStatusException(
+                HttpStatus.FORBIDDEN,
+                "You can only attach ballot measures to elections you created"
+            )
+        }
+        return election
+    }
+
+    private fun bad(msg: String) = ResponseStatusException(HttpStatus.BAD_REQUEST, msg)
+
+    /**
      * Publish one measure on its own: only for an election that's already
      * published (a measure added later). Under a draft election, measures go
      * live together with it when the election is published (decided
      * 2026-10-15), so voters never see a measure before its election.
+     * A referendum (no election) publishes by itself.
      */
     @Transactional
     fun publish(id: Long, creator: User, confirmed: Boolean): BallotMeasure {
@@ -105,11 +175,12 @@ class BallotMeasureService(
         if (existing.status != PollStatus.DRAFT) {
             throw ResponseStatusException(HttpStatus.CONFLICT, "Only DRAFT can be published")
         }
-        when (existing.election.status) {
-            PollStatus.PUBLISHED -> {}
+        val election = existing.election
+        when (election?.status) {
+            null, PollStatus.PUBLISHED -> {}
             PollStatus.DRAFT -> throw ResponseStatusException(
                 HttpStatus.CONFLICT,
-                "Publish the election \"${existing.election.title}\": its draft ballot measures go live with it"
+                "Publish the election \"${election.title}\": its draft ballot measures go live with it"
             )
             else -> throw ResponseStatusException(HttpStatus.CONFLICT, "Its election is no longer open")
         }
@@ -142,7 +213,7 @@ class BallotMeasureService(
         val hasBeenLive = ballotResponses.findByMeasureId(existing.id).isNotEmpty()
         validateClose(existing.closeDate, confirmed, allowPast = hasBeenLive)
         // Re-checked at publish: grants may have been disabled since the draft.
-        grants.requireCovers(creator, existing.pollType, purviews.purviewOf(PollKind.ELECTION, existing.election.id))
+        grants.requireCovers(creator, existing.pollType, purviews.purviewOf(PollKind.BALLOT_MEASURE, existing.id))
     }
 
     @Transactional(readOnly = true)

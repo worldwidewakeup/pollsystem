@@ -14,7 +14,7 @@ import java.time.Instant
 
 /** One poll the signed-in member answered, for "View past ballots". */
 data class MyBallot(
-    /** questionnaire | election */
+    /** questionnaire | election | ballot-measure (a referendum, voted on by itself, V52) */
     val type: String,
     val id: Long,
     val title: String,
@@ -68,7 +68,13 @@ class MyBallotsController(
             if (at.isAfter(b.votedAt)) b.votedAt = at
         }
         candidateResponses.findByUserId(me).forEach { add(it.candidate.election, it.dateSubmitted) }
-        ballotResponses.findByUserId(me).forEach { add(it.measure.election, it.dateSubmitted) }
+        ballotResponses.findByUserId(me).forEach { r ->
+            val e = r.measure.election
+            if (e != null) add(e, r.dateSubmitted)
+            else rows += MyBallot("ballot-measure", r.measure.id, r.measure.title, r.lastModified ?: r.dateSubmitted,
+                isOpen(r.measure.status, r.measure.closeDate), r.measure.closeDate,
+                enabled(org.kodewerks.pollsystem.model.PollKind.BALLOT_MEASURE, r.measure.id))
+        }
 
         // Fold included (statewide) elections into a ballot that includes them.
         val includedBy = includes.all()

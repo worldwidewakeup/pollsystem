@@ -55,7 +55,7 @@ class BallotMeasureServiceTest : AbstractIntegrationTest() {
         )
 
         assertThat(saved.status).isEqualTo(PollStatus.DRAFT)
-        assertThat(saved.election.id).isEqualTo(parent.id)
+        assertThat(saved.election!!.id).isEqualTo(parent.id)
     }
 
     @Test

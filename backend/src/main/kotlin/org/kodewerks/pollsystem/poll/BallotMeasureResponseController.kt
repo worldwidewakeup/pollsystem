@@ -104,7 +104,7 @@ class BallotMeasureResponseController(
         if (blocks.isBlockedFor(org.kodewerks.pollsystem.model.PollKind.BALLOT_MEASURE, measure.id, principal.user.zipcode)) {
             throw ResponseStatusException(HttpStatus.FORBIDDEN, "Submissions disabled by admin for this area")
         }
-        rules.requireResident(measure.election, principal.user.zipcode)
+        rules.requireResident(measure, principal.user.zipcode)
 
         val now = Instant.now()
         val existing = responses.findByUserIdAndMeasureId(principal.user.id, id)

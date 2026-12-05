@@ -25,6 +25,18 @@ class BallotRules(
     private val includes: ElectionIncludes
 ) {
 
+    /**
+     * A ballot measure's voters: its election's rule; a referendum (V52) is
+     * for residents of its own area only (nationwide = anyone).
+     */
+    fun requireResident(m: org.kodewerks.pollsystem.model.BallotMeasure, zip: String?) {
+        val e = m.election
+        if (e != null) return requireResident(e, zip)
+        if (!purviews.includesZip(PollKind.BALLOT_MEASURE, m.id, zip)) {
+            throw ResponseStatusException(HttpStatus.FORBIDDEN, "Only people who live in this referendum's area can vote on it.")
+        }
+    }
+
     fun requireResident(e: Election, zip: String?) {
         if (e.residentsOnly && !purviews.includesZip(PollKind.ELECTION, e.id, zip)) {
             throw ResponseStatusException(HttpStatus.FORBIDDEN, "You can only vote on midterms from your own state.")

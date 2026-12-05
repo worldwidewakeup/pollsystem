@@ -27,9 +27,10 @@ data class BallotMeasure(
     @Column(nullable = false, columnDefinition = "TEXT")
     val summary: String,
 
+    /** The election it's voted on with; null for a referendum (poll type 4, V52), voted on by itself. */
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "election_id", nullable = false)
-    val election: Election,
+    @JoinColumn(name = "election_id")
+    val election: Election?,
 
     @Column(name = "effective_date", nullable = false)
     val effectiveDate: LocalDate,
@@ -51,8 +52,20 @@ data class BallotMeasure(
     // When the creator last created/edited/published/archived/restored this poll
     // (admin moderation doesn't touch it). See V25.
     @Column(name = "creator_edited_at", nullable = false)
-    val creatorEditedAt: Instant = Instant.now()
-)
+    val creatorEditedAt: Instant = Instant.now(),
+
+    /** A ballot measure copied from a referendum (V52): that referendum's id. */
+    @Column(name = "copied_from_id")
+    val copiedFromId: Long? = null
+) {
+    /** A referendum (poll type 4): its own area, no election. */
+    val isReferendum: Boolean get() = pollType.id == REFERENDUM_TYPE_ID
+
+    companion object {
+        const val BALLOT_MEASURE_TYPE_ID = 3L
+        const val REFERENDUM_TYPE_ID = 4L
+    }
+}
 
 @Entity
 @Table(

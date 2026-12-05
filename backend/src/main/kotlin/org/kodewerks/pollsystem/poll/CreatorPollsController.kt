@@ -37,8 +37,10 @@ data class CreatorPollSummary(
     val inArea: Int? = 0,
     /** Milestone emails on for this poll (the creator can pause them). */
     val emails: Boolean = true,
-    /** A ballot measure's election (null for other types). */
+    /** A ballot measure's election (null for other types, and for a referendum). */
     val electionId: Long? = null,
+    /** A referendum (V52): a ballot measure with its own area and no election. */
+    val referendum: Boolean = false,
     val electionTitle: String? = null,
     /**
      * Whether an admin has switched the poll off: YES (not at all), PARTLY
@@ -91,7 +93,8 @@ class CreatorPollsController(
                 CreatorPollSummary(
                     it.id, "BallotMeasure", it.title, it.status,
                     it.closeDate, it.dateCreated,
-                    electionId = it.election.id, electionTitle = it.election.title
+                    electionId = it.election?.id, electionTitle = it.election?.title,
+                    referendum = it.isReferendum
                 )
             }
         val all = (q + e + b).sortedByDescending { it.createdAt }

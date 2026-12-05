@@ -4,17 +4,24 @@ import axios from 'axios'
 import { reviewText } from '@/composables/useTextModeration'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import PurviewSetter from '@/components/PurviewSetter.vue'
+import { ScopeLevel, type Purview } from '@/types'
 
 const { t } = useI18n()
 
 interface BallotMeasureInitial {
   id: number
   pollTypeId: number
-  electionId: number
+  electionId: number | null
   title: string
   summary: string
   effectiveDate: string  // YYYY-MM-DD
   closeDate: string | null
+  // A referendum's own area and the ballot measures copied from it (V52).
+  scopeLevel?: ScopeLevel | null
+  regionIds?: number[]
+  regionStateIds?: number[]
+  copies?: { id: number; electionId: number; electionTitle: string; status: string }[]
 }
 
 interface CreatorPollSummary {
@@ -29,7 +36,23 @@ interface CreatorPollSummary {
 const props = defineProps<{
   pollTypeId: number
   initial?: BallotMeasureInitial
+  /**
+   * A referendum (2026-12-05): its own area (Nationwide, states or counties),
+   * voted on by itself; the election is an optional "Parent Election" that it's
+   * copied onto as a draft ballot measure.
+   */
+  referendum?: boolean
 }>()
+
+// A referendum's area, like an election's: County, State or Nationwide.
+const REFERENDUM_LEVELS = [ScopeLevel.COUNTY, ScopeLevel.STATE, ScopeLevel.NATIONAL]
+const initialPurview = props.initial?.scopeLevel
+  ? { scopeLevel: props.initial.scopeLevel, regionIds: props.initial.regionIds ?? [], zipcodes: [] as string[], regionStateIds: props.initial.regionStateIds ?? [] }
+  : null
+const purview = ref<Purview>(props.initial?.scopeLevel
+  ? { scopeLevel: props.initial.scopeLevel, regionIds: props.initial.regionIds ?? [], zipcodes: [] }
+  : { scopeLevel: ScopeLevel.STATE, regionIds: [], zipcodes: [] })
+const copies = ref(props.initial?.copies ?? [])
 
 const router = useRouter()
 
@@ -74,7 +97,8 @@ async function loadElections() {
 
 // Under a draft election, a measure isn't published on its own: it goes live
 // when the election is published (decided 2026-10-15).
-const draftElection = computed(() => elections.value.find(e => e.id === form.electionId && e.status === 'DRAFT') ?? null)
+// A referendum publishes by itself: its election only receives a copy.
+const draftElection = computed(() => props.referendum ? null : elections.value.find(e => e.id === form.electionId && e.status === 'DRAFT') ?? null)
 
 function payload() {
   return {
@@ -83,12 +107,19 @@ function payload() {
     title: form.title.trim(),
     summary: form.summary.trim(),
     effectiveDate: form.effectiveDate,
-    closeDate: form.closeDate ? new Date(form.closeDate).toISOString() : null
+    closeDate: form.closeDate ? new Date(form.closeDate).toISOString() : null,
+    ...(props.referendum ? {
+      scopeLevel: purview.value.scopeLevel,
+      regionIds: purview.value.scopeLevel === ScopeLevel.NATIONAL ? [] : purview.value.regionIds,
+    } : {}),
   }
 }
 
 function validate(): string | null {
-  if (form.electionId == null) return t('form.validation.pickElection')
+  if (!props.referendum && form.electionId == null) return t('form.validation.pickElection')
+  if (props.referendum && purview.value.scopeLevel !== ScopeLevel.NATIONAL && purview.value.regionIds.length === 0) {
+    return t('form.referendum.pickArea')
+  }
   if (!form.title.trim()) return t('form.validation.titleRequired')
   if (!form.summary.trim()) return t('form.validation.summaryRequired')
   if (!form.effectiveDate) return t('form.validation.effectiveRequired')
@@ -107,12 +138,11 @@ async function saveDraft() {
   error.value = null; message.value = null; closeWarning.value = null
   submitting.value = true
   try {
-    if (draftId.value == null) {
-      const res = await axios.post('/api/polls/ballot-measures', payload())
-      draftId.value = res.data.id
-    } else {
-      await axios.put(`/api/polls/ballot-measures/${draftId.value}`, payload())
-    }
+    const res = draftId.value == null
+      ? await axios.post('/api/polls/ballot-measures', payload())
+      : await axios.put(`/api/polls/ballot-measures/${draftId.value}`, payload())
+    draftId.value = res.data.id
+    if (props.referendum) copies.value = res.data.copies ?? []
     message.value = t('form.draftSaved')
   } catch (e: any) {
     error.value = e?.response?.data?.message ?? t('form.saveFailed')
@@ -156,24 +186,39 @@ onMounted(loadElections)
 <template>
   <div data-component="ballot-measure-form" class="flex flex-col gap-4">
     <label class="flex flex-col gap-1 text-sm font-semibold text-slate-700">
-      {{ $t('form.ballotMeasure.parentElection') }}
+      {{ referendum ? $t('form.referendum.parentElection') : $t('form.ballotMeasure.parentElection') }}
       <select
         v-model="form.electionId"
         :disabled="loadingElections"
-        required
+        :required="!referendum"
+        data-test="parent-election"
         class="rounded border border-slate-300 p-2 text-base font-normal focus:border-slate-500 focus:outline-none disabled:opacity-60"
       >
-        <option :value="null" disabled>
-          {{ loadingElections ? $t('common.loading') : $t('form.ballotMeasure.selectElection') }}
+        <option :value="null" :disabled="!referendum">
+          {{ loadingElections ? $t('common.loading') : (referendum ? $t('form.referendum.noParent') : $t('form.ballotMeasure.selectElection')) }}
         </option>
         <option v-for="e in elections" :key="e.id" :value="e.id">
           {{ e.title }} ({{ e.status }})
         </option>
       </select>
     </label>
-    <p v-if="!loadingElections && elections.length === 0" class="m-0 text-sm text-slate-500">
+    <p v-if="referendum" class="m-0 text-xs text-slate-500">{{ $t('form.referendum.parentHint') }}</p>
+    <p v-else-if="!loadingElections && elections.length === 0" class="m-0 text-sm text-slate-500">
       {{ $t('form.ballotMeasure.noElections') }}
     </p>
+    <ul v-if="referendum && copies.length" class="m-0 list-none p-0 text-sm text-slate-700" data-test="referendum-copies">
+      <li class="text-xs font-semibold text-slate-600">{{ $t('form.referendum.copiedOnto') }}</li>
+      <li v-for="c in copies" :key="c.id">
+        <router-link :to="`/polls/election/${c.electionId}`" class="underline">{{ c.electionTitle }}</router-link>
+        <span class="text-xs text-slate-500"> ({{ c.status }})</span>
+      </li>
+    </ul>
+
+    <fieldset v-if="referendum" class="flex flex-col gap-2" data-test="referendum-area">
+      <legend class="text-sm font-semibold text-slate-700">{{ $t('form.referendum.area') }}</legend>
+      <p class="m-0 text-xs text-slate-500">{{ $t('form.referendum.areaHint') }}</p>
+      <PurviewSetter :allowed-levels="REFERENDUM_LEVELS" :initial="initialPurview" v-model="purview" />
+    </fieldset>
 
     <label class="flex flex-col gap-1 text-sm font-semibold text-slate-700">
       {{ $t('form.title') }}

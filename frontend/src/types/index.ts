@@ -118,7 +118,34 @@ export interface PollType {
  * behaviour by these, never by name (2026-12-05), so names can change: type 3
  * was "Referendum/Ballot Measure" and is now "Ballot Measure".
  */
-export const POLL_TYPE = { ELECTION: 1, QUESTIONNAIRE: 2, BALLOT_MEASURE: 3 } as const
+export const POLL_TYPE = { ELECTION: 1, QUESTIONNAIRE: 2, BALLOT_MEASURE: 3, REFERENDUM: 4 } as const
+
+/**
+ * One ballot measure or referendum, as GET /api/polls/ballot-measures/{id}
+ * returns it (V52, 2026-12-05). A referendum (pollTypeId 4) has no election,
+ * its own area, and the ballot measures copied from it; a copy names the
+ * referendum it came from.
+ */
+export interface BallotMeasureDetail {
+  id: number
+  pollTypeId: number
+  creatorId: number
+  electionId: number | null
+  electionTitle: string | null
+  title: string
+  summary: string
+  effectiveDate: string
+  status: string
+  closeDate: string | null
+  referendum: boolean
+  scopeLevel: ScopeLevel | null
+  regionIds: number[]
+  regionStateIds: number[]
+  areaLabel: string | null
+  copiedFromId: number | null
+  copiedFromTitle: string | null
+  copies: { id: number; electionId: number; electionTitle: string; status: string }[]
+}
 
 export interface Office {
   id: number

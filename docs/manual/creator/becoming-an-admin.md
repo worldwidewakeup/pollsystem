@@ -1,7 +1,7 @@
 ---
 title: Becoming an admin
 summary: Ask to look after one or more states, reviewed by a super.
-order: 6
+order: 7
 ---
 
 # Becoming an admin

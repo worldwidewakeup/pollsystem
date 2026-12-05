@@ -54,6 +54,8 @@ interface PollRow {
   nationwide?: boolean
   // Questionnaires and ballot measures; elections have none.
   summary?: string | null
+  /** A referendum (2026-12-05): a ballot measure with its own area. */
+  referendum?: boolean
 }
 interface StateOpt { id: number; name: string; initial: string }
 interface CountyOpt { id: number; stateId: number; name: string }
@@ -992,7 +994,7 @@ function historySlug(kind: Kind): string {
       <li v-for="row in sortedResults" :key="`card-${row.type}-${row.id}`" class="rounded-md border border-slate-200 p-3 text-sm">
         <div class="mb-1 flex flex-wrap items-start justify-between gap-2">
           <span class="font-semibold text-slate-800">{{ row.title }}</span>
-          <span v-if="columns.type" :class="['rounded px-2 py-0.5 text-xs font-semibold', kindBadgeClasses(row.type)]">{{ kindLabel(row.type) }}</span>
+          <span v-if="columns.type" :class="['rounded px-2 py-0.5 text-xs font-semibold', kindBadgeClasses(row.type)]">{{ (row.referendum ? $t('creator.dashboard.typeReferendum') : kindLabel(row.type)) }}</span>
         </div>
         <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs text-slate-600">
           <template v-if="columns.creator"><dt>{{ $t('admin.managePolls.colCreator') }}</dt><dd class="m-0 break-all">{{ row.creatorEmail }}</dd></template>
@@ -1060,7 +1062,7 @@ function historySlug(kind: Kind): string {
         <tr v-for="row in sortedResults" :key="`${row.type}-${row.id}`">
           <td v-if="columns.title" class="border-b border-slate-100 p-2">{{ row.title }}</td>
           <td v-if="columns.type" class="border-b border-slate-100 p-2">
-            <span :class="['rounded px-2 py-0.5 text-xs font-semibold', kindBadgeClasses(row.type)]">{{ kindLabel(row.type) }}</span>
+            <span :class="['rounded px-2 py-0.5 text-xs font-semibold', kindBadgeClasses(row.type)]">{{ (row.referendum ? $t('creator.dashboard.typeReferendum') : kindLabel(row.type)) }}</span>
           </td>
           <td v-if="columns.creator" class="border-b border-slate-100 p-2">{{ row.creatorEmail }}</td>
           <td v-if="columns.purview" class="border-b border-slate-100 p-2 font-mono">

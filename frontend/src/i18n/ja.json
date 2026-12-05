@@ -369,7 +369,9 @@
       "enabledPARTLY": "一部",
       "enabledNO": "いいえ",
       "enabledHint": "管理者がこの投票を無効にしたかどうか：「一部」は一部の州・郡・郵便番号で、「いいえ」はすべての地域で無効です。",
-      "tableEnabled": "有効？"
+      "tableEnabled": "有効？",
+      "typeReferendum": "住民投票",
+      "copyToElection": "選挙に追加…"
     },
     "createPoll": {
       "heading": "新しい投票を作成",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "あなたの選挙の読み込みに失敗しました",
       "goesLiveWithElection": "この投票案件は、選挙「{title}」の公開時に公開されます。",
       "backToElection": "選挙に戻る"
+    },
+    "referendum": {
+      "pickArea": "この住民投票の対象となる州または郡を選ぶか、「全国」を選んでください。",
+      "parentElection": "親の選挙（任意）",
+      "noParent": "なし：単独で投票",
+      "parentHint": "選挙を選ぶと、この住民投票のコピーが投票数0の下書きの住民投票案件としてその選挙に追加されます。住民投票自体の票はそのまま残ります。",
+      "copiedOnto": "コピー先：",
+      "area": "投票できる人",
+      "areaHint": "この地域に住む人だけが投票できます。「全国」なら誰でも投票できます。"
     }
   },
   "zipSetter": {
@@ -1033,5 +1044,27 @@
     "privacyNote": "プライバシー保護のため、回答者が{n}人未満の郡や州は単独では表示されません。",
     "liveNote": "リアルタイムの人数（スーパー）：すべての地域を表示しています。",
     "loadFailed": "地図を読み込めませんでした"
+  },
+  "referendum": {
+    "label": "住民投票",
+    "areaLabel": "投票できる人：{area}に住む人",
+    "closed": "この住民投票は締め切られました。",
+    "pickYesNo": "賛成か反対を選んでください。",
+    "saved": "投票を保存しました。",
+    "saveFailed": "投票を保存できませんでした。",
+    "submit": "投票する",
+    "update": "投票を更新",
+    "results": "結果を見る"
+  },
+  "referendumCopy": {
+    "heading": "「{title}」を選挙に追加",
+    "explain": "あなたの選挙の一つに、投票数0の下書きの案件としてコピーを追加します。住民投票とその票はそのまま残ります。",
+    "loadFailed": "選挙を読み込めませんでした。",
+    "failed": "その選挙に追加できませんでした。",
+    "done": "「{election}」に下書きの案件として追加しました。",
+    "editCopy": "コピーを編集",
+    "pick": "選挙",
+    "none": "追加できる選挙がありません",
+    "copy": "コピーを追加"
   }
 }

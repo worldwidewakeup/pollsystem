@@ -369,7 +369,9 @@
       "enabledPARTLY": "Em parte",
       "enabledNO": "Não",
       "enabledHint": "Se um administrador desativou esta enquete: Em parte significa em alguns estados, condados ou CEPs; Não significa em todo lugar.",
-      "tableEnabled": "Ativa?"
+      "tableEnabled": "Ativa?",
+      "typeReferendum": "Referendo",
+      "copyToElection": "Adicionar a uma eleição…"
     },
     "createPoll": {
       "heading": "Criar nova enquete",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "Falha ao carregar suas eleições",
       "goesLiveWithElection": "Esta medida é publicada quando a eleição “{title}” for publicada.",
       "backToElection": "Voltar à eleição"
+    },
+    "referendum": {
+      "pickArea": "Escolha os estados ou condados que este referendo abrange, ou escolha Todo o país.",
+      "parentElection": "Eleição principal (opcional)",
+      "noParent": "Nenhuma: votado sozinho",
+      "parentHint": "Ao escolher uma de suas eleições, uma cópia deste referendo é adicionada a ela como medida em rascunho com 0 votos. O referendo mantém seus próprios votos.",
+      "copiedOnto": "Copiado para:",
+      "area": "Quem pode votar",
+      "areaHint": "Só quem mora nesta área pode votar. Todo o país significa qualquer pessoa."
     }
   },
   "zipSetter": {
@@ -980,5 +991,27 @@
     "privacyNote": "Por privacidade, um condado ou estado com menos de {n} participantes não aparece sozinho.",
     "liveNote": "Números ao vivo (super): todos os lugares aparecem.",
     "loadFailed": "Não foi possível carregar o mapa"
+  },
+  "referendum": {
+    "label": "Referendo",
+    "areaLabel": "Quem pode votar: moradores de {area}",
+    "closed": "Este referendo está encerrado.",
+    "pickYesNo": "Escolha Sim ou Não.",
+    "saved": "Seu voto foi salvo.",
+    "saveFailed": "Não foi possível salvar seu voto.",
+    "submit": "Votar",
+    "update": "Atualizar voto",
+    "results": "Ver resultados"
+  },
+  "referendumCopy": {
+    "heading": "Adicionar “{title}” a uma eleição",
+    "explain": "Adiciona uma cópia a uma de suas eleições como medida em rascunho com 0 votos. O referendo e seus votos continuam como estão.",
+    "loadFailed": "Não foi possível carregar suas eleições.",
+    "failed": "Não foi possível adicionar a essa eleição.",
+    "done": "Adicionado a “{election}” como medida em rascunho.",
+    "editCopy": "Editar a cópia",
+    "pick": "Eleição",
+    "none": "Nenhuma eleição disponível",
+    "copy": "Adicionar cópia"
   }
 }

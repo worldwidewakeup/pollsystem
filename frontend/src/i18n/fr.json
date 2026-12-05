@@ -369,7 +369,9 @@
       "enabledPARTLY": "En partie",
       "enabledNO": "Non",
       "enabledHint": "Si un administrateur a désactivé ce sondage : En partie signifie dans certains États, comtés ou codes postaux ; Non signifie partout.",
-      "tableEnabled": "Activé ?"
+      "tableEnabled": "Activé ?",
+      "typeReferendum": "Référendum",
+      "copyToElection": "Ajouter à une élection…"
     },
     "createPoll": {
       "heading": "Créer un nouveau sondage",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "Échec du chargement de vos élections",
       "goesLiveWithElection": "Cette mesure sera publiée avec son élection, « {title} ».",
       "backToElection": "Retour à l’élection"
+    },
+    "referendum": {
+      "pickArea": "Choisissez les États ou comtés concernés par ce référendum, ou choisissez Tout le pays.",
+      "parentElection": "Élection parente (facultatif)",
+      "noParent": "Aucune : voté seul",
+      "parentHint": "Choisir l'une de vos élections y ajoute une copie de ce référendum, sous forme de mesure soumise au vote en brouillon avec 0 vote. Le référendum conserve ses propres votes.",
+      "copiedOnto": "Copié dans :",
+      "area": "Qui peut voter",
+      "areaHint": "Seules les personnes qui habitent cette zone peuvent voter. Tout le pays signifie tout le monde."
     }
   },
   "zipSetter": {
@@ -1033,5 +1044,27 @@
     "privacyNote": "Par respect de la vie privée, un comté ou un État de moins de {n} répondants n'est pas affiché seul.",
     "liveNote": "Chiffres en direct (super) : tous les lieux sont affichés.",
     "loadFailed": "Impossible de charger la carte"
+  },
+  "referendum": {
+    "label": "Référendum",
+    "areaLabel": "Qui peut voter : les habitants de {area}",
+    "closed": "Ce référendum est clos.",
+    "pickYesNo": "Choisissez Oui ou Non.",
+    "saved": "Votre vote est enregistré.",
+    "saveFailed": "Impossible d'enregistrer votre vote.",
+    "submit": "Voter",
+    "update": "Modifier mon vote",
+    "results": "Voir les résultats"
+  },
+  "referendumCopy": {
+    "heading": "Ajouter « {title} » à une élection",
+    "explain": "Ceci ajoute une copie à l'une de vos élections, sous forme de mesure soumise au vote en brouillon avec 0 vote. Le référendum et ses votes restent tels quels.",
+    "loadFailed": "Impossible de charger vos élections.",
+    "failed": "Impossible de l'ajouter à cette élection.",
+    "done": "Ajouté à « {election} » comme mesure en brouillon.",
+    "editCopy": "Modifier la copie",
+    "pick": "Élection",
+    "none": "Aucune élection disponible",
+    "copy": "Ajouter la copie"
   }
 }

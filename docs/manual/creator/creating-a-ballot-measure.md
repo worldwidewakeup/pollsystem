@@ -10,6 +10,9 @@ A ballot measure is a single proposal that voters answer **Yes**
 or **No**. Every measure belongs to an election, and covers the same area as
 that election.
 
+For a Yes/No question with its own area that people vote on straight away,
+see [Creating a referendum](creating-a-referendum.md).
+
 You can attach measures only to elections **you** created. If you haven't
 created one yet, [create an election](creating-an-election.md) first.
 

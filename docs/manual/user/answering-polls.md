@@ -53,6 +53,13 @@ Measures are **optional**, like on a real ballot: choose **Yes** or **No** on
 the ones you want to vote on, and leave the others blank. Each has an optional
 comment box. **Submit votes** sends your candidates and measures together.
 
+## Referendums
+
+A referendum is a Yes/No question that isn't part of an election: you vote on
+it **on its own page**. It's open only to people who **live in its area**
+(shown under its title); a nationwide referendum is open to everyone. Choose
+**Yes** or **No**, add a comment if you like, and click **Submit vote**.
+
 ## Questionnaires
 
 Answer **Yes** or **No** to every question. Each question has an optional

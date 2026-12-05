@@ -369,7 +369,9 @@
       "enabledPARTLY": "En parte",
       "enabledNO": "No",
       "enabledHint": "Si un administrador ha desactivado esta encuesta: En parte significa en algunos estados, condados o códigos postales; No significa en todas partes.",
-      "tableEnabled": "¿Activa?"
+      "tableEnabled": "¿Activa?",
+      "typeReferendum": "Referéndum",
+      "copyToElection": "Añadir a una elección…"
     },
     "createPoll": {
       "heading": "Crear nueva encuesta",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "Error al cargar sus elecciones",
       "goesLiveWithElection": "Esta medida se publica cuando se publique su elección, «{title}».",
       "backToElection": "Volver a la elección"
+    },
+    "referendum": {
+      "pickArea": "Elija los estados o condados que abarca este referéndum, o elija Todo el país.",
+      "parentElection": "Elección principal (opcional)",
+      "noParent": "Ninguna: se vota por sí solo",
+      "parentHint": "Al elegir una de sus elecciones, se añade una copia de este referéndum como medida electoral en borrador con 0 votos. El referéndum conserva sus propios votos.",
+      "copiedOnto": "Copiado en:",
+      "area": "Quién puede votar",
+      "areaHint": "Solo pueden votar quienes viven en esta zona. Todo el país significa cualquier persona."
     }
   },
   "zipSetter": {
@@ -980,5 +991,27 @@
     "privacyNote": "Por privacidad, un condado o estado con menos de {n} respuestas no se muestra por separado.",
     "liveNote": "Cifras en vivo (super): se muestran todos los lugares, por pocas que sean.",
     "loadFailed": "No se pudo cargar el mapa"
+  },
+  "referendum": {
+    "label": "Referéndum",
+    "areaLabel": "Quién puede votar: quienes viven en {area}",
+    "closed": "Este referéndum está cerrado.",
+    "pickYesNo": "Elija Sí o No.",
+    "saved": "Su voto se ha guardado.",
+    "saveFailed": "No se pudo guardar su voto.",
+    "submit": "Votar",
+    "update": "Actualizar voto",
+    "results": "Ver resultados"
+  },
+  "referendumCopy": {
+    "heading": "Añadir «{title}» a una elección",
+    "explain": "Esto añade una copia a una de sus elecciones como medida electoral en borrador con 0 votos. El referéndum y sus votos quedan igual.",
+    "loadFailed": "No se pudieron cargar sus elecciones.",
+    "failed": "No se pudo añadir a esa elección.",
+    "done": "Añadido a «{election}» como medida en borrador.",
+    "editCopy": "Editar la copia",
+    "pick": "Elección",
+    "none": "No quedan elecciones disponibles",
+    "copy": "Añadir copia"
   }
 }

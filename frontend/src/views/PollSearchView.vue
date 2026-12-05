@@ -25,6 +25,8 @@ interface PollSearchResult {
   /** Ballot measures: the election they're on (and voted with). */
   electionId?: number | null
   electionTitle?: string | null
+  /** A referendum: no election, its own area. */
+  referendum?: boolean
   /** How many people have responded. */
   respondents?: number
 }
@@ -394,6 +396,11 @@ const sortedResults = computed<PollSearchResult[]>(() => {
 function sortIndicator(k: SortKey): string {
   if (sortKey.value !== k) return ''
   return sortDir.value === 'asc' ? ' ▲' : ' ▼'
+}
+
+/** A referendum (2026-12-05) is a ballot measure with its own area, voted on by itself. */
+function typeLabel(r: PollSearchResult): string {
+  return r.referendum ? t('creator.dashboard.typeReferendum') : r.type
 }
 
 function routeMap(type: string): string {
@@ -880,7 +887,7 @@ onMounted(() => {
           <span v-if="isClosed(r)" class="ml-1 inline-block rounded bg-slate-200 px-1.5 py-0.5 text-xs font-semibold text-slate-700">{{ $t('search.closedBadge') }}</span>
         </div>
         <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs text-slate-600">
-          <template v-if="columns.type"><dt>{{ $t('search.table.type') }}</dt><dd class="m-0">{{ r.type }}</dd></template>
+          <template v-if="columns.type"><dt>{{ $t('search.table.type') }}</dt><dd class="m-0">{{ typeLabel(r) }}</dd></template>
           <template v-if="columns.zipcodes">
             <dt>{{ $t('search.table.zipcodes') }}</dt>
             <dd class="m-0">
@@ -934,7 +941,7 @@ onMounted(() => {
               class="ml-2 inline-block rounded bg-slate-200 px-1.5 py-0.5 text-xs font-semibold text-slate-700"
             >{{ $t('search.closedBadge') }}</span>
           </td>
-          <td v-if="columns.type" class="border-b border-slate-100 p-2">{{ r.type }}</td>
+          <td v-if="columns.type" class="border-b border-slate-100 p-2">{{ typeLabel(r) }}</td>
           <td v-if="columns.zipcodes" class="border-b border-slate-100 p-2 font-mono text-xs">
             <template v-if="r.zipcodes.length === 0">
               <span v-if="r.regionLabel" class="text-slate-700">{{ r.regionLabel }}</span>

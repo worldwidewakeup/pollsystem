@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ReferendumCopyDialog from '@/components/ReferendumCopyDialog.vue'
 import { computed, onMounted, ref } from 'vue'
 import axios from 'axios'
 import { useI18n } from 'vue-i18n'
@@ -43,8 +44,10 @@ interface CreatorPollSummary {
   inArea: number | null
   /** Milestone emails on for this poll (results visible, closed); the creator can pause them. */
   emails: boolean
-  /** A ballot measure's election (null for other types). */
+  /** A ballot measure's election (null for other types, and for a referendum). */
   electionId: number | null
+  /** A referendum (2026-12-05): a ballot measure with its own area, voted on by itself. */
+  referendum?: boolean
   electionTitle: string | null
   /** Switched off by an admin: not at all, in some areas, or everywhere. */
   enabled: 'YES' | 'PARTLY' | 'NO'
@@ -56,6 +59,13 @@ const polls = ref<CreatorPollSummary[]>([])
 const loading = ref(false)
 const error = ref<string | null>(null)
 const showArchived = ref(false)
+
+// "Add to an election…" (2026-12-05): the referendum whose dialog is open.
+const copying = ref<CreatorPollSummary | null>(null)
+/** The Type column: a referendum is a ballot measure of its own type. */
+function typeLabel(p: CreatorPollSummary): string {
+  return p.referendum ? t('creator.dashboard.typeReferendum') : p.type
+}
 
 function editSlug(type: 'Questionnaire' | 'Election' | 'BallotMeasure'): string {
   switch (type) {
@@ -235,7 +245,7 @@ onMounted(load)
           <span v-if="columns.status" :class="['inline-block rounded px-2 py-0.5 text-xs', statusClasses(p.status)]">{{ p.status }}</span>
         </div>
         <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs text-slate-600">
-          <template v-if="columns.type"><dt>{{ $t('creator.dashboard.tableType') }}</dt><dd class="m-0">{{ p.type }}</dd></template>
+          <template v-if="columns.type"><dt>{{ $t('creator.dashboard.tableType') }}</dt><dd class="m-0">{{ typeLabel(p) }}</dd></template>
           <template v-if="columns.purview"><dt>{{ $t('creator.dashboard.tablePurview') }}</dt><dd class="m-0" data-test="card-purview">{{ p.purview || '—' }}</dd></template>
           <template v-if="columns.election && p.electionId && p.electionTitle">
             <dt>{{ $t('creator.dashboard.tableForElection') }}</dt>
@@ -290,6 +300,12 @@ onMounted(load)
             @click="reopen(p)"
           >{{ $t('creator.dashboard.reopen') }}</button>
           <button
+            v-if="p.referendum && p.status !== 'ARCHIVED'"
+            data-test="card-copy-to-election"
+            class="text-slate-800 underline"
+            @click="copying = p"
+          >{{ $t('creator.dashboard.copyToElection') }}</button>
+          <button
             v-if="p.status !== 'ARCHIVED'"
             :disabled="acting === p.id"
             class="text-slate-800 underline disabled:opacity-50"
@@ -325,7 +341,7 @@ onMounted(load)
       <tbody>
         <tr v-for="p in polls" :key="`${p.type}-${p.id}`">
           <td v-if="columns.title" class="border-b border-slate-100 p-2">{{ p.title }}</td>
-          <td v-if="columns.type" class="border-b border-slate-100 p-2">{{ p.type }}</td>
+          <td v-if="columns.type" class="border-b border-slate-100 p-2">{{ typeLabel(p) }}</td>
           <td v-if="columns.purview" class="border-b border-slate-100 p-2" data-test="purview">{{ p.purview || '—' }}</td>
           <td v-if="columns.election" class="border-b border-slate-100 p-2" data-test="for-election">
             <router-link
@@ -409,6 +425,12 @@ onMounted(load)
               class="text-slate-800 underline hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
               @click="reopen(p)"
             >{{ $t('creator.dashboard.reopen') }}</button>
+            <button
+              v-if="p.referendum && p.status !== 'ARCHIVED'"
+              data-test="copy-to-election"
+              class="ml-2 text-slate-800 underline hover:text-slate-900"
+              @click="copying = p"
+            >{{ $t('creator.dashboard.copyToElection') }}</button>
           </td>
           <td class="border-b border-slate-100 p-2">
             <button
@@ -429,5 +451,12 @@ onMounted(load)
     </table>
     </div>
     </ScrollEnds>
+    <ReferendumCopyDialog
+      v-if="copying"
+      :referendum-id="copying.id"
+      :title="copying.title"
+      @close="copying = null"
+      @copied="load"
+    />
   </div>
 </template>

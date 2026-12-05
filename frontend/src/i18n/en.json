@@ -408,7 +408,9 @@
       "enabledYES": "Yes",
       "enabledPARTLY": "Partly",
       "enabledNO": "No",
-      "enabledHint": "Whether an admin has switched this poll off: Partly means in some states, counties or zipcodes; No means everywhere."
+      "enabledHint": "Whether an admin has switched this poll off: Partly means in some states, counties or zipcodes; No means everywhere.",
+      "typeReferendum": "Referendum",
+      "copyToElection": "Add to an election…"
     },
     "createPoll": {
       "heading": "Create New Poll",
@@ -545,6 +547,15 @@
       "electionsLoadFailed": "Failed to load your elections",
       "goesLiveWithElection": "This measure goes live when its election, “{title}”, is published.",
       "backToElection": "Back to the election"
+    },
+    "referendum": {
+      "pickArea": "Pick the states or counties this referendum covers, or choose Nationwide.",
+      "parentElection": "Parent Election (optional)",
+      "noParent": "None: voted on by itself",
+      "parentHint": "Choosing one of your elections adds a copy of this referendum to it as a draft ballot measure with 0 votes. The referendum keeps its own votes.",
+      "copiedOnto": "Copied onto:",
+      "area": "Who can vote",
+      "areaHint": "Only people who live in this area can vote. Nationwide means anyone."
     }
   },
   "zipSetter": {
@@ -1307,5 +1318,27 @@
     "privacyNote": "For privacy, a county or state with fewer than {n} respondents isn't shown on its own.",
     "liveNote": "Live counts (super): every place is shown, however few.",
     "loadFailed": "Couldn't load the map"
+  },
+  "referendum": {
+    "label": "Referendum",
+    "areaLabel": "Who can vote: people who live in {area}",
+    "closed": "This referendum is closed.",
+    "pickYesNo": "Choose Yes or No.",
+    "saved": "Your vote is saved.",
+    "saveFailed": "Couldn't save your vote.",
+    "submit": "Submit vote",
+    "update": "Update vote",
+    "results": "See results"
+  },
+  "referendumCopy": {
+    "heading": "Add “{title}” to an election",
+    "explain": "This adds a copy to one of your elections as a draft ballot measure with 0 votes. The referendum and its votes stay as they are.",
+    "loadFailed": "Couldn't load your elections.",
+    "failed": "Couldn't add it to that election.",
+    "done": "Added to “{election}” as a draft ballot measure.",
+    "editCopy": "Edit the copy",
+    "pick": "Election",
+    "none": "No elections left to add it to",
+    "copy": "Add copy"
   }
 }

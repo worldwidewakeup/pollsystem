@@ -369,7 +369,9 @@
       "enabledPARTLY": "Teilweise",
       "enabledNO": "Nein",
       "enabledHint": "Ob ein Admin diese Umfrage abgeschaltet hat: Teilweise heißt in einigen Bundesstaaten, Countys oder Postleitzahlen; Nein heißt überall.",
-      "tableEnabled": "Aktiv?"
+      "tableEnabled": "Aktiv?",
+      "typeReferendum": "Volksentscheid",
+      "copyToElection": "Zu einer Wahl hinzufügen…"
     },
     "createPoll": {
       "heading": "Neue Umfrage erstellen",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "Ihre Wahlen konnten nicht geladen werden",
       "goesLiveWithElection": "Diese Vorlage geht live, wenn ihre Wahl „{title}“ veröffentlicht wird.",
       "backToElection": "Zurück zur Wahl"
+    },
+    "referendum": {
+      "pickArea": "Wählen Sie die Bundesstaaten oder Countys dieses Volksentscheids oder „Landesweit“.",
+      "parentElection": "Übergeordnete Wahl (optional)",
+      "noParent": "Keine: eigenständige Abstimmung",
+      "parentHint": "Wenn Sie eine Ihrer Wahlen wählen, wird ihr eine Kopie dieses Volksentscheids als Abstimmungsvorlage im Entwurf mit 0 Stimmen hinzugefügt. Der Volksentscheid behält seine eigenen Stimmen.",
+      "copiedOnto": "Kopiert in:",
+      "area": "Wer abstimmen darf",
+      "areaHint": "Nur wer in diesem Gebiet wohnt, darf abstimmen. Landesweit heißt: alle."
     }
   },
   "zipSetter": {
@@ -980,5 +991,27 @@
     "privacyNote": "Zum Schutz der Privatsphäre wird ein County oder Staat mit weniger als {n} Teilnehmenden nicht einzeln gezeigt.",
     "liveNote": "Live-Zahlen (Super): alle Orte werden gezeigt.",
     "loadFailed": "Die Karte konnte nicht geladen werden"
+  },
+  "referendum": {
+    "label": "Volksentscheid",
+    "areaLabel": "Wer abstimmen darf: Einwohner von {area}",
+    "closed": "Dieser Volksentscheid ist geschlossen.",
+    "pickYesNo": "Wählen Sie Ja oder Nein.",
+    "saved": "Ihre Stimme ist gespeichert.",
+    "saveFailed": "Ihre Stimme konnte nicht gespeichert werden.",
+    "submit": "Abstimmen",
+    "update": "Stimme ändern",
+    "results": "Ergebnisse ansehen"
+  },
+  "referendumCopy": {
+    "heading": "„{title}“ zu einer Wahl hinzufügen",
+    "explain": "Fügt einer Ihrer Wahlen eine Kopie als Abstimmungsvorlage im Entwurf mit 0 Stimmen hinzu. Der Volksentscheid und seine Stimmen bleiben unverändert.",
+    "loadFailed": "Ihre Wahlen konnten nicht geladen werden.",
+    "failed": "Konnte nicht zu dieser Wahl hinzugefügt werden.",
+    "done": "Zu „{election}“ als Vorlage im Entwurf hinzugefügt.",
+    "editCopy": "Kopie bearbeiten",
+    "pick": "Wahl",
+    "none": "Keine Wahl mehr verfügbar",
+    "copy": "Kopie hinzufügen"
   }
 }

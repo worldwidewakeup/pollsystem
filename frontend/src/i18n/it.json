@@ -369,7 +369,9 @@
       "enabledPARTLY": "In parte",
       "enabledNO": "No",
       "enabledHint": "Se un amministratore ha disattivato questo sondaggio: In parte significa in alcuni stati, contee o CAP; No significa ovunque.",
-      "tableEnabled": "Attivo?"
+      "tableEnabled": "Attivo?",
+      "typeReferendum": "Referendum",
+      "copyToElection": "Aggiungi a un'elezione…"
     },
     "createPoll": {
       "heading": "Crea nuovo sondaggio",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "Impossibile caricare le tue elezioni",
       "goesLiveWithElection": "Questo quesito viene pubblicato con la sua elezione, «{title}».",
       "backToElection": "Torna all’elezione"
+    },
+    "referendum": {
+      "pickArea": "Scegli gli stati o le contee interessati da questo referendum, oppure Tutto il paese.",
+      "parentElection": "Elezione principale (facoltativa)",
+      "noParent": "Nessuna: votato da solo",
+      "parentHint": "Scegliendo una delle tue elezioni, vi si aggiunge una copia di questo referendum come quesito in bozza con 0 voti. Il referendum mantiene i propri voti.",
+      "copiedOnto": "Copiato in:",
+      "area": "Chi può votare",
+      "areaHint": "Possono votare solo i residenti in quest'area. Tutto il paese significa chiunque."
     }
   },
   "zipSetter": {
@@ -980,5 +991,27 @@
     "privacyNote": "Per la privacy, una contea o uno Stato con meno di {n} partecipanti non viene mostrato da solo.",
     "liveNote": "Dati in tempo reale (super): tutti i luoghi sono mostrati.",
     "loadFailed": "Impossibile caricare la mappa"
+  },
+  "referendum": {
+    "label": "Referendum",
+    "areaLabel": "Chi può votare: i residenti di {area}",
+    "closed": "Questo referendum è chiuso.",
+    "pickYesNo": "Scegli Sì o No.",
+    "saved": "Il tuo voto è stato salvato.",
+    "saveFailed": "Impossibile salvare il voto.",
+    "submit": "Vota",
+    "update": "Aggiorna il voto",
+    "results": "Vedi i risultati"
+  },
+  "referendumCopy": {
+    "heading": "Aggiungi «{title}» a un'elezione",
+    "explain": "Aggiunge una copia a una delle tue elezioni come quesito in bozza con 0 voti. Il referendum e i suoi voti restano invariati.",
+    "loadFailed": "Impossibile caricare le tue elezioni.",
+    "failed": "Impossibile aggiungerlo a quell'elezione.",
+    "done": "Aggiunto a «{election}» come quesito in bozza.",
+    "editCopy": "Modifica la copia",
+    "pick": "Elezione",
+    "none": "Nessuna elezione disponibile",
+    "copy": "Aggiungi copia"
   }
 }

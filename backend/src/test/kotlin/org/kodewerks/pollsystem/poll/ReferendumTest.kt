@@ -118,6 +118,11 @@ class ReferendumTest : AbstractIntegrationTest() {
         val r = referendum(c, "Library levy", ScopeLevel.STATE, listOf(wa), electionId = e.id)
         assertThat(r.election).isNull()
         assertThat(measureApi.get(r.id).copies.single().electionId).isEqualTo(e.id)
+        assertThat(measureApi.get(r.id).areaLabel).isEqualTo("Washington")
+        // Saving again with the same Parent Election doesn't copy twice.
+        measures.update(r.id, c, BallotMeasureDraftRequest(pollTypeId = 4L, electionId = e.id, title = "Library levy, revised",
+            summary = "s", effectiveDate = LocalDate.now().plusDays(60), closeDate = close, scopeLevel = ScopeLevel.STATE, regionIds = listOf(wa)))
+        assertThat(measureApi.get(r.id).copies).hasSize(1)
 
         assertThatThrownBy {
             measures.saveDraft(c, BallotMeasureDraftRequest(pollTypeId = 3L, electionId = null, title = "No election",

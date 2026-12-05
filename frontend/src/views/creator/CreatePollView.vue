@@ -84,6 +84,13 @@ function reset() {
         :poll-type-id="selected.id"
       />
 
+      <!-- A referendum (2026-12-05): a ballot measure with its own area, voted on by itself. -->
+      <BallotMeasureForm
+        v-else-if="selected.pollType === POLL_TYPE.REFERENDUM"
+        :poll-type-id="selected.id"
+        referendum
+      />
+
       <div v-else class="rounded-md border border-orange-400 bg-orange-50 p-4">
         <p class="m-0 text-sm text-slate-700">
           {{ $t('creator.createPoll.unsupportedTypePre') }} <strong class="font-semibold">{{ selected.name }}</strong> {{ $t('creator.createPoll.unsupportedTypePost') }}

@@ -105,7 +105,10 @@ class BallotMeasureService(
         )
         purviews.replacePurview(PollKind.BALLOT_MEASURE, saved.id, scope, if (scope == ScopeLevel.NATIONAL) emptyList() else regions)
         grants.requireCovers(creator, pt, purviews.purviewOf(PollKind.BALLOT_MEASURE, saved.id))
-        dto.electionId?.let { copyToElection(saved.id, it, creator) }
+        // Saving again with the same Parent Election doesn't copy twice.
+        dto.electionId?.let { eid ->
+            if (measures.findByCopiedFromId(saved.id).none { it.election?.id == eid }) copyToElection(saved.id, eid, creator)
+        }
         return saved
     }
 

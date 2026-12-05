@@ -369,7 +369,9 @@
       "enabledPARTLY": "部分",
       "enabledNO": "否",
       "enabledHint": "管理员是否已关闭此投票：“部分”表示在某些州、县或邮编；“否”表示所有地区。",
-      "tableEnabled": "已启用？"
+      "tableEnabled": "已启用？",
+      "typeReferendum": "公投",
+      "copyToElection": "添加到选举…"
     },
     "createPoll": {
       "heading": "创建新投票",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "加载您的选举失败",
       "goesLiveWithElection": "此议案将在其选举“{title}”发布时一同发布。",
       "backToElection": "返回选举"
+    },
+    "referendum": {
+      "pickArea": "请选择本次公投涵盖的州或县，或选择“全国”。",
+      "parentElection": "所属选举（可选）",
+      "noParent": "无：单独投票",
+      "parentHint": "选择您的某个选举后，会将本公投的副本作为得票为 0 的草稿投票议案添加到该选举中。公投本身的票数保持不变。",
+      "copiedOnto": "已复制到：",
+      "area": "谁可以投票",
+      "areaHint": "只有居住在此区域的人可以投票。“全国”表示任何人。"
     }
   },
   "zipSetter": {
@@ -980,5 +991,27 @@
     "privacyNote": "为保护隐私，受访者少于 {n} 人的县或州不会单独显示。",
     "liveNote": "实时人数（超级管理员）：显示所有地点。",
     "loadFailed": "无法加载地图"
+  },
+  "referendum": {
+    "label": "公投",
+    "areaLabel": "谁可以投票：居住在{area}的人",
+    "closed": "本次公投已结束。",
+    "pickYesNo": "请选择是或否。",
+    "saved": "您的投票已保存。",
+    "saveFailed": "无法保存您的投票。",
+    "submit": "投票",
+    "update": "更新投票",
+    "results": "查看结果"
+  },
+  "referendumCopy": {
+    "heading": "将“{title}”添加到选举",
+    "explain": "这会将副本作为得票为 0 的草稿议案添加到您的某个选举中。公投及其票数保持不变。",
+    "loadFailed": "无法加载您的选举。",
+    "failed": "无法添加到该选举。",
+    "done": "已作为草稿议案添加到“{election}”。",
+    "editCopy": "编辑副本",
+    "pick": "选举",
+    "none": "没有可添加的选举",
+    "copy": "添加副本"
   }
 }

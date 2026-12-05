@@ -62,7 +62,9 @@ data class BallotMeasureDto(
     val copiedFromId: Long? = null,
     val copiedFromTitle: String? = null,
     /** A referendum: the ballot measures copied from it. */
-    val copies: List<MeasureCopyDto> = emptyList()
+    val copies: List<MeasureCopyDto> = emptyList(),
+    /** A referendum's area, for people: "Nationwide", "Washington", "Whatcom (WA), Skagit (WA)". */
+    val areaLabel: String? = null
 ) {
     companion object {
         fun from(b: BallotMeasure) = BallotMeasureDto(
@@ -104,6 +106,7 @@ class BallotMeasureController(
                 scopeLevel = purviews.scopeLevelOf(rows),
                 regionIds = purviews.regionIdsOf(rows),
                 regionStateIds = purviews.regionStateIdsOf(rows),
+                areaLabel = purviews.regionLabel(rows),
                 copies = measures.findByCopiedFromId(b.id).sortedBy { it.id }.mapNotNull { c ->
                     c.election?.let { MeasureCopyDto(c.id, it.id, it.title, c.status) }
                 }

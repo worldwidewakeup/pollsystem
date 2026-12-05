@@ -1,7 +1,7 @@
 ---
 title: How your polls are doing
 summary: Your dashboard at a glance, and each poll's report: participation, reach, highlights.
-order: 5
+order: 6
 ---
 
 # How your polls are doing

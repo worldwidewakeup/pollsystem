@@ -369,7 +369,9 @@
       "enabledPARTLY": "Delvis",
       "enabledNO": "Nei",
       "enabledHint": "Om en admin har slått av denne avstemningen: Delvis betyr i noen delstater, fylker eller postnumre; Nei betyr overalt.",
-      "tableEnabled": "Aktiv?"
+      "tableEnabled": "Aktiv?",
+      "typeReferendum": "Folkeavstemning",
+      "copyToElection": "Legg til et valg…"
     },
     "createPoll": {
       "heading": "Opprett ny avstemning",
@@ -503,6 +505,15 @@
       "electionsLoadFailed": "Kunne ikke laste valgene dine",
       "goesLiveWithElection": "Denne saken publiseres når valget «{title}» publiseres.",
       "backToElection": "Tilbake til valget"
+    },
+    "referendum": {
+      "pickArea": "Velg delstatene eller fylkene denne folkeavstemningen gjelder, eller velg Hele landet.",
+      "parentElection": "Overordnet valg (valgfritt)",
+      "noParent": "Ingen: stemmes over alene",
+      "parentHint": "Velger du et av valgene dine, legges en kopi av denne folkeavstemningen til som et utkast til avstemningssak med 0 stemmer. Folkeavstemningen beholder sine egne stemmer.",
+      "copiedOnto": "Kopiert til:",
+      "area": "Hvem kan stemme",
+      "areaHint": "Bare de som bor i dette området kan stemme. Hele landet betyr alle."
     }
   },
   "zipSetter": {
@@ -1033,5 +1044,27 @@
     "privacyNote": "Av personvernhensyn vises ikke et county eller en delstat med færre enn {n} deltakere for seg.",
     "liveNote": "Sanntidstall (super): alle steder vises.",
     "loadFailed": "Kunne ikke laste kartet"
+  },
+  "referendum": {
+    "label": "Folkeavstemning",
+    "areaLabel": "Hvem kan stemme: de som bor i {area}",
+    "closed": "Denne folkeavstemningen er stengt.",
+    "pickYesNo": "Velg Ja eller Nei.",
+    "saved": "Stemmen din er lagret.",
+    "saveFailed": "Kunne ikke lagre stemmen din.",
+    "submit": "Stem",
+    "update": "Oppdater stemmen",
+    "results": "Se resultatene"
+  },
+  "referendumCopy": {
+    "heading": "Legg «{title}» til et valg",
+    "explain": "Legger en kopi til et av valgene dine som et utkast til avstemningssak med 0 stemmer. Folkeavstemningen og stemmene blir som de er.",
+    "loadFailed": "Kunne ikke laste valgene dine.",
+    "failed": "Kunne ikke legge den til i det valget.",
+    "done": "Lagt til i «{election}» som utkast.",
+    "editCopy": "Rediger kopien",
+    "pick": "Valg",
+    "none": "Ingen flere valg å legge den til",
+    "copy": "Legg til kopi"
   }
 }

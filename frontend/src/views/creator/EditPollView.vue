@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { BallotMeasureDetail } from '@/types'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -45,16 +46,7 @@ interface ElectionDto {
   candidates: CandidateDto[]
 }
 
-interface BallotMeasureDto {
-  id: number
-  pollTypeId: number
-  electionId: number
-  title: string
-  summary: string
-  effectiveDate: string
-  status: string
-  closeDate: string | null
-}
+type BallotMeasureDto = BallotMeasureDetail
 
 const route = useRoute()
 const type = computed(() => String(route.params.type))
@@ -167,8 +159,13 @@ watch([type, id], load, { immediate: true })
         title: ballotMeasure.title,
         summary: ballotMeasure.summary,
         effectiveDate: ballotMeasure.effectiveDate,
-        closeDate: ballotMeasure.closeDate
+        closeDate: ballotMeasure.closeDate,
+        scopeLevel: ballotMeasure.scopeLevel,
+        regionIds: ballotMeasure.regionIds,
+        regionStateIds: ballotMeasure.regionStateIds,
+        copies: ballotMeasure.copies
       }"
+      :referendum="ballotMeasure.referendum"
     />
   </div>
 </template>

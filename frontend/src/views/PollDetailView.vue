@@ -4,6 +4,8 @@ import axios from 'axios'
 import { useRoute, useRouter } from 'vue-router'
 import QuestionnaireResponseForm from '@/components/QuestionnaireResponseForm.vue'
 import ElectionResponseForm from '@/components/ElectionResponseForm.vue'
+import ReferendumResponseForm from '@/components/ReferendumResponseForm.vue'
+import type { BallotMeasureDetail } from '@/types'
 
 const route = useRoute()
 const router = useRouter()
@@ -14,14 +16,18 @@ const focusMeasure = computed(() => Number(route.query.measure) || null)
 const review = computed(() => route.query.review === '1')
 
 // A ballot measure is voted on with its election (decided 2026-10-15): its own
-// page sends you to the election's form, scrolled to the measure.
+// page sends you to the election's form, scrolled to the measure. A referendum
+// (no election, 2026-12-05) is voted on here, by itself.
 const measureError = ref(false)
+const referendum = ref<BallotMeasureDetail | null>(null)
 watch([type, id], async ([t, i]) => {
+  referendum.value = null
   if (t !== 'ballot-measure') return
   measureError.value = false
   try {
-    const m = (await axios.get<{ electionId: number }>(`/api/polls/ballot-measures/${i}`)).data
-    router.replace({ path: `/polls/election/${m.electionId}`, query: { measure: String(i) } })
+    const m = (await axios.get<BallotMeasureDetail>(`/api/polls/ballot-measures/${i}`)).data
+    if (m.electionId == null) referendum.value = m
+    else router.replace({ path: `/polls/election/${m.electionId}`, query: { measure: String(i) } })
   } catch {
     measureError.value = true
   }
@@ -43,7 +49,8 @@ watch([type, id], async ([t, i]) => {
       :review="review"
     />
     <template v-else-if="type === 'ballot-measure'">
-      <p v-if="measureError" class="text-sm text-red-700">{{ $t('ballotMeasure.loadFailed') }}</p>
+      <ReferendumResponseForm v-if="referendum" :key="referendum.id" :measure="referendum" :review="review" />
+      <p v-else-if="measureError" class="text-sm text-red-700">{{ $t('ballotMeasure.loadFailed') }}</p>
       <p v-else class="text-sm text-slate-600">{{ $t('common.loading') }}</p>
     </template>
     <div v-else class="rounded-md border border-orange-400 bg-orange-50 p-4">

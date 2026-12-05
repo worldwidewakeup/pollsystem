@@ -61,6 +61,28 @@ logged.
 
 ---
 
+## 2026-12-05 — District map: a measure's Yes in lime green, No in red
+
+**Requested:**
+
+> for the coloring of the results in the district map, can we use lime green
+> for yes results percentage and red for no results?
+
+**Changed:** On the district map (`/maps/XX`), a ballot measure's Yes
+percentage is lime green (`#32cd32`) and its No percentage red (`#ff3b3b`).
+That applies to each district's label on the map and to the selected
+district's "Yes … / No …" line. The leading answer stays bold, and the "/"
+keeps the top 2 row's color. These two colors are fixed: they aren't among
+the viewer's color boxes. The help page (Viewing results) says so.
+
+**Verified:** vue-tsc clean. Screenshots of local `/maps/CA` with
+Proposition 1: District 12's label reads 86% (lime green) / 14% (red), and
+the details line "Yes 86% / No 14%" uses the same colors.
+
+**Commit:** `1587985`
+
+---
+
 ## 2026-12-05 — Results map: an empty map explains itself, opens on the poll's area, any state zooms
 
 **Requested:**

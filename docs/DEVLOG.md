@@ -61,6 +61,63 @@ logged.
 
 ---
 
+## 2026-12-05 — "Ballot Measure" is its own name; types are told apart by number (phase 1 of 2)
+
+**Requested:**
+
+> So right now, a creator can create an election, questionnaire and ballot
+> measure/referendum, and if creating a ballot measure, the election must
+> already exist, which is what we want. I'm assuming we don't have a poll
+> type of referendum, the word "referendum" is only being used in titles, no
+> actual type = referendum, is that correct?
+
+> go with (a) since we're going to create a new poll type named Referendum
+> and it's the same as a ballot measure but it will need a purview field to
+> capture the state or county (that's as granular as it needs) it's related
+> to, but for now let's do a 2 phase change, first phase = (a) above, second
+> phase we can consider the stuff about the new poll type.
+
+**Found:**
+
+- There are three kinds (`ELECTION`, `QUESTIONNAIRE`, `BALLOT_MEASURE`). The
+  third poll type's name was "Referendum/Ballot Measure", so "referendum"
+  was a label, not a type.
+- The Create Poll page chose each form by matching that exact name.
+- Every non-English language translated "ballot measure" as its word for
+  referendum.
+
+**Changed (phase 1):**
+
+- **V51:** poll type 3 is renamed "Ballot Measure". Every measure keeps its
+  type.
+- **The Create Poll page picks the form by the type's number** (`POLL_TYPE`
+  in `types/index.ts`), not its name.
+- **42 translated strings** say ballot measure, not referendum:
+  - es: medida electoral; fr: mesure électorale;
+  - de: Abstimmungsvorlage; it: quesito elettorale;
+  - pt-BR: medida eleitoral; nb: avstemningssak;
+  - ja: 投票案件; zh-CN: 投票提案;
+  - plus the English home card.
+- **The backend tests'** name lookups, the end-to-end test's click, the
+  three help pages and E2E-TRACEABILITY use the new name.
+
+**Phase 2 (not started):** a Referendum type, like a ballot measure but with
+its own purview, limited to a state or county.
+
+**Verified:**
+
+- SuperPollTypeControllerTest 3, AdminPollsControllerTest 19 and
+  BallotMeasureServiceTest 5 pass.
+- vue-tsc clean; frontend 219 pass.
+- On local, V51 applied, and the types read Election, Questionnaire,
+  Ballot Measure.
+- The e2e `creator-creates-ballot-measure` passed against local (19.7 s),
+  choosing **Ballot Measure** on the Create Poll page.
+
+**Commit:** `12c093a`
+
+---
+
 ## 2026-12-04 — Results: a map of where each poll's respondents live
 
 **Requested:**

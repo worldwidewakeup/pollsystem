@@ -61,6 +61,48 @@ logged.
 
 ---
 
+## 2026-12-05 — Results map: an empty map explains itself, opens on the poll's area, any state zooms
+
+**Requested:**
+
+> The map, this one for instance
+> http://localhost:3000/polls/election/794/results/map?within=1&outside=1&show=percent&choice=47,
+> doesn't seem to zoom. When the poll is for 2026 Midterm California
+> District 12 and I click on the state of California nothing happens.
+
+> a,b and c
+
+**Found:** poll 794 has 6 respondents: 5 in Los Angeles and 1 in Whatcom,
+WA. Washington's 1 is under the minimum, and showing California's 5 would
+give away the Whatcom voter by subtraction (6 − 5), so the fold hid
+everyone. There was no bubble to click, and only states with bubbles were
+clickable. With only in-area respondents, California and Los Angeles show.
+
+**Changed:**
+
+- **(c)** If including everyone shows nothing but the poll's own area would,
+  the map opens on the area (zoomed in when it's one state), with a note
+  saying why. This happens only on first load; ticking the box again shows
+  everyone as asked.
+- **(a)** A blank map says why ("None of the 6 respondents can be shown…"),
+  with a **Show only respondents within the poll's area** button.
+- **(b)** Any state can be clicked to zoom in. One with nothing to show says
+  "No place in Texas has enough respondents to show".
+- 9 languages.
+
+**Verified:**
+
+- vue-tsc clean.
+- e2e `viewer-reads-results-map`: both tests pass. The new one copies poll
+  794 (5 in Los Angeles, 1 in Whatcom) and covers the auto-narrowing, the
+  explanation and button, and zooming into California and Texas.
+- A screenshot of the poll 794 link: it opens on California, Los Angeles at
+  Dem. 100%, with the note.
+
+**Commit:** `07be8a0`
+
+---
+
 ## 2026-12-05 — Results by place: the map shows how each place voted; the Finder goes
 
 **Requested:**

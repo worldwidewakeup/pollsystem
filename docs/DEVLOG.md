@@ -61,6 +61,90 @@ logged.
 
 ---
 
+## 2026-12-05 — Referendum: a ballot measure with its own area, voted on straight away (phase 2 of 2)
+
+**Requested:**
+
+> Here's how I see the 'Referendum' poll type, while a ballotmeasure is a
+> statewide poll, a referendum goes a step further and can be associated with
+> a county, so the choices for referendum as far as purview are state or
+> state/county, while a ballotmeasure needs an election to attach it to
+> exists, a referendum on the other hand can be voted on straight away and
+> the voter should be located within the purview of the referendum, if the
+> purview is 'Nationwide' then anyone in the US can vote on it. While a
+> ballotmeasure has a field 'Select an election' field which is required, for
+> a referendum this field is optional but if it is chosen then the referendum
+> is copied into a ballotmeasure type and added to the election. Thoughts?
+
+> I'm thinking that a referendum needs to be a copy since a county can vote
+> on a referendum and result in 10 votes in favor of the referendum then
+> that's all the votes it gets until the close date passes then a creator
+> decides to include that referendum in his/her statewide poll, whether it's
+> a midterm poll or other and the act of attaching the referendum to the
+> election copies the referendum data to a ballotmeasure with 0 votes and
+> keeps the referendum with it's 10 votes. So connecting the optional
+> 'Parent Election' effectively turns the referendum into the original
+> referendum plus a zero vote ballotmeasure connected to the election.
+> Thoughts?
+
+> 1c, 2 yes, 3 own-only, 4 draft, 5 several, 6 yes
+
+**Decided:**
+
+- 1c: both an **Add to an election…** action and the optional **Parent
+  Election** field on the form.
+- 2: a referendum can be copied onto several elections, once per election.
+- 3: only your own referendums onto your own elections.
+- 4: a copy starts as a draft.
+- 5: a referendum can cover several states or counties.
+- 6: only residents of its area can vote (Nationwide: anyone).
+- Mine: a Ballot Measure grant also covers Referendum. A referendum is stored
+  as a ballot measure (type 4), not a new kind, so results, History, blocks,
+  the respondents map and emails work unchanged.
+
+**Changed:**
+
+- **V52:** poll type 4 "Referendum". A measure's election is optional, and
+  required unless it's a referendum (CHECK). `copied_from_id`, unique per
+  election.
+- **Backend:**
+  - a referendum's area is its own (`PollPurviewService`);
+  - only residents vote (`BallotRules.requireResident`);
+  - `POST /api/polls/ballot-measures/{id}/copy-to-election`: a draft ballot
+    measure with the same title, summary and effective date, the election's
+    area and close date, and 0 votes; History on both polls;
+  - the Parent Election on the form copies too; saving again doesn't copy
+    twice;
+  - search, Manage Polls, the creator dashboard and My Ballots handle a
+    measure without an election and flag referendums.
+- **Frontend:**
+  - Create Poll → **Referendum**: the ballot measure form with **Who can
+    vote** (Nationwide, whole states, counties), an optional Parent Election,
+    and the elections it's been copied onto;
+  - the dashboard's Type reads Referendum; **Add to an election…** opens a
+    dialog listing your elections it isn't on yet;
+  - a referendum's page is its own voting form, not a redirect to an
+    election;
+  - search and Manage Polls label referendums;
+  - 9 languages; help: Creating a referendum, and Referendums in Answering
+    polls.
+
+**Verified:**
+
+- ReferendumTest 4 (area, residents only, nationwide, search, copying,
+  Parent Election, grants) and the related suites pass (AdminPolls 19,
+  BallotMeasure 10, CreatorGrantGuard 8, PollSearch 11, MyBallots 1, maps 9).
+- vue-tsc clean; frontend 35 files pass; help 7 pass.
+- Local: V52 applied. The new e2e `creator-creates-referendum` passed (build,
+  publish, copy onto a draft election, resident votes, outsider refused), and
+  `creator-creates-ballot-measure`, `creator-edits-election-and-its-measures`
+  and `user-answers-election-and-measure` still pass. The referendum's results
+  show its own area (Colorado).
+
+**Commits:** `5ca3183` (backend), `91a7114` (frontend)
+
+---
+
 ## 2026-12-05 — Prod backend v38: respondents map (V50) and the Ballot Measure name (V51) (verified)
 
 **Requested:** the user ran

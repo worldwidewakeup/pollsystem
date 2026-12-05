@@ -61,6 +61,28 @@ logged.
 
 ---
 
+## 2026-12-05 — A referendum's creator needn't live in its area (decision)
+
+**Requested:**
+
+> The creator of a referendum need not live within the purview of the
+> referendum.
+
+**Decision:** Creating and publishing a referendum checks only the creator's
+grant (a Ballot Measure or Referendum grant covering the area), never where
+the creator lives. Living in the area is a rule for **voters** only. The code
+already worked this way, so nothing in it changed.
+
+**Changed:** ReferendumTest now gives its creator a Los Angeles zip (90001)
+explicitly while creating and publishing Washington referendums. The help
+page "Creating a referendum" says you don't have to live in the area.
+
+**Verified:** ReferendumTest 4 pass.
+
+**Commit:** `5c280cb`
+
+---
+
 ## 2026-12-05 — Referendum: a ballot measure with its own area, voted on straight away (phase 2 of 2)
 
 **Requested:**

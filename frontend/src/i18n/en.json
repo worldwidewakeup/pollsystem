@@ -1327,7 +1327,11 @@
     "show_locations": "Locations",
     "tied": "Tied",
     "placeVoters": "No respondents live here | 1 respondent lives here | {n} respondents live here",
-    "noVotesHere": "No votes here on this."
+    "noVotesHere": "No votes here on this.",
+    "emptyWhy": "No respondents can be shown | The only respondent can't be shown on the map: places with fewer than {min} respondents aren't shown on their own, and a small remainder isn't left to be worked out by subtraction. | None of the {n} respondents can be shown on the map: places with fewer than {min} respondents aren't shown on their own, and a small remainder isn't left to be worked out by subtraction.",
+    "onlyWithin": "Show only respondents within the poll's area",
+    "zoomedEmpty": "No place in {state} has enough respondents to show ({min} or more).",
+    "autoNarrowed": "Showing only respondents within the poll's area: with everyone included, no place had enough respondents to show without giving away a smaller group (fewer than {min}). Tick the second box above to include everyone."
   },
   "referendum": {
     "label": "Referendum",

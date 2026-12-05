@@ -1053,7 +1053,11 @@
     "show_locations": "Steder",
     "tied": "Uavgjort",
     "placeVoters": "Ingen deltakere bor her | 1 deltaker bor her | {n} deltakere bor her",
-    "noVotesHere": "Ingen stemmer her om dette."
+    "noVotesHere": "Ingen stemmer her om dette.",
+    "emptyWhy": "Ingen deltakere kan vises | Den eneste deltakeren kan ikke vises på kartet: steder med færre enn {min} deltakere vises ikke alene, og en liten rest skal ikke kunne regnes ut ved subtraksjon. | Ingen av de {n} deltakerne kan vises på kartet: steder med færre enn {min} deltakere vises ikke alene, og en liten rest skal ikke kunne regnes ut ved subtraksjon.",
+    "onlyWithin": "Vis bare deltakere innenfor avstemningens område",
+    "zoomedEmpty": "Ingen steder i {state} har nok deltakere til å vises ({min} eller flere).",
+    "autoNarrowed": "Viser bare deltakere innenfor avstemningens område: med alle inkludert hadde ingen steder nok deltakere uten å avsløre en mindre gruppe (færre enn {min}). Huk av den andre boksen over for å ta med alle."
   },
   "referendum": {
     "label": "Folkeavstemning",

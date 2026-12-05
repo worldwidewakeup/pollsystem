@@ -1000,7 +1000,11 @@
     "show_locations": "Luoghi",
     "tied": "Parità",
     "placeVoters": "Nessun partecipante vive qui | 1 partecipante vive qui | {n} partecipanti vivono qui",
-    "noVotesHere": "Nessun voto qui su questo."
+    "noVotesHere": "Nessun voto qui su questo.",
+    "emptyWhy": "Nessun partecipante può essere mostrato | L'unico partecipante non può essere mostrato sulla mappa: i luoghi con meno di {min} partecipanti non vengono mostrati da soli, e non si lascia un piccolo resto ricavabile per sottrazione. | Nessuno dei {n} partecipanti può essere mostrato sulla mappa: i luoghi con meno di {min} partecipanti non vengono mostrati da soli, e non si lascia un piccolo resto ricavabile per sottrazione.",
+    "onlyWithin": "Mostra solo i partecipanti nell'area del sondaggio",
+    "zoomedEmpty": "Nessun luogo in {state} ha abbastanza partecipanti da mostrare ({min} o più).",
+    "autoNarrowed": "Sono mostrati solo i partecipanti nell'area del sondaggio: includendo tutti, nessun luogo aveva abbastanza partecipanti senza rivelare un gruppo più piccolo (meno di {min}). Spunta la seconda casella qui sopra per includere tutti."
   },
   "referendum": {
     "label": "Referendum",

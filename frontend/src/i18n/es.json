@@ -1000,7 +1000,11 @@
     "show_locations": "Ubicaciones",
     "tied": "Empate",
     "placeVoters": "Ningún participante vive aquí | 1 participante vive aquí | {n} participantes viven aquí",
-    "noVotesHere": "Aquí no hay votos sobre esto."
+    "noVotesHere": "Aquí no hay votos sobre esto.",
+    "emptyWhy": "No se puede mostrar ningún participante | El único participante no se puede mostrar en el mapa: los lugares con menos de {min} participantes no se muestran por separado, y no se deja un pequeño resto que pueda deducirse por resta. | Ninguno de los {n} participantes se puede mostrar en el mapa: los lugares con menos de {min} participantes no se muestran por separado, y no se deja un pequeño resto que pueda deducirse por resta.",
+    "onlyWithin": "Mostrar solo participantes dentro del área de la encuesta",
+    "zoomedEmpty": "Ningún lugar de {state} tiene suficientes participantes para mostrarse ({min} o más).",
+    "autoNarrowed": "Se muestran solo los participantes dentro del área de la encuesta: con todos incluidos, ningún lugar tenía suficientes participantes sin revelar un grupo más pequeño (menos de {min}). Marque la segunda casilla de arriba para incluir a todos."
   },
   "referendum": {
     "label": "Referéndum",

@@ -55,6 +55,11 @@ const choice = ref<number | null>(route.query.choice ? Number(route.query.choice
 /** The place whose numbers are shown below the map (a state or county FIPS). */
 const picked = ref<string | null>(null)
 
+// (c): the map opened on the poll's own area because everyone included showed nothing.
+const autoNarrowed = ref(false)
+let autoTried = false
+let skipWatch = false
+
 const title = ref('')
 const data = ref<RespondentMap | null>(null)
 const error = ref<string | null>(null)
@@ -87,7 +92,24 @@ async function loadData() {
     if (!within.value) params.withinPurview = 'false'
     if (!outside.value) params.outsidePurview = 'false'
     if (choice.value != null) params[type.value === 'election' ? 'race' : 'question'] = String(choice.value)
-    data.value = (await axios.get<RespondentMap>(`/api/polls/${API_TYPE[type.value]}/${id.value}/results/map`, { params })).data
+    const url = `/api/polls/${API_TYPE[type.value]}/${id.value}/results/map`
+    let got = (await axios.get<RespondentMap>(url, { params })).data
+    // (c) Everyone included but nothing can be shown (a few people elsewhere
+    // would be given away by subtraction): open on the poll's own area
+    // instead, if that shows something, and say so (2026-12-05). Once only,
+    // so unticking and re-ticking the box shows the empty map as asked.
+    if (!autoTried && within.value && outside.value && got.states.length === 0 && got.notShown > 0) {
+      autoTried = true
+      const narrowed = (await axios.get<RespondentMap>(url, { params: { ...params, outsidePurview: 'false' } })).data
+      if (narrowed.states.length > 0) {
+        autoNarrowed.value = true
+        skipWatch = true
+        outside.value = false
+        got = narrowed
+      }
+    }
+    autoTried = true
+    data.value = got
     // Within the poll's area only: open on it (one state, or the states it spans).
     if (zoom.value == null) zoom.value = !outside.value && data.value.focusStates.length === 1 ? data.value.focusStates[0] : null
     choice.value = data.value.choice
@@ -110,7 +132,15 @@ function syncQuery() {
     ...(choice.value != null ? { choice: String(choice.value) } : {}),
   } })
 }
-watch([within, outside], () => { zoom.value = null; syncQuery(); loadData() })
+watch([within, outside], () => {
+  syncQuery()
+  if (skipWatch) { skipWatch = false; return }
+  autoNarrowed.value = false
+  zoom.value = null
+  loadData()
+})
+/** (a): narrow to the poll's own area from the empty-map message. */
+function onlyWithin() { within.value = true; outside.value = false }
 watch(show, syncQuery)
 function pickChoice(v: number) { choice.value = v; syncQuery(); loadData() }
 
@@ -156,8 +186,9 @@ const zoomedCountyLines = computed(() => {
 const zoomedRest = computed(() => zoomed.value ? zoomed.value.count - zoomed.value.counties.reduce((n, c) => n + c.count, 0) : 0)
 const zoomedName = computed(() => zoom.value ? (shapeOf(stateShapes.value, zoom.value)?.properties.name ?? '') : '')
 
+// (b) Any state zooms in, with respondents shown or not (2026-12-05).
 function clickState(fips: string) {
-  if (!zoom.value && byState.value.has(fips)) { zoom.value = fips; picked.value = fips }
+  if (!zoom.value) { zoom.value = fips; picked.value = byState.value.has(fips) ? fips : null }
 }
 function clickBubble(b: Bubble) {
   if (zoom.value) picked.value = b.fips
@@ -234,6 +265,11 @@ const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
     <p v-else-if="data?.mode === 'HIDDEN'" class="text-sm text-slate-600" data-test="map-hidden">{{ $t('respondentMap.hidden') }}</p>
     <p v-else-if="data?.mode === 'SUPPRESSED'" class="text-sm text-slate-600" data-test="map-suppressed">{{ $t('respondentMap.suppressed', { n: data.groupMinimum }) }}</p>
 
+    <!-- (c) Opened on the poll's own area instead of everyone. -->
+    <p v-if="autoNarrowed" class="m-0 mb-3 rounded-md border border-sky-300 bg-sky-50 p-3 text-sm text-sky-900" data-test="map-auto-narrowed">
+      {{ $t('respondentMap.autoNarrowed', { min: data?.groupMinimum ?? 4 }) }}
+    </p>
+
     <template v-if="data && stateShapes.length && (data.mode === 'STEPPED' || data.mode === 'LIVE') && (within || outside)">
       <label v-if="data.choices.length" class="mb-3 flex max-w-xl flex-col gap-1 text-sm font-semibold text-slate-700">
         {{ choiceLabel }}
@@ -275,8 +311,9 @@ const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
           :key="s.id"
           :d="path(s) ?? ''"
           :fill="byState.has(s.id) ? (zoom === s.id ? 'rgba(255,255,255,0.06)' : 'rgba(255,140,0,0.22)') : 'transparent'"
-          :class="!zoom && byState.has(s.id) ? 'cursor-pointer' : ''"
+          :class="!zoom ? 'cursor-pointer' : ''"
           :data-test="byState.has(s.id) ? `state-${s.id}` : undefined"
+          :data-state="s.id"
           @click="clickState(s.id)"
         ><title v-if="byState.has(s.id)">{{ s.properties.name }}: {{ byState.get(s.id)!.count }}</title></path>
         <path v-if="zoom" :d="zoomedCountyLines" fill="none" stroke="#fff" stroke-opacity="0.35" :stroke-width="0.6 * scale" pointer-events="none" />
@@ -328,6 +365,16 @@ const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
         </ul>
       </div>
 
+      <!-- (a) Nothing to show: say why, and offer the poll's own area. -->
+      <div v-if="data.states.length === 0 && data.notShown > 0" class="mt-2 rounded-md border border-orange-300 bg-orange-50 p-3 text-sm text-orange-900" data-test="map-empty">
+        <p class="m-0">{{ $t('respondentMap.emptyWhy', { n: data.notShown, min: data.groupMinimum }, data.notShown) }}</p>
+        <button v-if="outside" type="button" class="mt-2 rounded border border-orange-400 bg-white px-3 py-1 text-sm hover:bg-orange-100" data-test="map-only-within" @click="onlyWithin">
+          {{ $t('respondentMap.onlyWithin') }}
+        </button>
+      </div>
+      <p v-else-if="zoom && !zoomed" class="m-0 mt-2 text-sm text-slate-600" data-test="map-zoomed-empty">
+        {{ $t('respondentMap.zoomedEmpty', { state: zoomedName, min: data.groupMinimum }) }}
+      </p>
       <p class="m-0 mt-2 text-sm text-slate-700" data-test="map-total">{{ $t('respondentMap.total', { n: data.respondents }) }}</p>
       <p v-if="zoom && zoomedRest > 0" class="m-0 mt-1 text-xs text-slate-500" data-test="map-zoomed-rest">
         {{ $t('respondentMap.zoomedRest', { n: zoomedRest, state: zoomedName, min: data.groupMinimum }) }}

@@ -1000,7 +1000,11 @@
     "show_locations": "Orte",
     "tied": "Gleichstand",
     "placeVoters": "Hier wohnen keine Teilnehmenden | Hier wohnt 1 Teilnehmende(r) | Hier wohnen {n} Teilnehmende",
-    "noVotesHere": "Hier keine Stimmen dazu."
+    "noVotesHere": "Hier keine Stimmen dazu.",
+    "emptyWhy": "Keine Teilnehmenden können gezeigt werden | Die einzige teilnehmende Person kann auf der Karte nicht gezeigt werden: Orte mit weniger als {min} Teilnehmenden werden nicht einzeln gezeigt, und ein kleiner Rest darf nicht durch Subtraktion erkennbar sein. | Keine der {n} teilnehmenden Personen kann auf der Karte gezeigt werden: Orte mit weniger als {min} Teilnehmenden werden nicht einzeln gezeigt, und ein kleiner Rest darf nicht durch Subtraktion erkennbar sein.",
+    "onlyWithin": "Nur Teilnehmende im Gebiet der Umfrage zeigen",
+    "zoomedEmpty": "Kein Ort in {state} hat genug Teilnehmende, um gezeigt zu werden ({min} oder mehr).",
+    "autoNarrowed": "Es werden nur Teilnehmende im Gebiet der Umfrage gezeigt: Mit allen hatte kein Ort genug Teilnehmende, ohne eine kleinere Gruppe (weniger als {min}) preiszugeben. Setzen Sie oben das zweite Häkchen, um alle einzubeziehen."
   },
   "referendum": {
     "label": "Volksentscheid",

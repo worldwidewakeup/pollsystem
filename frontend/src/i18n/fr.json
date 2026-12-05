@@ -1053,7 +1053,11 @@
     "show_locations": "Lieux",
     "tied": "Égalité",
     "placeVoters": "Aucun participant ici | 1 participant vit ici | {n} participants vivent ici",
-    "noVotesHere": "Aucun vote ici sur ce point."
+    "noVotesHere": "Aucun vote ici sur ce point.",
+    "emptyWhy": "Aucun participant ne peut être affiché | Le seul participant ne peut pas être affiché sur la carte : les lieux de moins de {min} participants ne sont pas affichés seuls, et un petit reste ne doit pas pouvoir se déduire par soustraction. | Aucun des {n} participants ne peut être affiché sur la carte : les lieux de moins de {min} participants ne sont pas affichés seuls, et un petit reste ne doit pas pouvoir se déduire par soustraction.",
+    "onlyWithin": "Afficher uniquement les participants de la zone du sondage",
+    "zoomedEmpty": "Aucun lieu de {state} n'a assez de participants pour être affiché ({min} ou plus).",
+    "autoNarrowed": "Seuls les participants de la zone du sondage sont affichés : avec tout le monde, aucun lieu n'avait assez de participants sans révéler un plus petit groupe (moins de {min}). Cochez la deuxième case ci-dessus pour inclure tout le monde."
   },
   "referendum": {
     "label": "Référendum",

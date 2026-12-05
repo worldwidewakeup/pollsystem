@@ -43,6 +43,16 @@ class RespondentMapFoldTest {
     }
 
     @Test
+    fun `votes follow the folding, place by place`() {
+        val places = many(4, p("06", "037")) + many(2, p("06", "075"))
+        val votes = List(4) { intArrayOf(1, 0) } + List(2) { intArrayOf(0, 1) }
+        val r = RespondentMapFold.fold(places, 4, raw = false, votes, options = 2)
+        // San Francisco's 2 would stand alone, so Los Angeles folds too: only the state's votes show.
+        assertThat(r.states.single().votes).containsExactly(4, 2)
+        assertThat(r.states.single().counties).isEmpty()
+    }
+
+    @Test
     fun `a super sees every place with its exact count`() {
         val r = RespondentMapFold.fold(many(1, p("06", "075")) + many(1, p("16", "001")) + many(1, null), 4, raw = true)
         assertThat(r.states.map { it.fips to it.count }).containsExactly("06" to 1, "16" to 1)
@@ -101,6 +111,39 @@ class RespondentMapTest : AbstractIntegrationTest() {
         assertThat(live.mode).isEqualTo("LIVE")
         assertThat(live.states.single { it.initial == "CA" }.counties.map { it.fips to it.count })
             .containsExactly("06037" to 5, "06073" to 1, "06075" to 4)
+    }
+
+    @Test
+    fun `each place's votes by party, for the race picked, folded like the counts`() {
+        val c = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "rmap3")
+        val e = service.saveDraft(c, ElectionDraftRequest(
+            pollTypeId = 1L, title = "Respondent map votes", date = LocalDate.now().plusDays(10), scopeLevel = ScopeLevel.NATIONAL,
+            candidates = listOf(CandidateInput("A", "Democratic", "Governor"), CandidateInput("B", "Republican", "Governor"),
+                CandidateInput("C", "Democratic", "Senator"), CandidateInput("D", "Republican", "Senator"))
+        )).id
+        service.publish(e, c, confirmed = true)
+        val cs = candidates.findByElectionId(e).associateBy { it.name }
+        fun vote(zip: String, n: Int, picks: Set<String>) = repeat(n) {
+            val v = fixtures.createUser(zipcode = zip, emailPrefix = "rmap3-v")
+            votes.submit(AppUserDetails(v), e, SubmitElectionResponsesRequest(cs.values.map { CandidateAnswerInput(it.id, it.name in picks) }))
+        }
+        vote("90001", 5, setOf("A", "D"))   // Los Angeles: Democratic governor, Republican senator
+        vote("98225", 4, setOf("B", "C"))   // Whatcom: the other way round
+        vote("92101", 4, setOf("A", "C"))   // San Diego: Democratic both
+
+        val gov = map.map("elections", e)
+        assertThat(gov.choices.map { it.label }).containsExactly("Governor", "Senator")
+        assertThat(gov.choice).isEqualTo(cs.getValue("A").office.id)
+        assertThat(gov.options).containsExactly("Democratic", "Republican")
+        val ca = gov.states.single { it.initial == "CA" }
+        assertThat(ca.votes).containsExactly(9, 0)
+        assertThat(ca.counties.map { it.fips to it.votes }).containsExactly("06037" to listOf(5, 0), "06073" to listOf(4, 0))
+        assertThat(gov.states.single { it.initial == "WA" }.votes).containsExactly(0, 4)
+
+        val sen = map.map("elections", e, race = cs.getValue("C").office.id)
+        assertThat(sen.choice).isEqualTo(cs.getValue("C").office.id)
+        assertThat(sen.states.single { it.initial == "CA" }.votes).containsExactly(4, 5)
+        assertThat(sen.states.single { it.initial == "WA" }.counties.single().votes).containsExactly(4, 0)
     }
 
     @Test

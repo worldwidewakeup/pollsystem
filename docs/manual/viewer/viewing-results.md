@@ -82,8 +82,7 @@ members, not official results or a forecast.
 Under a question, candidate or measure, **N public comments** opens the
 comments people chose to make public. They're anonymous, and follow the same
 rules as the results: none until the poll has its minimum number of
-respondents, and new ones appear with each step. If you narrow the results by place, only comments from
-people in that group show.
+respondents, and new ones appear with each step.
 
 ## Inside or outside the poll's area
 
@@ -105,29 +104,36 @@ either group is too small to show without narrowing down who's in it, both say
 
 A ballot measure covers the same area as the election it belongs to.
 
-## Narrowing by place
+## Results by place
 
-You can also look at the respondents from a particular place:
+**Map: where respondents live and how each place voted**, at the top of the
+results, opens a map of the US with a bubble for each state; click a state to
+zoom into its counties. The bigger the bubble, the more respondents live
+there.
 
-1. Pick one or more **States**.
-2. Optionally narrow to **Counties**, then **Zipcodes**.
-3. Press **Apply**. **Clear** removes the place filter.
+- **Number | Percent | Locations**, at the top of the map: Number and Percent
+  label each bubble with how that place voted, and color it by the leading
+  choice; Locations shows only how many people responded from there.
+- **Race** (elections) or **Question** (questionnaires): which one the map
+  shows. Elections show votes by party; ballot measures and referendums show
+  Yes and No.
+- **Click a bubble** for that place's details: how many respondents live
+  there, and each choice's number and percentage.
 
-The line above the results shows how many respondents are counted, and which
-filter is applied.
+A place with fewer than **4** respondents isn't shown on its own: it's
+counted only in its state's bubble.
 
 ## Why are the results hidden?
 
 You may see "Not enough responses in this group to display (privacy
-protection)". It appears when you've narrowed the results (by place, or by
-unticking one of the two boxes) to a group of **fewer than 4 people**. With so
+protection)". It appears when you've narrowed the results (by unticking one
+of the two boxes) to a group of **fewer than 4 people**. With so
 few people in a group, the results could reveal how particular people voted.
 
-To see results again, widen your choice: pick a larger area, **Clear** the place
-filter, or tick both boxes.
+To see results again, tick both boxes.
 
 If the page says how many people have responded so far but shows no results,
 the poll hasn't reached the minimum yet (4, once BallotBox has 100 voters).
 
 People who haven't entered a zipcode yet can't be placed, so they appear only in
-the full, unfiltered results.
+the full results, not on the map.

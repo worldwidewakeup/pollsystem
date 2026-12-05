@@ -1303,10 +1303,10 @@
     "count": "{n} selected"
   },
   "respondentMap": {
-    "link": "Map of where respondents live",
-    "title": "Where respondents live",
+    "link": "Map: where respondents live and how each place voted",
+    "title": "Results by place",
     "backToResults": "Back to the results",
-    "intro": "Each bubble is how many people responded from that state, or from that county when you zoom into a state. The bigger the bubble, the more respondents. It shows counts only, never how anyone answered.",
+    "intro": "Each bubble is a state, or a county once you zoom into a state. The bigger the bubble, the more respondents live there. Number and Percent label each place with how it voted; Locations shows how many responded from there. Click a bubble for its details.",
     "pickGroup": "Tick at least one of the two groups.",
     "hidden": "There are no results yet, so there's no map either.",
     "suppressed": "Fewer than {n} people are in this group, so it isn't shown.",
@@ -1316,9 +1316,18 @@
     "total": "{n} respondents in this view.",
     "zoomedRest": "{n} more in {state} live in counties with fewer than {min} respondents, so they're counted only in the state's bubble.",
     "notShown": "{n} more live in places with too few respondents to show, or haven't given a zipcode.",
-    "privacyNote": "For privacy, a county or state with fewer than {n} respondents isn't shown on its own.",
+    "privacyNote": "For privacy, a county or state with fewer than {n} respondents isn't shown on its own, and neither is how it voted.",
     "liveNote": "Live counts (super): every place is shown, however few.",
-    "loadFailed": "Couldn't load the map"
+    "loadFailed": "Couldn't load the map",
+    "race": "Race",
+    "question": "Question",
+    "showLabel": "Show",
+    "show_number": "Number",
+    "show_percent": "Percent",
+    "show_locations": "Locations",
+    "tied": "Tied",
+    "placeVoters": "No respondents live here | 1 respondent lives here | {n} respondents live here",
+    "noVotesHere": "No votes here on this."
   },
   "referendum": {
     "label": "Referendum",

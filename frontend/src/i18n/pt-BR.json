@@ -976,10 +976,10 @@
     "count": "{n} selecionados"
   },
   "respondentMap": {
-    "link": "Mapa de onde vivem os participantes",
-    "title": "Onde vivem os participantes",
+    "link": "Mapa: onde vivem os participantes e como cada lugar votou",
+    "title": "Resultados por lugar",
     "backToResults": "Voltar aos resultados",
-    "intro": "Cada bolha mostra quantas pessoas responderam daquele estado, ou daquele condado ao aproximar um estado. Quanto maior a bolha, mais respostas. Mostra só números, nunca como alguém respondeu.",
+    "intro": "Cada bolha é um estado, ou um condado ao ampliar um estado. Quanto maior a bolha, mais participantes moram lá. Número e Porcentagem mostram como cada lugar votou; Locais mostra quantos responderam de lá. Clique em uma bolha para ver os detalhes.",
     "pickGroup": "Marque pelo menos um dos dois grupos.",
     "hidden": "Ainda não há resultados, então também não há mapa.",
     "suppressed": "Este grupo tem menos de {n} pessoas, então não é mostrado.",
@@ -989,9 +989,18 @@
     "total": "{n} participantes nesta visão.",
     "zoomedRest": "Mais {n} em {state} vivem em condados com menos de {min} participantes, então contam só na bolha do estado.",
     "notShown": "Mais {n} vivem em lugares com poucos participantes para mostrar, ou não informaram um CEP.",
-    "privacyNote": "Por privacidade, um condado ou estado com menos de {n} participantes não aparece sozinho.",
+    "privacyNote": "Por privacidade, um condado ou estado com menos de {n} participantes não é mostrado sozinho, nem como votou.",
     "liveNote": "Números ao vivo (super): todos os lugares aparecem.",
-    "loadFailed": "Não foi possível carregar o mapa"
+    "loadFailed": "Não foi possível carregar o mapa",
+    "race": "Disputa",
+    "question": "Pergunta",
+    "showLabel": "Mostrar",
+    "show_number": "Número",
+    "show_percent": "Porcentagem",
+    "show_locations": "Locais",
+    "tied": "Empate",
+    "placeVoters": "Nenhum participante mora aqui | 1 participante mora aqui | {n} participantes moram aqui",
+    "noVotesHere": "Nenhum voto aqui sobre isto."
   },
   "referendum": {
     "label": "Referendo",

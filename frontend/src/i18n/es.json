@@ -976,10 +976,10 @@
     "count": "{n} seleccionados"
   },
   "respondentMap": {
-    "link": "Mapa de dónde viven quienes respondieron",
-    "title": "Dónde viven quienes respondieron",
+    "link": "Mapa: dónde viven los participantes y cómo votó cada lugar",
+    "title": "Resultados por lugar",
     "backToResults": "Volver a los resultados",
-    "intro": "Cada burbuja indica cuántas personas respondieron desde ese estado, o desde ese condado al acercarse a un estado. Cuanto más grande la burbuja, más respuestas. Solo muestra cantidades, nunca cómo respondió nadie.",
+    "intro": "Cada burbuja es un estado, o un condado al acercarse a un estado. Cuanto más grande la burbuja, más participantes viven allí. Número y Porcentaje muestran cómo votó cada lugar; Ubicaciones muestra cuántos participaron desde allí. Haga clic en una burbuja para ver sus detalles.",
     "pickGroup": "Marca al menos uno de los dos grupos.",
     "hidden": "Aún no hay resultados, así que tampoco hay mapa.",
     "suppressed": "Hay menos de {n} personas en este grupo, así que no se muestra.",
@@ -989,9 +989,18 @@
     "total": "{n} personas en esta vista.",
     "zoomedRest": "{n} más en {state} viven en condados con menos de {min} respuestas, así que solo cuentan en la burbuja del estado.",
     "notShown": "{n} más viven en lugares con muy pocas respuestas para mostrarse, o no han dado un código postal.",
-    "privacyNote": "Por privacidad, un condado o estado con menos de {n} respuestas no se muestra por separado.",
+    "privacyNote": "Por privacidad, un condado o estado con menos de {n} participantes no se muestra por separado, ni cómo votó.",
     "liveNote": "Cifras en vivo (super): se muestran todos los lugares, por pocas que sean.",
-    "loadFailed": "No se pudo cargar el mapa"
+    "loadFailed": "No se pudo cargar el mapa",
+    "race": "Contienda",
+    "question": "Pregunta",
+    "showLabel": "Mostrar",
+    "show_number": "Número",
+    "show_percent": "Porcentaje",
+    "show_locations": "Ubicaciones",
+    "tied": "Empate",
+    "placeVoters": "Ningún participante vive aquí | 1 participante vive aquí | {n} participantes viven aquí",
+    "noVotesHere": "Aquí no hay votos sobre esto."
   },
   "referendum": {
     "label": "Referéndum",

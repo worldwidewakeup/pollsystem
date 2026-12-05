@@ -976,10 +976,10 @@
     "count": "{n} ausgewählt"
   },
   "respondentMap": {
-    "link": "Karte: Wo die Teilnehmenden wohnen",
-    "title": "Wo die Teilnehmenden wohnen",
+    "link": "Karte: Wo die Teilnehmenden wohnen und wie jeder Ort abgestimmt hat",
+    "title": "Ergebnisse nach Ort",
     "backToResults": "Zurück zu den Ergebnissen",
-    "intro": "Jede Blase zeigt, wie viele Personen aus diesem Bundesstaat geantwortet haben, oder aus diesem County, wenn Sie in einen Staat hineinzoomen. Je größer die Blase, desto mehr Antworten. Gezeigt werden nur Anzahlen, nie die Antworten.",
+    "intro": "Jede Blase ist ein Bundesstaat, oder ein County, wenn Sie in einen Staat hineinzoomen. Je größer die Blase, desto mehr Teilnehmende wohnen dort. Anzahl und Prozent zeigen, wie jeder Ort abgestimmt hat; Orte zeigt, wie viele von dort teilgenommen haben. Klicken Sie auf eine Blase für Details.",
     "pickGroup": "Wählen Sie mindestens eine der beiden Gruppen.",
     "hidden": "Noch keine Ergebnisse, daher auch keine Karte.",
     "suppressed": "Diese Gruppe hat weniger als {n} Personen und wird daher nicht gezeigt.",
@@ -989,9 +989,18 @@
     "total": "{n} Teilnehmende in dieser Ansicht.",
     "zoomedRest": "{n} weitere in {state} wohnen in Countys mit weniger als {min} Teilnehmenden und zählen nur in der Blase des Staates.",
     "notShown": "{n} weitere wohnen an Orten mit zu wenigen Teilnehmenden oder haben keine Postleitzahl angegeben.",
-    "privacyNote": "Zum Schutz der Privatsphäre wird ein County oder Staat mit weniger als {n} Teilnehmenden nicht einzeln gezeigt.",
+    "privacyNote": "Zum Schutz der Privatsphäre wird ein County oder Staat mit weniger als {n} Teilnehmenden nicht einzeln gezeigt, auch nicht, wie er abgestimmt hat.",
     "liveNote": "Live-Zahlen (Super): alle Orte werden gezeigt.",
-    "loadFailed": "Die Karte konnte nicht geladen werden"
+    "loadFailed": "Die Karte konnte nicht geladen werden",
+    "race": "Wahl",
+    "question": "Frage",
+    "showLabel": "Anzeigen",
+    "show_number": "Anzahl",
+    "show_percent": "Prozent",
+    "show_locations": "Orte",
+    "tied": "Gleichstand",
+    "placeVoters": "Hier wohnen keine Teilnehmenden | Hier wohnt 1 Teilnehmende(r) | Hier wohnen {n} Teilnehmende",
+    "noVotesHere": "Hier keine Stimmen dazu."
   },
   "referendum": {
     "label": "Volksentscheid",

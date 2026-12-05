@@ -1,8 +1,12 @@
 <script setup lang="ts">
 // Where a poll's respondents live (decided 2026-12-04): a US map with a bubble
 // per state, and per county once zoomed into a state; the bigger the bubble,
-// the more respondents (area grows with the count). Counts only, never how
-// anyone answered. The numbers come from /api/polls/{type}/{id}/results/map,
+// the more respondents (area grows with the count). Since 2026-12-05 it also
+// shows how each place voted (the results page's Finder went away): a toggle
+// at the top switches the bubbles' labels between Number and Percent of the
+// votes, or Locations (just how many voted there); clicking a bubble shows
+// that place's numbers and percentages. Elections pick a race (votes by party),
+// questionnaires a question; measures show Yes/No. The numbers come from /api/polls/{type}/{id}/results/map,
 // which uses the results page's own answers, filters and minimum group size:
 // places under the minimum are folded into their state, or not shown.
 // The map is us-atlas (public-domain Census boundaries), already laid out at
@@ -15,8 +19,8 @@ import { geoPath } from 'd3-geo'
 import { feature, mesh } from 'topojson-client'
 import type { Feature, Geometry } from 'geojson'
 
-interface MapCounty { fips: string; name: string; count: number }
-interface MapState { fips: string; initial: string; name: string; count: number; counties: MapCounty[] }
+interface MapCounty { fips: string; name: string; count: number; votes: number[] }
+interface MapState { fips: string; initial: string; name: string; count: number; counties: MapCounty[]; votes: number[] }
 interface RespondentMap {
   mode: 'HIDDEN' | 'SUPPRESSED' | 'STEPPED' | 'LIVE'
   groupMinimum: number
@@ -24,7 +28,13 @@ interface RespondentMap {
   notShown: number
   states: MapState[]
   focusStates: string[]
+  /** Parties in the chosen race, or "yes"/"no". Each place's votes line up with these. */
+  options: string[]
+  /** Races (elections) or questions (questionnaires), and the one shown. */
+  choices: { id: number; label: string }[]
+  choice: number | null
 }
+type Show = 'number' | 'percent' | 'locations'
 type Shape = Feature<Geometry, { name: string }> & { id: string }
 
 const { t } = useI18n()
@@ -38,6 +48,12 @@ const id = computed(() => Number(route.params.id))
 // The results page's two checkboxes, carried in the address.
 const within = ref(route.query.within !== '0')
 const outside = ref(route.query.outside !== '0')
+
+// Number | Percent | Locations, and the race or question shown: kept in the address.
+const show = ref<Show>((['number', 'percent', 'locations'] as const).find(x => x === route.query.show) ?? 'number')
+const choice = ref<number | null>(route.query.choice ? Number(route.query.choice) : null)
+/** The place whose numbers are shown below the map (a state or county FIPS). */
+const picked = ref<string | null>(null)
 
 const title = ref('')
 const data = ref<RespondentMap | null>(null)
@@ -70,9 +86,11 @@ async function loadData() {
     const params: Record<string, string> = {}
     if (!within.value) params.withinPurview = 'false'
     if (!outside.value) params.outsidePurview = 'false'
+    if (choice.value != null) params[type.value === 'election' ? 'race' : 'question'] = String(choice.value)
     data.value = (await axios.get<RespondentMap>(`/api/polls/${API_TYPE[type.value]}/${id.value}/results/map`, { params })).data
     // Within the poll's area only: open on it (one state, or the states it spans).
-    zoom.value = !outside.value && data.value.focusStates.length === 1 ? data.value.focusStates[0] : null
+    if (zoom.value == null) zoom.value = !outside.value && data.value.focusStates.length === 1 ? data.value.focusStates[0] : null
+    choice.value = data.value.choice
   } catch (e: any) {
     error.value = e?.response?.data?.message ?? t('respondentMap.loadFailed')
   } finally {
@@ -86,10 +104,15 @@ onMounted(async () => {
     .then(r => { title.value = r.data.title }).catch(() => { /* the map still shows */ })
   await Promise.all([loadMap(), loadData()])
 })
-watch([within, outside], () => {
-  router.replace({ query: { ...route.query, within: within.value ? '1' : '0', outside: outside.value ? '1' : '0' } })
-  loadData()
-})
+function syncQuery() {
+  router.replace({ query: {
+    ...route.query, within: within.value ? '1' : '0', outside: outside.value ? '1' : '0', show: show.value,
+    ...(choice.value != null ? { choice: String(choice.value) } : {}),
+  } })
+}
+watch([within, outside], () => { zoom.value = null; syncQuery(); loadData() })
+watch(show, syncQuery)
+function pickChoice(v: number) { choice.value = v; syncQuery(); loadData() }
 
 const byState = computed(() => new Map((data.value?.states ?? []).map(s => [s.fips, s])))
 const shapeOf = (list: Shape[], fips: string) => list.find(s => s.id === fips)
@@ -107,9 +130,9 @@ const view = computed(() => {
 })
 const scale = computed(() => view.value.w / W)   // SVG units per screen unit, at this zoom
 
-interface Bubble { key: string; x: number; y: number; r: number; count: number; label: string; fips: string }
+interface Bubble { key: string; x: number; y: number; r: number; count: number; label: string; fips: string; votes: number[] }
 const MAX_R = 34
-function bubbles(items: { fips: string; count: number; label: string }[], shapes: Shape[]): Bubble[] {
+function bubbles(items: { fips: string; count: number; label: string; votes: number[] }[], shapes: Shape[]): Bubble[] {
   const max = Math.max(1, ...items.map(i => i.count))
   return items.flatMap(i => {
     const s = shapeOf(shapes, i.fips)
@@ -117,14 +140,14 @@ function bubbles(items: { fips: string; count: number; label: string }[], shapes
     const [x, y] = path.centroid(s)
     // Area proportional to the count: the radius grows with its square root.
     const r = Math.max(4, MAX_R * Math.sqrt(i.count / max)) * scale.value
-    return [{ key: i.fips, x, y, r, count: i.count, label: i.label, fips: i.fips }]
+    return [{ key: i.fips, x, y, r, count: i.count, label: i.label, fips: i.fips, votes: i.votes ?? [] }]
   }).sort((a, b) => b.r - a.r)   // small ones on top, so they stay clickable
 }
 const stateBubbles = computed(() => zoom.value ? [] : bubbles(
-  (data.value?.states ?? []).map(s => ({ fips: s.fips, count: s.count, label: s.name })), stateShapes.value))
+  (data.value?.states ?? []).map(s => ({ fips: s.fips, count: s.count, label: s.name, votes: s.votes })), stateShapes.value))
 const zoomed = computed(() => (zoom.value ? byState.value.get(zoom.value) ?? null : null))
 const countyBubbles = computed(() => zoomed.value ? bubbles(
-  zoomed.value.counties.map(c => ({ fips: c.fips, count: c.count, label: c.name })), countyShapes.value) : [])
+  zoomed.value.counties.map(c => ({ fips: c.fips, count: c.count, label: c.name, votes: c.votes })), countyShapes.value) : [])
 const zoomedCountyLines = computed(() => {
   if (!zoom.value) return ''
   return countyShapes.value.filter(c => c.id.startsWith(zoom.value!)).map(c => path(c) ?? '').join('')
@@ -134,8 +157,60 @@ const zoomedRest = computed(() => zoomed.value ? zoomed.value.count - zoomed.val
 const zoomedName = computed(() => zoom.value ? (shapeOf(stateShapes.value, zoom.value)?.properties.name ?? '') : '')
 
 function clickState(fips: string) {
-  if (!zoom.value && byState.value.has(fips)) zoom.value = fips
+  if (!zoom.value && byState.value.has(fips)) { zoom.value = fips; picked.value = fips }
 }
+function clickBubble(b: Bubble) {
+  if (zoom.value) picked.value = b.fips
+  else clickState(b.fips)
+}
+watch(zoom, z => { if (!z) picked.value = null })
+
+// ---- How each place voted ----
+const options = computed(() => data.value?.options ?? [])
+/** An option as people read it: Yes/No translated; a party as given. */
+function optionLabel(o: string): string {
+  return o === 'yes' ? t('common.yes') : o === 'no' ? t('common.no') : o
+}
+/** Short, for a bubble's label: "Democratic" → "Dem.". */
+function shortLabel(o: string): string {
+  const l = optionLabel(o)
+  return l.length <= 6 ? l : `${l.slice(0, 3)}.`
+}
+const PALETTE = ['#3b82f6', '#ef4444', '#22c55e', '#a855f7', '#eab308', '#14b8a6', '#f472b6', '#94a3b8']
+function optionColor(o: string, i: number): string {
+  const l = o.toLowerCase()
+  if (l === 'yes') return '#22c55e'
+  if (l === 'no') return '#ef4444'
+  if (l.startsWith('democrat')) return '#3b82f6'
+  if (l.startsWith('republican')) return '#ef4444'
+  return PALETTE[(i + 2) % PALETTE.length]
+}
+const pct = (n: number, total: number) => (total > 0 ? Math.round((n / total) * 100) : 0)
+/** The bubble's color: the leading option's (grey when tied or no votes); orange for Locations. */
+function bubbleColor(votes: number[]): string {
+  if (show.value === 'locations' || !votes.length) return '#ff8c00'
+  const max = Math.max(...votes)
+  if (max === 0 || votes.filter(v => v === max).length > 1) return '#94a3b8'
+  const i = votes.indexOf(max)
+  return optionColor(options.value[i], i)
+}
+/** A bubble's label lines in Number or Percent mode: options with votes, most first. */
+function voteLines(votes: number[]): string[] {
+  const total = votes.reduce((a, b) => a + b, 0)
+  return votes.map((n, i) => ({ n, i })).filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 3)
+    .map(x => `${shortLabel(options.value[x.i])} ${show.value === 'percent' ? `${pct(x.n, total)}%` : x.n}`)
+}
+/** The picked place, for the panel below the map. */
+const pickedPlace = computed(() => {
+  if (!picked.value || !data.value) return null
+  const st = byState.value.get(picked.value.slice(0, 2))
+  if (!st) return null
+  if (picked.value.length === 2) return { name: st.name, count: st.count, votes: st.votes }
+  const c = st.counties.find(x => x.fips === picked.value)
+  return c ? { name: `${c.name}, ${st.initial}`, count: c.count, votes: c.votes } : null
+})
+const pickedTotal = computed(() => (pickedPlace.value?.votes ?? []).reduce((a, b) => a + b, 0))
+const choiceLabel = computed(() => type.value === 'election' ? t('respondentMap.race') : t('respondentMap.question'))
 const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
 </script>
 
@@ -160,6 +235,14 @@ const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
     <p v-else-if="data?.mode === 'SUPPRESSED'" class="text-sm text-slate-600" data-test="map-suppressed">{{ $t('respondentMap.suppressed', { n: data.groupMinimum }) }}</p>
 
     <template v-if="data && stateShapes.length && (data.mode === 'STEPPED' || data.mode === 'LIVE') && (within || outside)">
+      <label v-if="data.choices.length" class="mb-3 flex max-w-xl flex-col gap-1 text-sm font-semibold text-slate-700">
+        {{ choiceLabel }}
+        <select :value="data.choice" data-test="map-choice"
+          class="rounded border border-slate-300 p-2 text-sm font-normal text-slate-900 focus:border-slate-500 focus:outline-none"
+          @change="pickChoice(Number(($event.target as HTMLSelectElement).value))">
+          <option v-for="c in data.choices" :key="c.id" :value="c.id">{{ c.label }}</option>
+        </select>
+      </label>
       <div class="mb-2 flex flex-wrap items-center gap-3 text-sm">
         <span class="font-semibold text-slate-800" data-test="map-place">{{ zoom ? zoomedName : $t('respondentMap.wholeCountry') }}</span>
         <button v-if="zoom" type="button" class="rounded border border-slate-300 px-2 py-1 hover:bg-slate-50" data-test="map-back" @click="zoom = null">
@@ -168,6 +251,17 @@ const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
         <span v-else class="text-xs text-slate-500">{{ $t('respondentMap.clickState') }}</span>
       </div>
 
+      <div class="relative">
+      <!-- Number | Percent | Locations, centered in the map's top margin. -->
+      <div role="radiogroup" :aria-label="$t('respondentMap.showLabel')" data-test="map-show"
+        class="absolute left-1/2 top-2 z-10 flex -translate-x-1/2 gap-1 rounded-full bg-slate-900/80 p-1 text-xs text-white shadow">
+        <label v-for="m in (['number', 'percent', 'locations'] as const)" :key="m"
+          class="flex cursor-pointer items-center gap-1 rounded-full px-3 py-1"
+          :class="show === m ? 'bg-white font-semibold text-slate-900' : 'hover:bg-white/10'">
+          <input v-model="show" type="radio" name="map-show" :value="m" class="sr-only" :data-test="`map-show-${m}`" />
+          {{ $t(`respondentMap.show_${m}`) }}
+        </label>
+      </div>
       <svg
         :viewBox="`${view.x} ${view.y} ${view.w} ${view.h}`"
         class="block w-full rounded-md"
@@ -188,16 +282,51 @@ const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
         <path v-if="zoom" :d="zoomedCountyLines" fill="none" stroke="#fff" stroke-opacity="0.35" :stroke-width="0.6 * scale" pointer-events="none" />
         <path :d="stateBorders" fill="none" stroke="#fff" stroke-opacity="0.7" :stroke-width="1 * scale" stroke-linejoin="round" pointer-events="none" />
         <path :d="nationOutline" fill="none" stroke="#fff" :stroke-width="1.6 * scale" stroke-linejoin="round" pointer-events="none" />
-        <g v-for="b in (zoom ? countyBubbles : stateBubbles)" :key="b.key" :data-test="`bubble-${b.fips}`" :class="zoom ? '' : 'cursor-pointer'" @click="clickState(b.fips)">
-          <circle :cx="b.x" :cy="b.y" :r="b.r" fill="#ff8c00" fill-opacity="0.75" stroke="#fff" :stroke-width="1.2 * scale" />
+        <g v-for="b in (zoom ? countyBubbles : stateBubbles)" :key="b.key" :data-test="`bubble-${b.fips}`" class="cursor-pointer" @click="clickBubble(b)">
+          <circle :cx="b.x" :cy="b.y" :r="b.r" :fill="bubbleColor(b.votes)" fill-opacity="0.8"
+            :stroke="picked === b.fips ? '#facc15' : '#fff'" :stroke-width="(picked === b.fips ? 3 : 1.2) * scale" />
           <text
-            v-if="b.r / scale >= 11"
+            v-if="show === 'locations' && b.r / scale >= 11"
             :x="b.x" :y="b.y" dy="0.35em" text-anchor="middle" fill="#fff" font-weight="700"
             :font-size="Math.min(16, b.r / scale * 0.8) * scale" pointer-events="none"
           >{{ b.count }}</text>
+          <!-- Number / Percent: the place's votes, beside the bubble (zoomed in, or big enough). -->
+          <text
+            v-else-if="show !== 'locations' && (zoom || b.r / scale >= 14)"
+            :x="b.x" :y="b.y - (voteLines(b.votes).length - 1) * 6.5 * scale" text-anchor="middle" fill="#fff" font-weight="700"
+            :font-size="11 * scale" pointer-events="none" paint-order="stroke" stroke="#0b2a5b" :stroke-width="3 * scale"
+            :data-test="`bubble-label-${b.fips}`"
+          ><tspan v-for="(line, i) in voteLines(b.votes)" :key="i" :x="b.x" :dy="i === 0 ? '0.35em' : `${13 * scale}`">{{ line }}</tspan></text>
           <title>{{ b.label }}: {{ b.count }}</title>
         </g>
       </svg>
+      </div>
+
+      <!-- The legend: which color is which option. -->
+      <ul v-if="show !== 'locations' && options.length" class="m-0 mt-2 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-slate-700" data-test="map-legend">
+        <li v-for="(o, i) in options" :key="o" class="flex items-center gap-1">
+          <span class="inline-block h-3 w-3 rounded-full" :style="{ background: optionColor(o, i) }"></span>{{ optionLabel(o) }}
+        </li>
+        <li class="flex items-center gap-1"><span class="inline-block h-3 w-3 rounded-full" style="background: #94a3b8"></span>{{ $t('respondentMap.tied') }}</li>
+      </ul>
+
+      <!-- A clicked place: how many voted there, and how (number and percent). -->
+      <div v-if="pickedPlace" class="mt-3 rounded-md border border-slate-200 p-3 text-sm" data-test="map-picked">
+        <div class="mb-1 flex items-center justify-between gap-2">
+          <strong class="text-slate-800">{{ pickedPlace.name }}</strong>
+          <button type="button" class="text-xs underline" @click="picked = null">{{ $t('common.close') }}</button>
+        </div>
+        <p class="m-0 mb-1 text-slate-700">{{ $t('respondentMap.placeVoters', { n: pickedPlace.count }, pickedPlace.count) }}</p>
+        <p v-if="pickedTotal === 0" class="m-0 text-slate-500">{{ $t('respondentMap.noVotesHere') }}</p>
+        <ul v-else class="m-0 list-none p-0">
+          <li v-for="(o, i) in options" :key="o" class="flex items-center gap-2">
+            <span class="inline-block h-3 w-3 rounded-full" :style="{ background: optionColor(o, i) }"></span>
+            <span class="min-w-24">{{ optionLabel(o) }}</span>
+            <span class="font-semibold">{{ pickedPlace.votes[i] ?? 0 }}</span>
+            <span class="text-slate-500">({{ pct(pickedPlace.votes[i] ?? 0, pickedTotal) }}%)</span>
+          </li>
+        </ul>
+      </div>
 
       <p class="m-0 mt-2 text-sm text-slate-700" data-test="map-total">{{ $t('respondentMap.total', { n: data.respondents }) }}</p>
       <p v-if="zoom && zoomedRest > 0" class="m-0 mt-1 text-xs text-slate-500" data-test="map-zoomed-rest">

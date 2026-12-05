@@ -1029,10 +1029,10 @@
     "count": "{n} valgt"
   },
   "respondentMap": {
-    "link": "Kart over hvor deltakerne bor",
-    "title": "Hvor deltakerne bor",
+    "link": "Kart: hvor deltakerne bor og hvordan hvert sted stemte",
+    "title": "Resultater etter sted",
     "backToResults": "Tilbake til resultatene",
-    "intro": "Hver boble viser hvor mange som svarte fra den delstaten, eller fra det countyet når du zoomer inn på en delstat. Jo større boble, jo flere svar. Bare antall vises, aldri hvordan noen svarte.",
+    "intro": "Hver boble er en delstat, eller et fylke når du zoomer inn på en delstat. Jo større boble, desto flere deltakere bor der. Antall og Prosent viser hvordan hvert sted stemte; Steder viser hvor mange som svarte derfra. Klikk på en boble for detaljer.",
     "pickGroup": "Kryss av minst én av de to gruppene.",
     "hidden": "Det er ingen resultater ennå, så det er heller ikke noe kart.",
     "suppressed": "Denne gruppen har færre enn {n} personer, så den vises ikke.",
@@ -1042,9 +1042,18 @@
     "total": "{n} deltakere i denne visningen.",
     "zoomedRest": "{n} til i {state} bor i countyer med færre enn {min} deltakere, så de telles bare i delstatens boble.",
     "notShown": "{n} til bor på steder med for få deltakere til å vises, eller har ikke oppgitt postnummer.",
-    "privacyNote": "Av personvernhensyn vises ikke et county eller en delstat med færre enn {n} deltakere for seg.",
+    "privacyNote": "Av personvernhensyn vises ikke et fylke eller en delstat med færre enn {n} deltakere for seg, heller ikke hvordan det stemte.",
     "liveNote": "Sanntidstall (super): alle steder vises.",
-    "loadFailed": "Kunne ikke laste kartet"
+    "loadFailed": "Kunne ikke laste kartet",
+    "race": "Valg",
+    "question": "Spørsmål",
+    "showLabel": "Vis",
+    "show_number": "Antall",
+    "show_percent": "Prosent",
+    "show_locations": "Steder",
+    "tied": "Uavgjort",
+    "placeVoters": "Ingen deltakere bor her | 1 deltaker bor her | {n} deltakere bor her",
+    "noVotesHere": "Ingen stemmer her om dette."
   },
   "referendum": {
     "label": "Folkeavstemning",

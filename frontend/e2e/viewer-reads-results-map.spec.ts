@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { API, BASE, createElectionAs, devToken, hold, seedUser } from './seed'
 
 // Actor: viewer (a guest). Journey (results by place, 2026-12-05): the results
-// map shows how each place voted. A nationwide election with two races gets 5
+// map shows how each place voted. A nationwide election with two races gets 4
 // voters in Denver (Democratic governor, Republican senator) and 4 in Whatcom
 // County, WA (the other way round). A guest opens the map: the bubbles are
 // labelled by party in Number and Percent, a click on Washington zooms in and
@@ -42,7 +42,8 @@ test.describe('viewer reads the results map', () => {
         expect(res.ok, `vote: ${res.status}`).toBe(true)
       }
     }
-    await vote('80202', 5, ['Ann Gov', 'Dan Sen'])
+    // Totals on a step boundary (8): results update in steps during e2e runs.
+    await vote('80202', 4, ['Ann Gov', 'Dan Sen'])
     await vote('98225', 4, ['Bob Gov', 'Cat Sen'])
   })
 
@@ -59,7 +60,7 @@ test.describe('viewer reads the results map', () => {
     await expect(page.getByRole('heading', { name: 'Results by place' })).toBeVisible({ timeout: 15_000 })
     await expect(page.locator('[data-test="map-choice"]')).toHaveValue(/\d+/)
     await expect(page.locator('[data-test="map-choice"]').locator('option:checked')).toHaveText('Governor')
-    await expect(page.locator('[data-test="bubble-label-08"]')).toHaveText('Dem. 5', { timeout: 15_000 })
+    await expect(page.locator('[data-test="bubble-label-08"]')).toHaveText('Dem. 4', { timeout: 15_000 })
     await expect(page.locator('[data-test="bubble-label-53"]')).toHaveText('Rep. 4')
     await hold(page)
 
@@ -105,7 +106,8 @@ test.describe('viewer reads the results map', () => {
     expect(e.ok, `seed election: ${e.status} ${e.message ?? ''}`).toBe(true)
     const auth0 = { Authorization: `Bearer ${await devToken(creator)}` }
     const detail = (await (await fetch(`${API}/api/polls/elections/${e.id}`, { headers: auth0 })).json()) as { candidates: Array<{ id: number }> }
-    for (const zip of ['90002', '90003', '90004', '90301', '90501', '98264']) {
+    // 7 in Los Angeles, 1 in Whatcom: 8, a step boundary.
+    for (const zip of ['90002', '90003', '90004', '90301', '90501', '90011', '90012', '98264']) {
       const voter = (await seedUser({ zipcode: zip })).email
       const res = await fetch(`${API}/api/polls/elections/${e.id}/responses`, {
         method: 'POST',
@@ -125,7 +127,7 @@ test.describe('viewer reads the results map', () => {
 
     // (a) Including everyone: the empty map explains itself, with the way back.
     await page.locator('[data-test="map-outside"]').check()
-    await expect(page.locator('[data-test="map-empty"]')).toContainText('None of the 6 respondents')
+    await expect(page.locator('[data-test="map-empty"]')).toContainText('None of the 8 respondents')
     await expect(page.locator('[data-test="map-auto-narrowed"]')).toHaveCount(0)
     await hold(page)
     await page.locator('[data-test="map-only-within"]').click()

@@ -236,9 +236,9 @@ const pickedPlace = computed(() => {
   if (!picked.value || !data.value) return null
   const st = byState.value.get(picked.value.slice(0, 2))
   if (!st) return null
-  if (picked.value.length === 2) return { name: st.name, count: st.count, votes: st.votes }
+  if (picked.value.length === 2) return { name: st.name, count: st.count, votes: st.votes ?? [] }
   const c = st.counties.find(x => x.fips === picked.value)
-  return c ? { name: `${c.name}, ${st.initial}`, count: c.count, votes: c.votes } : null
+  return c ? { name: `${c.name}, ${st.initial}`, count: c.count, votes: c.votes ?? [] } : null
 })
 const pickedTotal = computed(() => (pickedPlace.value?.votes ?? []).reduce((a, b) => a + b, 0))
 const choiceLabel = computed(() => type.value === 'election' ? t('respondentMap.race') : t('respondentMap.question'))
@@ -271,7 +271,7 @@ const resultsLink = computed(() => `/polls/${type.value}/${id.value}/results`)
     </p>
 
     <template v-if="data && stateShapes.length && (data.mode === 'STEPPED' || data.mode === 'LIVE') && (within || outside)">
-      <label v-if="data.choices.length" class="mb-3 flex max-w-xl flex-col gap-1 text-sm font-semibold text-slate-700">
+      <label v-if="data.choices?.length" class="mb-3 flex max-w-xl flex-col gap-1 text-sm font-semibold text-slate-700">
         {{ choiceLabel }}
         <select :value="data.choice" data-test="map-choice"
           class="rounded border border-slate-300 p-2 text-sm font-normal text-slate-900 focus:border-slate-500 focus:outline-none"

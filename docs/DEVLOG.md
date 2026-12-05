@@ -61,6 +61,75 @@ logged.
 
 ---
 
+## 2026-12-05 — Results by place: the map shows how each place voted; the Finder goes
+
+**Requested:**
+
+> So I'm assuming that the "Finder" on this page
+> http://localhost:3000/polls/ballot-measure/495/results is used to search for
+> respondents from a particular location? If accurate, I don't think it
+> anymore since we have the map.
+
+> Any chance we can make the 'where respondents live' map zoomable down to the
+> county level and have it show 'Number who voted for each party listed' and a
+> 3 way toggle radio button at the top center of the map's margin that changes
+> from number to percent to for the voting then another option for
+> 'locations' of voters that just gives number of voters for each distinct
+> location as a bubble that when clicked shows the info indicated by the
+> toggle setting. It's close to (c) where the finder goes away
+
+> 2a, 3a, 4a
+
+**Found:** the Finder didn't look people up: it recounted the results for
+the chosen states, counties or zipcodes. The map (2026-12-04) showed counts
+only, so until now the Finder was the only way to see how a place voted.
+
+**Decided:**
+
+- (c): the map shows each place's results, and the Finder goes.
+- 2a: elections pick a race and show votes by party (adding up across races
+  would count each voter several times); questionnaires pick a question.
+- 3a: Number and Percent label the bubbles with the place's votes; clicking
+  any bubble shows both number and percent.
+- 4a: the minimum stays 4 per place, as the Finder had.
+
+**Changed:**
+
+- **Backend:** `GET /api/polls/{type}/{id}/results/map` takes `race=`
+  (elections) or `question=` (questionnaires), and returns the options
+  (parties, or yes/no), the choices for the dropdown, and each state's and
+  county's votes. Votes follow the existing fold, so a place under 4 shows
+  neither its count nor its votes. A vote-for-several race counts each vote;
+  a ranked race counts first choices.
+- **The map ("Results by place"):**
+  - Number | Percent | Locations, centered at the top of the map;
+  - a Race or Question dropdown;
+  - in Number and Percent, bubbles are labeled ("Dem. 5", "Rep. 100%") and
+    colored by the leading choice, with a legend; in Locations, plain counts;
+  - clicking a bubble shows that place's respondents and each choice's
+    number and percentage; the toggle and choice are kept in the address.
+- **The results page:** the Finder (State / County / Zipcode, Apply, Clear)
+  is removed. The link reads "Map: where respondents live and how each place
+  voted".
+- **Privacy Policy** (effective December 5, 2026): the map shows each place's
+  number and percentage of votes per choice, for places of 4 or more.
+- Help (Viewing results), 9 languages, E2E-TRACEABILITY (also lists
+  `creator-creates-referendum`).
+
+**Verified:**
+
+- RespondentMapTest 3 (votes by party for each race, folded like the counts)
+  and RespondentMapFoldTest 4 pass.
+- vue-tsc clean; frontend 35 files (219) pass; legal and help 10 pass.
+- Local: the new e2e `viewer-reads-results-map` passed (labels in Number and
+  Percent, Washington zoom and panel, Whatcom's bubble, switching to the
+  Senate race, Locations), and `viewer-searches-views-results` still passes.
+  Screenshots of the country and Washington views checked.
+
+**Commit:** `50165ee`
+
+---
+
 ## 2026-12-05 — Find polls: a Referendum option in the Type filter
 
 **Requested:**

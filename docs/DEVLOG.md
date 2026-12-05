@@ -61,6 +61,33 @@ logged.
 
 ---
 
+## 2026-12-05 — Results map: works against an older backend; e2e totals on a step boundary
+
+**Requested:**
+
+> push and deploy to staging
+
+**Found:** pushing `main` puts the frontend live on prod while the prod
+backend stays on v38 until it's deployed. v38's map response has no choices
+or votes, and the map read `data.choices.length` and each place's votes
+unguarded, so the map page would break there. Rerunning
+`viewer-reads-results-map` also failed: during e2e runs results update in
+steps of 4, so a poll with 9 voters shows the snapshot at 8. That snapshot
+held only 3 of the Whatcom voters, which folded everything.
+
+**Changed:**
+
+- The race picker and the details box treat missing choices and votes as
+  none. Against v38 the map shows plain counts, as before.
+- The e2e seeds 8 voters per poll: 4 + 4, and 7 in Los Angeles + 1 in
+  Whatcom (was 5 + 4, and 5 + 1).
+
+**Verified:** vue-tsc clean; `viewer-reads-results-map` both tests pass.
+
+**Commit:** `2a3c3a4`
+
+---
+
 ## 2026-12-05 — District map: a measure's Yes in lime green, No in red
 
 **Requested:**

@@ -18,11 +18,11 @@ class SuperPollTypeControllerTest : AbstractIntegrationTest() {
     @Test
     fun `list returns the seeded types with parsed templates`() {
         val all = controller.list()
-        assertThat(all).hasSize(3)
+        assertThat(all).hasSize(4)   // V52 added Referendum (type 4)
         // V4 seeds non-empty templates for each
         assertThat(all).allMatch { it.template.isObject && it.template.has("type") }
         assertThat(all.map { it.name })
-            .containsExactlyInAnyOrder("Election", "Questionnaire", "Ballot Measure")
+            .containsExactlyInAnyOrder("Election", "Questionnaire", "Ballot Measure", "Referendum")
     }
 
     @Test

@@ -24,7 +24,8 @@ Click **+ New Poll** on your Creator dashboard and choose **Referendum**.
 4. **Close date (optional)**: when voting stops.
 5. **Who can vote**: **Nationwide**, one or more **whole states**, or one or
    more **counties**. Only people who live in that area can vote on it;
-   Nationwide means anyone.
+   Nationwide means anyone. You don't have to live there yourself to create
+   it.
 
 Click **Save draft** to keep working on it, or **Publish** to make it live.
 

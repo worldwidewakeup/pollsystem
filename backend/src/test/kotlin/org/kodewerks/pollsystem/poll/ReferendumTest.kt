@@ -56,7 +56,8 @@ class ReferendumTest : AbstractIntegrationTest() {
 
     @Test
     fun `a referendum has its own area, publishes by itself, and only residents can vote`() {
-        val c = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "ref-c")
+        // The creator lives in Los Angeles: a creator needn't live in the referendum's area (2026-12-05).
+        val c = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "ref-c", zipcode = "90001")
         val r = referendum(c, "Whatcom and Skagit parks levy", ScopeLevel.COUNTY, listOf(waCounty("Whatcom"), waCounty("Skagit")))
         assertThat(r.election).isNull()
         assertThat(r.isReferendum).isTrue()

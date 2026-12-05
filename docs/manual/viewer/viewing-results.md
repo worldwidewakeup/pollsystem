@@ -57,7 +57,8 @@ shows its U.S. House race:
 Change any colour with its colour box; your choices are remembered on this
 device. Pick a **District** to zoom in and see all its candidates, or tap a
 district on the map. Pick a **Ballot measure** to see Yes / No among each
-district ballot's voters, with the leading answer in bold.
+district ballot's voters: Yes in lime green, No in red, the leading answer
+in bold.
 
 The map follows the same privacy rules as results: **—** means too few
 people have answered there so far. It's an informal poll of BallotBox

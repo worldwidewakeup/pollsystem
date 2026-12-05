@@ -44,6 +44,9 @@ const measureId = ref<number | null>(null)
 const KEY = 'stateMap.colors.v2'   // v2 (2026-11-03): Other turned orange; TEXT is the white
 const DEFAULTS = { DEM: '#32cd32', REP: '#ffff00', IND: '#ff00ff', OTHER: '#ff8c00', TEXT: '#ffffff' }
 const colors = reactive<Record<ColorKey, string>>({ ...DEFAULTS })
+// A measure's Yes in lime green, No in red (2026-12-05).
+const YES_COLOR = '#32cd32'
+const NO_COLOR = '#ff3b3b'
 try { Object.assign(colors, JSON.parse(localStorage.getItem(KEY) ?? '{}')) } catch { /* defaults */ }
 watch(colors, c => { try { localStorage.setItem(KEY, JSON.stringify(c)) } catch { /* not remembered */ } })
 
@@ -108,9 +111,9 @@ function parts(d: MapDistrict | undefined): { text: string; color: string; bold?
     if (!d.measure) return dash
     const yesLeads = d.measure.yesPct >= d.measure.noPct
     return [
-      { text: `${d.measure.yesPct}%`, color: colors.TEXT, bold: yesLeads },
+      { text: `${d.measure.yesPct}%`, color: YES_COLOR, bold: yesLeads },
       { text: ' / ', color: colors.TEXT },
-      { text: `${d.measure.noPct}%`, color: colors.TEXT, bold: !yesLeads },
+      { text: `${d.measure.noPct}%`, color: NO_COLOR, bold: !yesLeads },
     ]
   }
   if (!d.shown) return dash
@@ -273,7 +276,7 @@ const districtNumbers = computed(() => Object.keys(shapes.value?.districts ?? {}
         </table>
         <p v-if="measureId" class="m-0 mt-2 text-sm text-slate-700">
           {{ data?.measures.find(m => m.id === measureId)?.title }}:
-          <strong v-if="selected.measure">{{ $t('stateMap.yes') }} {{ selected.measure.yesPct }}% / {{ $t('stateMap.no') }} {{ selected.measure.noPct }}%</strong>
+          <strong v-if="selected.measure"><span :style="{ color: YES_COLOR }" data-test="measure-yes">{{ $t('stateMap.yes') }} {{ selected.measure.yesPct }}%</span> / <span :style="{ color: NO_COLOR }" data-test="measure-no">{{ $t('stateMap.no') }} {{ selected.measure.noPct }}%</span></strong>
           <span v-else>—</span>
         </p>
         <router-link :to="`/polls/election/${selected.electionId}/results`" class="mt-2 inline-block text-sm underline">{{ $t('stateMap.fullResults') }}</router-link>

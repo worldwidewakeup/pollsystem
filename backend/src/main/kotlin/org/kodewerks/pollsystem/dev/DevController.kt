@@ -284,7 +284,7 @@ class DevController(
         val draft = ballotMeasures.saveDraft(
             creator,
             BallotMeasureDraftRequest(
-                pollTypeId = 3L, // Referendum / Ballot Measure
+                pollTypeId = 3L, // Ballot Measure
                 electionId = election.id,
                 title = title,
                 summary = "Seeded for the viewer-searches-views-results e2e test.",

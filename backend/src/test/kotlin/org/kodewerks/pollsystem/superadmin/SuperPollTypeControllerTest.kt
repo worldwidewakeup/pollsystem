@@ -22,7 +22,7 @@ class SuperPollTypeControllerTest : AbstractIntegrationTest() {
         // V4 seeds non-empty templates for each
         assertThat(all).allMatch { it.template.isObject && it.template.has("type") }
         assertThat(all.map { it.name })
-            .containsExactlyInAnyOrder("Election", "Questionnaire", "Referendum/Ballot Measure")
+            .containsExactlyInAnyOrder("Election", "Questionnaire", "Ballot Measure")
     }
 
     @Test

@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import axios from 'axios'
 import { useI18n } from 'vue-i18n'
-import type { PollType } from '@/types'
+import { POLL_TYPE, type PollType } from '@/types'
 import QuestionnaireForm from '@/components/QuestionnaireForm.vue'
 import ElectionForm from '@/components/ElectionForm.vue'
 import BallotMeasureForm from '@/components/BallotMeasureForm.vue'
@@ -70,17 +70,17 @@ function reset() {
       </div>
 
       <QuestionnaireForm
-        v-if="selected.name === 'Questionnaire'"
+        v-if="selected.pollType === POLL_TYPE.QUESTIONNAIRE"
         :poll-type-id="selected.id"
       />
 
       <ElectionForm
-        v-else-if="selected.name === 'Election'"
+        v-else-if="selected.pollType === POLL_TYPE.ELECTION"
         :poll-type-id="selected.id"
       />
 
       <BallotMeasureForm
-        v-else-if="selected.name === 'Referendum/Ballot Measure'"
+        v-else-if="selected.pollType === POLL_TYPE.BALLOT_MEASURE"
         :poll-type-id="selected.id"
       />
 

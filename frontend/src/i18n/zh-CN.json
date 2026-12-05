@@ -72,7 +72,7 @@
       },
       "newPoll": {
         "title": "开始新投票",
-        "description": "构建一项选举、问卷或公投，发布后向参与者发送链接。",
+        "description": "构建一项选举、问卷或投票提案，发布后向参与者发送链接。",
         "cta": "创建投票"
       },
       "becomeCreator": {
@@ -182,7 +182,7 @@
       "typeAny": "任意",
       "typeQuestionnaire": "问卷",
       "typeElection": "选举",
-      "typeBallotMeasure": "公投"
+      "typeBallotMeasure": "投票提案"
     },
     "search": "搜索",
     "searching": "搜索中…",
@@ -280,7 +280,7 @@
     "updateVote": "更新投票",
     "submittedOk": "答复已成功提交！",
     "closedNote": "此投票已不再接受回复。",
-    "loadFailed": "加载公投失败",
+    "loadFailed": "加载投票提案失败",
     "submissionFailed": "提交失败",
     "validation": {
       "pleaseAnswer": "请回答“是”或“否”"
@@ -498,7 +498,7 @@
     "ballotMeasure": {
       "parentElection": "父级选举",
       "selectElection": "选择一项选举",
-      "noElections": "您还没有创建任何选举。请先创建一项，然后再附加公投。",
+      "noElections": "您还没有创建任何选举。请先创建一项，然后再附加投票提案。",
       "effectiveDate": "生效日期",
       "electionsLoadFailed": "加载您的选举失败",
       "goesLiveWithElection": "此议案将在其选举“{title}”发布时一同发布。",

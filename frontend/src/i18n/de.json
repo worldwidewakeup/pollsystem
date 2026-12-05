@@ -72,7 +72,7 @@
       },
       "newPoll": {
         "title": "Neue Umfrage starten",
-        "description": "Erstellen Sie eine Wahl, einen Fragebogen oder ein Referendum und senden Sie nach der Veröffentlichung Teilnehmer-Links.",
+        "description": "Erstellen Sie eine Wahl, einen Fragebogen oder eine Abstimmungsvorlage und senden Sie nach der Veröffentlichung Teilnehmer-Links.",
         "cta": "Umfrage erstellen"
       },
       "becomeCreator": {
@@ -182,7 +182,7 @@
       "typeAny": "Beliebig",
       "typeQuestionnaire": "Fragebogen",
       "typeElection": "Wahl",
-      "typeBallotMeasure": "Referendum"
+      "typeBallotMeasure": "Abstimmungsvorlage"
     },
     "search": "Suchen",
     "searching": "Suchen…",
@@ -280,7 +280,7 @@
     "updateVote": "Stimme aktualisieren",
     "submittedOk": "Antwort erfolgreich gesendet!",
     "closedNote": "Diese Umfrage nimmt keine Antworten mehr an.",
-    "loadFailed": "Referendum konnte nicht geladen werden",
+    "loadFailed": "Abstimmungsvorlage konnte nicht geladen werden",
     "submissionFailed": "Senden fehlgeschlagen",
     "validation": {
       "pleaseAnswer": "Bitte antworten Sie mit Ja oder Nein"
@@ -498,7 +498,7 @@
     "ballotMeasure": {
       "parentElection": "Übergeordnete Wahl",
       "selectElection": "Wahl auswählen",
-      "noElections": "Sie haben noch keine Wahlen erstellt. Erstellen Sie zuerst eine und hängen Sie dann ein Referendum an.",
+      "noElections": "Sie haben noch keine Wahlen erstellt. Erstellen Sie zuerst eine und hängen Sie dann eine Abstimmungsvorlage an.",
       "effectiveDate": "Gültig ab",
       "electionsLoadFailed": "Ihre Wahlen konnten nicht geladen werden",
       "goesLiveWithElection": "Diese Vorlage geht live, wenn ihre Wahl „{title}“ veröffentlicht wird.",

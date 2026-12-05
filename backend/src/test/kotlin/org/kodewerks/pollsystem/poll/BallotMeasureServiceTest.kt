@@ -22,7 +22,7 @@ class BallotMeasureServiceTest : AbstractIntegrationTest() {
     @Autowired private lateinit var fixtures: TestFixtures
 
     private val electionPollTypeId = 1L
-    private val ballotMeasurePollTypeId = 3L  // V1 seed: id=3 = Referendum/Ballot Measure
+    private val ballotMeasurePollTypeId = 3L  // V1 seed: id=3 = Ballot Measure
     private val futureDate get() = LocalDate.now().plusDays(30)
 
     private fun seedElection(creator: User) =

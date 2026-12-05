@@ -72,7 +72,7 @@
       },
       "newPoll": {
         "title": "Inizia un nuovo sondaggio",
-        "description": "Crea un'Elezione, un Questionario o un Referendum e invia i link agli intervistati quando va in pubblicazione.",
+        "description": "Crea un'Elezione, un Questionario o un Quesito elettorale e invia i link agli intervistati quando va in pubblicazione.",
         "cta": "Crea sondaggio"
       },
       "becomeCreator": {
@@ -182,7 +182,7 @@
       "typeAny": "Qualsiasi",
       "typeQuestionnaire": "Questionario",
       "typeElection": "Elezione",
-      "typeBallotMeasure": "Referendum"
+      "typeBallotMeasure": "Quesito elettorale"
     },
     "search": "Cerca",
     "searching": "Ricerca…",
@@ -280,7 +280,7 @@
     "updateVote": "Aggiorna voto",
     "submittedOk": "Risposta inviata con successo!",
     "closedNote": "Questo sondaggio non accetta più risposte.",
-    "loadFailed": "Impossibile caricare il referendum",
+    "loadFailed": "Impossibile caricare il quesito elettorale",
     "submissionFailed": "Invio non riuscito",
     "validation": {
       "pleaseAnswer": "Rispondi Sì o No"

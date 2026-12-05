@@ -284,7 +284,7 @@ class AdminPollsControllerTest : AbstractIntegrationTest() {
         fixtures.assignAdmin(admin, "CA", "Los Angeles", "90001")
         val creator = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "edit2-creator")
         val e = newElection(creator, zipcode = "90001", title = "Old name")
-        val measureType = pollTypes.findAll().first { it.name == "Referendum/Ballot Measure" }
+        val measureType = pollTypes.findAll().first { it.name == "Ballot Measure" }
         val m1 = ballotMeasures.save(org.kodewerks.pollsystem.model.BallotMeasure(creator = creator, pollType = measureType,
             title = "Prop A", summary = "s", election = e, effectiveDate = LocalDate.now(), status = PollStatus.PUBLISHED, closeDate = e.closeDate))
         val m2 = ballotMeasures.save(org.kodewerks.pollsystem.model.BallotMeasure(creator = creator, pollType = measureType,
@@ -353,7 +353,7 @@ class AdminPollsControllerTest : AbstractIntegrationTest() {
         val closed = elections.save(newElection(creator, zipcode = "90001", title = "Closed one").copy(closeDate = past))
         val noDate = elections.save(newElection(creator, zipcode = "90001", title = "No date").copy(closeDate = null))
         val already = elections.save(newElection(creator, zipcode = "90001", title = "Already").copy(closeDate = newDate))
-        val measureType = pollTypes.findAll().first { it.name == "Referendum/Ballot Measure" }
+        val measureType = pollTypes.findAll().first { it.name == "Ballot Measure" }
         val m = ballotMeasures.save(org.kodewerks.pollsystem.model.BallotMeasure(creator = creator, pollType = measureType,
             title = "Prop D", summary = "s", election = closed, effectiveDate = LocalDate.now(), status = PollStatus.PUBLISHED, closeDate = past))
         val refs = listOf(PollRef("ELECTION", closed.id), PollRef("ELECTION", noDate.id), PollRef("ELECTION", already.id))
@@ -394,7 +394,7 @@ class AdminPollsControllerTest : AbstractIntegrationTest() {
         val past = Instant.parse("2026-11-03T20:00:00Z")
         val closed = elections.save(newElection(creator, zipcode = "90001", title = "Past election").copy(closeDate = past))
         val open = newElection(creator, zipcode = "90001", title = "Future election")
-        val measureType = pollTypes.findAll().first { it.name == "Referendum/Ballot Measure" }
+        val measureType = pollTypes.findAll().first { it.name == "Ballot Measure" }
         val m = ballotMeasures.save(org.kodewerks.pollsystem.model.BallotMeasure(creator = creator, pollType = measureType,
             title = "Prop C", summary = "s", election = closed, effectiveDate = LocalDate.now(), status = PollStatus.PUBLISHED, closeDate = past))
         val refs = listOf(PollRef("ELECTION", closed.id), PollRef("ELECTION", open.id))
@@ -428,7 +428,7 @@ class AdminPollsControllerTest : AbstractIntegrationTest() {
         fixtures.assignAdmin(admin, "CA", "Los Angeles", "90001")
         val creator = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "sum-creator")
         val e = newElection(creator, zipcode = "90001", title = "Summary election")
-        val measureType = pollTypes.findAll().first { it.name == "Referendum/Ballot Measure" }
+        val measureType = pollTypes.findAll().first { it.name == "Ballot Measure" }
         val m = ballotMeasures.save(org.kodewerks.pollsystem.model.BallotMeasure(creator = creator, pollType = measureType,
             title = "Prop S", summary = "Old text", election = e, effectiveDate = LocalDate.now(), status = PollStatus.PUBLISHED))
         pollPurviews.save(org.kodewerks.pollsystem.model.PollPurview(pollType = PollKind.BALLOT_MEASURE, pollId = m.id,

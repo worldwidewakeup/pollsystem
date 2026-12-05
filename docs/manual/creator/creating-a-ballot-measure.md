@@ -6,15 +6,14 @@ order: 4
 
 # Creating a ballot measure
 
-A ballot measure (or referendum) is a single proposal that voters answer **Yes**
+A ballot measure is a single proposal that voters answer **Yes**
 or **No**. Every measure belongs to an election, and covers the same area as
 that election.
 
 You can attach measures only to elections **you** created. If you haven't
 created one yet, [create an election](creating-an-election.md) first.
 
-Click **+ New Poll** on your Creator dashboard and choose **Referendum/Ballot
-Measure**.
+Click **+ New Poll** on your Creator dashboard and choose **Ballot Measure**.
 
 ## Fill in the form
 

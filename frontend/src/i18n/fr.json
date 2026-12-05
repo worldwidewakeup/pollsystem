@@ -72,7 +72,7 @@
       },
       "newPoll": {
         "title": "Commencer un nouveau sondage",
-        "description": "Créez une Élection, un Questionnaire ou un Référendum et envoyez les liens aux répondants une fois publié.",
+        "description": "Créez une Élection, un Questionnaire ou une Mesure électorale et envoyez les liens aux répondants une fois publié.",
         "cta": "Créer un sondage"
       },
       "becomeCreator": {
@@ -182,7 +182,7 @@
       "typeAny": "Tous",
       "typeQuestionnaire": "Questionnaire",
       "typeElection": "Élection",
-      "typeBallotMeasure": "Référendum"
+      "typeBallotMeasure": "Mesure électorale"
     },
     "search": "Rechercher",
     "searching": "Recherche…",
@@ -280,7 +280,7 @@
     "updateVote": "Mettre à jour le vote",
     "submittedOk": "Réponse envoyée avec succès !",
     "closedNote": "Ce sondage n'accepte plus de réponses.",
-    "loadFailed": "Échec du chargement du référendum",
+    "loadFailed": "Échec du chargement de la mesure électorale",
     "submissionFailed": "Échec de l'envoi",
     "validation": {
       "pleaseAnswer": "Veuillez répondre Oui ou Non"

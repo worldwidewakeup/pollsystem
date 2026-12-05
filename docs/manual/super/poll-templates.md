@@ -6,7 +6,7 @@ order: 5
 
 # Poll templates
 
-Every poll type (Election, Questionnaire, Referendum/Ballot Measure) has a
+Every poll type (Election, Questionnaire, Ballot Measure) has a
 template, written in JSON, that describes its fields.
 
 **Poll Templates** shows each one. Click **Edit**, change the JSON, and click

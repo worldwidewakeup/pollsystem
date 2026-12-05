@@ -44,11 +44,11 @@ test.describe(`creator creates a ballot measure (${STATE_INPUT.toLowerCase()})`,
     // 1. Sign in as the seeded creator.
     await signInSeededUser(page, email)
 
-    // 2. Poll wizard → choose the Referendum/Ballot Measure type.
+    // 2. Poll wizard → choose the Ballot Measure type.
     await page.goto(`${BASE}/creator/polls/new`)
     await expect(page.getByRole('heading', { name: 'Create New Poll' })).toBeVisible({ timeout: 15_000 })
-    await page.getByRole('button', { name: 'Referendum/Ballot Measure' }).click()
-    await expect(page.getByRole('heading', { name: 'Referendum/Ballot Measure' })).toBeVisible()
+    await page.getByRole('button', { name: 'Ballot Measure' }).click()
+    await expect(page.getByRole('heading', { name: 'Ballot Measure' })).toBeVisible()
     await hold(page)
 
     // 3. Attach it to the creator's election (options read "Title (STATUS)").

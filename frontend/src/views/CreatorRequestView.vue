@@ -25,7 +25,7 @@ onMounted(async () => {
     pollTypes.value = [
       { id: 1, pollType: 1, name: 'Election' },
       { id: 2, pollType: 2, name: 'Questionnaire' },
-      { id: 3, pollType: 3, name: 'Referendum/Ballot Measure' }
+      { id: 3, pollType: 3, name: 'Ballot Measure' }
     ]
   }
 })

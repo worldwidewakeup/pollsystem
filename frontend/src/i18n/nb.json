@@ -72,7 +72,7 @@
       },
       "newPoll": {
         "title": "Start en ny avstemning",
-        "description": "Lag et valg, et spørreskjema eller en folkeavstemning, og send lenker til respondenter når den publiseres.",
+        "description": "Lag et valg, et spørreskjema eller en avstemningssak, og send lenker til respondenter når den publiseres.",
         "cta": "Opprett avstemning"
       },
       "becomeCreator": {
@@ -182,7 +182,7 @@
       "typeAny": "Alle",
       "typeQuestionnaire": "Spørreskjema",
       "typeElection": "Valg",
-      "typeBallotMeasure": "Folkeavstemning"
+      "typeBallotMeasure": "Avstemningssak"
     },
     "search": "Søk",
     "searching": "Søker…",
@@ -238,7 +238,7 @@
       "selectionFor": "Gjør et valg for: {office}",
       "rankGapFor": "Ranger uten å hoppe over (1., 2., 3. …) i: {office}"
     },
-    "measuresHeading": "Folkeavstemningssaker",
+    "measuresHeading": "Avstemningssaker",
     "measuresOptional": "Valgfritt: la en sak stå tom for å hoppe over den.",
     "purviewLabel": "Område:",
     "rankedHelp": "Ranger kandidatene etter hvem du foretrekker: ditt 1. valg, så 2. og så videre. Ranger så mange du vil. Har ingen flertall av førstevalgene, slås den siste ut, og velgernes neste valg teller.",
@@ -280,7 +280,7 @@
     "updateVote": "Oppdater stemme",
     "submittedOk": "Svaret ble sendt!",
     "closedNote": "Denne avstemningen tar ikke imot svar lenger.",
-    "loadFailed": "Kunne ikke laste folkeavstemningen",
+    "loadFailed": "Kunne ikke laste avstemningssaken",
     "submissionFailed": "Sending mislyktes",
     "validation": {
       "pleaseAnswer": "Svar Ja eller Nei"
@@ -470,7 +470,7 @@
       "candidateOffice": "Verv (f.eks. Ordfører)",
       "addCandidate": "+ Legg til kandidat",
       "removeCandidate": "Fjern kandidat",
-      "measuresHeading": "Folkeavstemningssaker",
+      "measuresHeading": "Avstemningssaker",
       "measuresHelp": "Utkast publiseres når du publiserer dette valget. For å legge til en, lag en avstemningssak og velg dette valget.",
       "noMeasures": "Ingen saker ennå.",
       "editMeasure": "Rediger",
@@ -498,7 +498,7 @@
     "ballotMeasure": {
       "parentElection": "Overordnet valg",
       "selectElection": "Velg et valg",
-      "noElections": "Du har ikke opprettet noen valg ennå. Opprett ett først, og legg så til en folkeavstemning.",
+      "noElections": "Du har ikke opprettet noen valg ennå. Opprett ett først, og legg så til en avstemningssak.",
       "effectiveDate": "Ikrafttredelsesdato",
       "electionsLoadFailed": "Kunne ikke laste valgene dine",
       "goesLiveWithElection": "Denne saken publiseres når valget «{title}» publiseres.",
@@ -943,7 +943,7 @@
     "type": {
       "questionnaire": "Spørreskjema",
       "election": "Valg",
-      "ballot-measure": "Folkeavstemningssak"
+      "ballot-measure": "Avstemningssak"
     }
   },
   "legal": {

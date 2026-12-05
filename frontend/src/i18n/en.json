@@ -75,7 +75,7 @@
       },
       "newPoll": {
         "title": "Start a new poll",
-        "description": "Build an Election, Questionnaire, or Referendum and send respondent links once it goes live.",
+        "description": "Build an Election, Questionnaire, or Ballot Measure and send respondent links once it goes live.",
         "cta": "Create poll"
       },
       "becomeCreator": {

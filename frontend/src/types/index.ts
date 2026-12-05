@@ -113,6 +113,13 @@ export interface PollType {
   name: string
 }
 
+/**
+ * The poll types by number (poll_types.poll_type). The app picks forms and
+ * behaviour by these, never by name (2026-12-05), so names can change: type 3
+ * was "Referendum/Ballot Measure" and is now "Ballot Measure".
+ */
+export const POLL_TYPE = { ELECTION: 1, QUESTIONNAIRE: 2, BALLOT_MEASURE: 3 } as const
+
 export interface Office {
   id: number
   desc: string

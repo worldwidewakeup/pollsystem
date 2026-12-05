@@ -35,7 +35,7 @@ suite. Spec names follow `{actor}-{process}`; see `docs/TESTING-E2E.md`._
 | Select Poll Type and Domain | Creator | ✅ `PollDraftValidationTest` | ✅ `creator-creates-questionnaire`, `creator-creates-election` | — | Type picker + whole-state purview |
 | Questionnaire | Creator | ✅ `Questionnaire*Test` | ✅ create: `creator-creates-questionnaire`; respond: `user-registers-submits-poll` | — | |
 | Election | Creator | ✅ `Election*Test` | ✅ create: `creator-creates-election`; respond: `user-answers-election-and-measure` | — | selectOneRadio widget (the local Election template) |
-| Referendum / Ballot Measure | Creator | ✅ `BallotMeasure*Test` | ✅ create: `creator-creates-ballot-measure`; respond: `user-answers-election-and-measure`; results: `viewer-searches-views-results` | — | |
+| Ballot Measure | Creator | ✅ `BallotMeasure*Test` | ✅ create: `creator-creates-ballot-measure`; respond: `user-answers-election-and-measure`; results: `viewer-searches-views-results` | — | |
 | Generate Respondent Link | Creator | — **not built** | — | — | UML-only; see "Unbuilt use case" below |
 | Submit Admin Request | Creator | ✅ `AdminRequestServiceTest` | ❌ | P3 | |
 | Approve Creator | Admin | ✅ `AdminCreatorRequestsTest` | ✅ `admin-approves-creator` | — | Request → routed admin approves → creator email → wizard opens |

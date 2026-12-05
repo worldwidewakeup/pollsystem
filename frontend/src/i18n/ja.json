@@ -72,7 +72,7 @@
       },
       "newPoll": {
         "title": "新しい投票を開始",
-        "description": "選挙、アンケート、または住民投票を作成し、公開時に回答者にリンクを送信します。",
+        "description": "選挙、アンケート、または投票案件を作成し、公開時に回答者にリンクを送信します。",
         "cta": "投票を作成"
       },
       "becomeCreator": {
@@ -182,7 +182,7 @@
       "typeAny": "すべて",
       "typeQuestionnaire": "アンケート",
       "typeElection": "選挙",
-      "typeBallotMeasure": "住民投票"
+      "typeBallotMeasure": "投票案件"
     },
     "search": "検索",
     "searching": "検索中…",
@@ -222,7 +222,7 @@
     "yesEdit": "はい、編集する",
     "noReview": "いいえ、確認のみ",
     "cancelVotes": "投票を取り消す",
-    "cancelConfirm": "この投票用紙での投票（州全体の選挙と住民投票を含む）をすべて取り消しますか？",
+    "cancelConfirm": "この投票用紙での投票（州全体の選挙と投票案件を含む）をすべて取り消しますか？",
     "cancelledOk": "この投票用紙での投票を取り消しました。",
     "goToOtherBallot": "その投票用紙へ移動",
     "votedElsewhere": "あなたは {ballot} で投票しました。投票できるのは州内の1つの選挙区の投票用紙だけです。こちらで投票するには、先にその投票用紙を開いて投票を取り消してください。",
@@ -238,7 +238,7 @@
       "selectionFor": "{office} について選択してください",
       "rankGapFor": "順位を飛ばさずに付けてください（第1、第2、第3…）：{office}"
     },
-    "measuresHeading": "住民投票",
+    "measuresHeading": "投票案件",
     "measuresOptional": "任意：空欄のままにするとスキップされます。",
     "purviewLabel": "対象地域：",
     "rankedHelp": "候補者を希望順に順位付けしてください（第1希望、第2希望…）。何人でも順位付けできます。第1希望で過半数を得た人がいない場合、最下位の候補者が除外され、その投票者の次の希望が数えられます。",
@@ -280,7 +280,7 @@
     "updateVote": "投票を更新",
     "submittedOk": "回答が正常に送信されました！",
     "closedNote": "この投票はもう回答を受け付けていません。",
-    "loadFailed": "住民投票の読み込みに失敗しました",
+    "loadFailed": "投票案件の読み込みに失敗しました",
     "submissionFailed": "送信に失敗しました",
     "validation": {
       "pleaseAnswer": "「はい」か「いいえ」で回答してください"
@@ -470,16 +470,16 @@
       "candidateOffice": "役職（例：市長）",
       "addCandidate": "+ 候補者を追加",
       "removeCandidate": "候補者を削除",
-      "measuresHeading": "住民投票",
-      "measuresHelp": "下書きの住民投票は、この選挙を公開すると一緒に公開されます。追加するには、住民投票の投票を作成してこの選挙を選んでください。",
-      "noMeasures": "まだ住民投票はありません。",
+      "measuresHeading": "投票案件",
+      "measuresHelp": "下書きの投票案件は、この選挙を公開すると一緒に公開されます。追加するには、投票案件の投票を作成してこの選挙を選んでください。",
+      "noMeasures": "まだ投票案件はありません。",
       "editMeasure": "編集",
       "viewMeasure": "結果を見る",
       "saveFirstTitle": "先に選挙を保存しますか？",
       "saveFirstBody": "この選挙には未保存の変更があります。「{title}」を編集する前に下書きとして保存しますか？",
       "goWithoutSaving": "保存せずに移動",
       "saveAndGo": "保存して移動",
-      "publishWithMeasures": "公開すると、次の住民投票{n}件も公開されます：",
+      "publishWithMeasures": "公開すると、次の投票案件{n}件も公開されます：",
       "publishAll": "すべて公開",
       "measureStatus": {
         "DRAFT": "下書き",
@@ -498,10 +498,10 @@
     "ballotMeasure": {
       "parentElection": "親選挙",
       "selectElection": "選挙を選択",
-      "noElections": "まだ選挙を作成していません。先に1つ作成してから、住民投票を紐付けてください。",
+      "noElections": "まだ選挙を作成していません。先に1つ作成してから、投票案件を紐付けてください。",
       "effectiveDate": "発効日",
       "electionsLoadFailed": "あなたの選挙の読み込みに失敗しました",
-      "goesLiveWithElection": "この住民投票は、選挙「{title}」の公開時に公開されます。",
+      "goesLiveWithElection": "この投票案件は、選挙「{title}」の公開時に公開されます。",
       "backToElection": "選挙に戻る"
     }
   },
@@ -694,7 +694,7 @@
       "removeCloseDates": "締切日を削除（{n}）",
       "removeCloseDatesTitle": "締切日を削除",
       "removeCloseDatesBody": "一覧の{n}件の投票から締切日を削除しますか？うち{m}件は締切済みで、投票が再開されます。",
-      "removeCloseDatesNote": "各投票の履歴に変更と以前の締切日が記録されます。選挙の住民投票項目も選挙に従います。下書きとアーカイブは変更されません。",
+      "removeCloseDatesNote": "各投票の履歴に変更と以前の締切日が記録されます。選挙の投票案件も選挙に従います。下書きとアーカイブは変更されません。",
       "removeCloseDatesType": "確認のため {n} と入力",
       "removeCloseDatesConfirm": "締切日を削除",
       "removeCloseDatesDone": "{cleared}件の締切日を削除し、{reopened}件の投票を再開しました。",
@@ -708,7 +708,7 @@
       "setCloseDateBody": "一覧の{n}件の投票の締切日を{date}に設定しますか？",
       "setCloseDateReopens": "うち{m}件は締切済みで、投票が再開されます。",
       "setCloseDateCloses": "この日時は過ぎています：開いている{m}件の投票は今すぐ締め切られます。",
-      "setCloseDateNote": "各投票の履歴に以前と新しい締切日が記録されます。選挙の住民投票項目も選挙に従います。すでにこの日時のものは変更されません。",
+      "setCloseDateNote": "各投票の履歴に以前と新しい締切日が記録されます。選挙の投票案件も選挙に従います。すでにこの日時のものは変更されません。",
       "setCloseDateConfirm": "締切日を設定",
       "setCloseDateWorking": "設定中…",
       "setCloseDateDone": "{updated}件の締切日を設定しました（再開{reopened}件、締切{closed}件）。",
@@ -943,7 +943,7 @@
     "type": {
       "questionnaire": "アンケート",
       "election": "選挙",
-      "ballot-measure": "住民投票"
+      "ballot-measure": "投票案件"
     }
   },
   "legal": {
@@ -999,7 +999,7 @@
     "district": "選挙区",
     "all": "すべて",
     "districtN": "第{n}区",
-    "measure": "住民投票",
+    "measure": "投票案件",
     "none": "なし",
     "partyNote": "各選挙区の連邦下院選挙。",
     "measureNote": "各選挙区の投票用紙の投票者の賛成／反対。リードしている方を太字で表示。",

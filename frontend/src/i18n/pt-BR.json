@@ -72,7 +72,7 @@
       },
       "newPoll": {
         "title": "Iniciar uma nova enquete",
-        "description": "Crie uma Eleição, um Questionário ou um Referendo e envie os links aos respondentes quando for publicada.",
+        "description": "Crie uma Eleição, um Questionário ou uma Medida eleitoral e envie os links aos respondentes quando for publicada.",
         "cta": "Criar enquete"
       },
       "becomeCreator": {
@@ -182,7 +182,7 @@
       "typeAny": "Qualquer",
       "typeQuestionnaire": "Questionário",
       "typeElection": "Eleição",
-      "typeBallotMeasure": "Referendo"
+      "typeBallotMeasure": "Medida eleitoral"
     },
     "search": "Buscar",
     "searching": "Buscando…",
@@ -280,7 +280,7 @@
     "updateVote": "Atualizar voto",
     "submittedOk": "Resposta enviada com sucesso!",
     "closedNote": "Esta enquete não está mais aceitando respostas.",
-    "loadFailed": "Falha ao carregar o referendo",
+    "loadFailed": "Falha ao carregar a medida eleitoral",
     "submissionFailed": "Falha ao enviar",
     "validation": {
       "pleaseAnswer": "Responda Sim ou Não"

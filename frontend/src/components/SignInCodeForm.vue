@@ -17,6 +17,17 @@ const code = ref('')
 const error = ref<string | null>(null)
 const submitting = ref(false)
 
+// Whatever is typed or pasted ("123 456", " 123 456" with the email's
+// indentation, "123456", a line break…), keep only its first 6 digits and
+// show them as "123 456". The box used to cap the text at 7 characters, so
+// a paste with anything extra lost its last digit (2026-12-05).
+function onCode(e: Event) {
+  const input = e.target as HTMLInputElement
+  const d = (input.value.match(/\d/g) ?? []).join('').slice(0, 6)
+  code.value = d.length > 3 ? `${d.slice(0, 3)} ${d.slice(3)}` : d
+  input.value = code.value
+}
+
 async function onSubmit() {
   error.value = null
   submitting.value = true
@@ -46,12 +57,12 @@ async function onSubmit() {
     </label>
     <div class="flex gap-2">
       <input
-        v-model="code"
+        :value="code"
         :aria-label="$t('signInCode.codeLabel')"
         inputmode="numeric"
         autocomplete="one-time-code"
-        maxlength="7"
         required
+        @input="onCode"
         placeholder="123 456"
         data-test="sign-in-code-input"
         class="w-32 rounded border border-slate-300 bg-white p-2 text-center font-mono text-lg tracking-widest text-slate-900 focus:border-slate-500 focus:outline-none"

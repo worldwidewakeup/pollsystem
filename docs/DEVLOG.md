@@ -61,6 +61,31 @@ logged.
 
 ---
 
+## 2026-12-05 — Prod backend v38: respondents map (V50) and the Ballot Measure name (V51) (verified)
+
+**Requested:** the user ran
+`cd backend && flyctl deploy -a pollsystem-backend -c fly.toml` themselves,
+shipping `main` at `6d70ec0`. Before that, a staging deploy had stopped at
+"Not logged into Fly": the shared Fly login had expired (30 days, from
+Oct 29). The user logged in again in a real terminal, because `! flyctl auth
+login` has no interactive terminal.
+
+**Verified:**
+
+- Release v38 is complete. One machine was replaced (`48e120ea0149e8` →
+  `8d97942be94348`), hence the harmless "Failed to clear lease … lease not
+  found".
+- Prod's migration history ends 50 and 51, both successful. All 3,143
+  counties have FIPS codes.
+- `/api/poll-types` → Election, Questionnaire, Ballot Measure.
+- `/api/polls/elections/3/results/map` → STEPPED, 1 respondent, no bubble
+  ("not shown" 1), focus Washington, as the minimum requires.
+- Staging was deployed and checked before this, and CI passed on `6d70ec0`.
+
+**Commit:** none — verification only (exercised `6d70ec0`)
+
+---
+
 ## 2026-12-05 — "Ballot Measure" is its own name; types are told apart by number (phase 1 of 2)
 
 **Requested:**

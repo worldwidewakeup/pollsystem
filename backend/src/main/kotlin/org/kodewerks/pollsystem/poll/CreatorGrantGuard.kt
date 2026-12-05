@@ -53,9 +53,13 @@ class CreatorGrantGuard(
     fun requireCovers(user: User, pollType: PollType, purviewRows: List<PollPurview>) {
         val missing = uncovered(user, pollType, purviewRows)
         if (missing.isNotEmpty()) {
+            // Say what the access does cover, so a refusal reads as an area
+            // problem, not a missing poll type (2026-12-05).
+            val covers = coveredLabels(user, pollType)
             throw ResponseStatusException(
                 HttpStatus.FORBIDDEN,
-                "Your creator access doesn't cover ${missing.joinToString(", ")} for ${pollType.name} polls"
+                if (covers.isEmpty()) "You don't have creator access for ${pollType.name} polls in ${missing.joinToString(", ")}."
+                else "Your creator access covers ${covers.joinToString(", ")}. It doesn't cover ${missing.joinToString(", ")}."
             )
         }
         if (disabledHere(user, purviewRows)) {
@@ -117,6 +121,17 @@ class CreatorGrantGuard(
             }
         }.distinct()
     }
+
+    /** Labels of the areas [user]'s grants for [pollType] cover: "Colorado", "Whatcom (WA)", a zip. */
+    private fun coveredLabels(user: User, pollType: PollType): List<String> =
+        roleAssignments.findByUserId(user.id).filter { usable(it, user, pollType) }.mapNotNull { g ->
+            when (g.scopeLevel) {
+                ScopeLevel.NATIONAL -> "Nationwide"
+                ScopeLevel.STATE -> g.state?.name
+                ScopeLevel.COUNTY -> g.county?.let { "${it.name} (${it.state.initial})" }
+                ScopeLevel.ZIP -> g.zipcode
+            }
+        }.distinct().sorted()
 
     // A Ballot Measure grant also covers Referendum (decided 2026-12-05): the
     // same kind of poll, voted on by itself.

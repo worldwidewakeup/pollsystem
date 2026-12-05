@@ -37,6 +37,7 @@ class ReferendumTest : AbstractIntegrationTest() {
     @Autowired private lateinit var pollTypes: PollTypeRepository
     @Autowired private lateinit var grants: RoleAssignmentRepository
     @Autowired private lateinit var events: PollEventRepository
+    @Autowired private lateinit var states: org.kodewerks.pollsystem.repository.StateRepository
 
     private val wa = 48L
     private fun waCounty(name: String) = counties.findByStateIdIn(listOf(wa)).first { it.name == name }.id
@@ -140,7 +141,16 @@ class ReferendumTest : AbstractIntegrationTest() {
                 pollType = pollTypes.findById(typeId).get()))
             return u
         }
-        referendum(creatorWith(3L), "Covered", ScopeLevel.STATE, listOf(wa))
+        val bm = creatorWith(3L)
+        referendum(bm, "Covered", ScopeLevel.STATE, listOf(wa))
+        // Outside the grant: the message says what's covered and what isn't.
+        val co = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "ref-co", nationwideCreatorGrant = false)
+        grants.save(RoleAssignment(user = co, role = AccessLevel.CREATOR, scopeLevel = ScopeLevel.STATE, enabled = true,
+            state = states.findByInitial("CO"), pollType = pollTypes.findById(3L).get()))
+        assertThatThrownBy { referendum(co, "Whatcom", ScopeLevel.COUNTY, listOf(waCounty("Whatcom"))) }
+            .isInstanceOfSatisfying(ResponseStatusException::class.java) {
+                assertThat(it.reason).isEqualTo("Your creator access covers Colorado. It doesn't cover Whatcom (WA).")
+            }
         assertThatThrownBy { referendum(creatorWith(1L), "Not covered", ScopeLevel.STATE, listOf(wa)) }
             .isInstanceOfSatisfying(ResponseStatusException::class.java) { assertThat(it.statusCode.value()).isEqualTo(403) }
     }

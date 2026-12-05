@@ -61,6 +61,27 @@ logged.
 
 ---
 
+## 2026-12-05 — CI: a test still expected three poll types
+
+**Requested:**
+
+> push and deploy to staging
+
+**Found:** CI on `37d1960` failed in the backend job. Frontend and E2E
+passed. `SuperPollTypeControllerTest` expected exactly three poll types, and
+V52 added Referendum. It was the only failing test. I hadn't run it locally
+because the full backend suite runs out of memory in the container.
+
+**Changed:** the test expects four types: Election, Questionnaire, Ballot
+Measure, Referendum. Test-only, so nothing to deploy.
+
+**Verified:** SuperPollTypeControllerTest 3 pass locally; CI rerun on the
+push.
+
+**Commit:** `db61006`
+
+---
+
 ## 2026-12-05 — Results map: works against an older backend; e2e totals on a step boundary
 
 **Requested:**

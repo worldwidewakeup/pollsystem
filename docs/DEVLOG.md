@@ -61,6 +61,32 @@ logged.
 
 ---
 
+## 2026-12-05 — Find polls: a Referendum option in the Type filter
+
+**Requested:**
+
+> Can we add 'Referendum' to the 'Type' dropdown on polls/search finder?
+
+**Changed:**
+
+- The Type dropdown on Find polls has **Referendum** (9 languages).
+- `/api/polls/search?type=Referendum` returns only referendums;
+  `type=BallotMeasure` now returns only election measures. **Any** returns
+  both. Referendum rows still come back as type `BallotMeasure`, flagged
+  `referendum: true`, so links and results work unchanged.
+
+**Verified:**
+
+- ReferendumTest 4 (Referendum finds it, Ballot Measure doesn't, Any does),
+  PollSearchControllerTest 9, PollSearchPurviewTest 2 pass.
+- vue-tsc clean; PollSearchView.spec 8 pass.
+- Local: "E2E Referendum" with type Referendum returns 1 result; with Ballot
+  Measure, 0.
+
+**Commit:** `0bf83cf`
+
+---
+
 ## 2026-12-05 — An area refusal says what the creator's access covers
 
 **Requested:**

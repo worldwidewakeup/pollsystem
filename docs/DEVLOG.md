@@ -61,6 +61,29 @@ logged.
 
 ---
 
+## 2026-12-05 — A referendum stays within the creator's access area (decision)
+
+**Requested:**
+
+> I just dropped a screenshot in project root that illustrates a user named
+> demo-creator-colo attempts to create a referendum where purview = Whatcom
+> county as a draft but gets the error 'Your creator access doesn't cover
+> Whatcom (WA) for Referendum polls'
+
+> No, my bad, you're right, I confused a registration zipcode with access
+> area, no worries.
+
+**Found:** demo-creator-colo's grants (Election, Questionnaire, Ballot
+Measure) are all statewide Colorado. A Ballot Measure grant covers
+referendums, but only inside its area, and Whatcom is in Washington. The
+failed save left no draft behind.
+
+**Decision:** Keep the rule. A referendum's area must be inside the creator's
+access, as for every poll type. Where the creator lives is still not checked.
+Letting referendums ignore the grant's area was rejected. No code changed.
+
+---
+
 ## 2026-12-05 — A referendum's creator needn't live in its area (decision)
 
 **Requested:**

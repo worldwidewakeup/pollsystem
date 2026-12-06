@@ -61,6 +61,48 @@ logged.
 
 ---
 
+## 2026-12-06 — Creator dashboard: a new poll's Emails box starts unticked
+
+**Requested:**
+
+> I ran that query to unset the email checkboxes on the creator dashboard but
+> they're still checked... do I have to do a commit; statement?
+
+(No: psql autocommits. The user was signed in as a different creator.)
+
+> It was the email, they're unchecked now. Can we set the default for Emails
+> to unchecked?
+
+**Changed:**
+
+- Milestone emails ("results are now visible", the closing report) are
+  opt-in per poll. New `poll_email_optins` table (V53): a row = emails on, no
+  row = off, the default.
+- V53 gives an opt-in row to every poll without a `poll_email_mutes` row, so
+  every existing poll keeps its current setting.
+- `poll_email_mutes` stays, unused, so a machine still on the old code
+  during a rolling deploy doesn't fail. A later migration should drop it.
+- `PollMilestoneService` sends only with an opt-in row;
+  `CreatorPollsController` lists and sets the box from it.
+- `docs/SQL/untick-creator-dashboard-Emails.sql` now deletes opt-in rows
+  (inserting mutes would no longer do anything).
+- Manual: `creator/how-your-polls-are-doing.md` says the emails are off
+  until the box is ticked.
+
+**Verified:**
+
+- `PollMilestoneTest` passes, with a new test: a new poll's box is unticked,
+  nothing is sent until it's ticked, then the closing report is sent. The
+  older tests tick the box first. `PollHistoryTest` passes.
+- Frontend `DashboardView.spec` 14 pass (no frontend change).
+- Local: V53 applied, 82 opt-in rows = 705 polls minus 623 unticked;
+  content-super's 623 polls still show unticked. The new untick SQL ran in a
+  rolled-back transaction: `DELETE 0`.
+
+**Commit:** `4e6a040`
+
+---
+
 ## 2026-12-06 — SQL: untick every Emails box on a creator's dashboard
 
 **Requested:**

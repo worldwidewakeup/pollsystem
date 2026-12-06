@@ -61,6 +61,28 @@ logged.
 
 ---
 
+## 2026-12-06 — Staging v109 and prod backend v40: Emails box opt-in (V53) (verified)
+
+**Requested:**
+
+> push and deploy to staging
+
+Then the user deployed the prod backend:
+`flyctl deploy -a pollsystem-backend -c fly.toml`.
+
+**Verified:**
+
+- CI on `56fce8b` passed.
+- Staging: backend release v109 is healthy (it can't start if a migration
+  fails). Frontend pushed to the `staging` branch; the change didn't touch
+  the frontend.
+- Prod: Fly release v40 is complete, and `/actuator/health` reports UP.
+  Read-only check on Neon: schema at 53. `poll_email_optins` has 0 rows,
+  because all 624 prod polls already had `poll_email_mutes` rows. Every prod
+  poll keeps its box unticked, and new polls start unticked.
+
+---
+
 ## 2026-12-06 — Creator dashboard: a new poll's Emails box starts unticked
 
 **Requested:**

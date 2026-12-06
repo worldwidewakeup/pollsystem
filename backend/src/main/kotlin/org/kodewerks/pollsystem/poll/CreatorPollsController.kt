@@ -35,8 +35,8 @@ data class CreatorPollSummary(
     val respondents: Int = 0,
     /** How many of them live inside the poll's purview; null = withheld (small group). */
     val inArea: Int? = 0,
-    /** Milestone emails on for this poll (the creator can pause them). */
-    val emails: Boolean = true,
+    /** Milestone emails on for this poll (off until the creator ticks the box, V53). */
+    val emails: Boolean = false,
     /** A ballot measure's election (null for other types, and for a referendum). */
     val electionId: Long? = null,
     /** A referendum (V52): a ballot measure with its own area and no election. */
@@ -62,7 +62,7 @@ class CreatorPollsController(
     private val ballotMeasures: BallotMeasureRepository,
     private val participation: PollParticipationService,
     private val reports: PollReportService,
-    private val mutes: org.kodewerks.pollsystem.repository.PollEmailMuteRepository,
+    private val optIns: org.kodewerks.pollsystem.repository.PollEmailOptInRepository,
     private val history: PollHistoryService,
     private val blocks: PollTypeBlockRepository,
     private val pollPurviews: org.kodewerks.pollsystem.repository.PollPurviewRepository,
@@ -100,7 +100,7 @@ class CreatorPollsController(
         val all = (q + e + b).sortedByDescending { it.createdAt }
         val listed = if (showArchived) all else all.filterNot { it.status == PollStatus.ARCHIVED }
         // Drafts have no responses; count the rest (a creator has few polls).
-        val muted = mutes.findAll().map { it.pollType to it.pollId }.toSet()
+        val optedIn = optIns.findAll().map { it.pollType to it.pollId }.toSet()
         // Areas for the Purview column: one query for all purviews, and a label
         // per distinct area (a super's hundreds of midterm polls share ~50 states).
         val areaRows = pollPurviews.findAll().groupBy { it.pollType to it.pollId }
@@ -123,7 +123,7 @@ class CreatorPollsController(
                 switchedOff.any { it.scope == BlockScope.EVERYWHERE } -> "NO"
                 else -> "PARTLY"
             }
-            val withEmails = p.copy(emails = (kindOf(p.type) to p.id) !in muted, enabled = enabled,
+            val withEmails = p.copy(emails = (kindOf(p.type) to p.id) in optedIn, enabled = enabled,
                 purview = areaOf(kindOf(p.type), p.id))
             if (p.status == PollStatus.DRAFT || (respondentCounts[kindOf(p.type) to p.id] ?: 0) == 0) withEmails
             else participation.of(kindOf(p.type), p.id).let { withEmails.copy(respondents = it.respondents, inArea = it.inArea) }
@@ -271,7 +271,7 @@ class CreatorPollsController(
         return reports.report(kind, id)
     }
 
-    /** The Creator dashboard's Emails checkbox: pause or resume this poll's milestone emails (owner only). */
+    /** The Creator dashboard's Emails checkbox: turn this poll's milestone emails on or off (owner only). */
     @PutMapping("/{type}/{id}/emails")
     @Transactional
     fun setEmails(
@@ -287,9 +287,9 @@ class CreatorPollsController(
             else -> throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown poll type: $type")
         }
         if (creatorId != principal.user.id) throw forbidden()
-        val existing = mutes.findByPollTypeAndPollId(kind, id)
-        if (body.enabled && existing != null) mutes.delete(existing)
-        if (!body.enabled && existing == null) mutes.save(org.kodewerks.pollsystem.model.PollEmailMute(pollType = kind, pollId = id))
+        val existing = optIns.findByPollTypeAndPollId(kind, id)
+        if (!body.enabled && existing != null) optIns.delete(existing)
+        if (body.enabled && existing == null) optIns.save(org.kodewerks.pollsystem.model.PollEmailOptIn(pollType = kind, pollId = id))
         return SetEmailsRequest(enabled = body.enabled)
     }
 

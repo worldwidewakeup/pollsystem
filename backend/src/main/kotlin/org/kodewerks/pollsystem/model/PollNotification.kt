@@ -35,10 +35,10 @@ data class PollNotification(
     val sentAt: Instant = Instant.now()
 )
 
-/** Milestone emails paused for a poll (V32); no row = emails on. */
+/** Milestone emails turned on for a poll (V53); no row = emails off, the default. */
 @Entity
-@Table(name = "poll_email_mutes")
-data class PollEmailMute(
+@Table(name = "poll_email_optins")
+data class PollEmailOptIn(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long = 0,

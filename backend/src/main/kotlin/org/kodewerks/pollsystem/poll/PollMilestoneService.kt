@@ -38,7 +38,7 @@ class PollMilestoneService(
     private val elections: ElectionRepository,
     private val ballotMeasures: BallotMeasureRepository,
     private val notifications: PollNotificationRepository,
-    private val mutes: org.kodewerks.pollsystem.repository.PollEmailMuteRepository,
+    private val optIns: org.kodewerks.pollsystem.repository.PollEmailOptInRepository,
     private val participation: PollParticipationService,
     private val email: EmailService,
     private val links: MagicLinkProperties,
@@ -69,15 +69,16 @@ class PollMilestoneService(
     private fun resultsUrl(p: PollInfo) = "${site()}/polls/${slug(p.kind)}/${p.id}/results"
 
     /**
-     * Record the milestone (once) and email the creator. If the creator paused
-     * this poll's emails, it's recorded but not sent, so un-pausing later
-     * doesn't send it (missed emails are skipped). Returns false if already handled.
+     * Record the milestone (once) and email the creator, if they ticked this
+     * poll's Emails box (off by default since V53). With the box unticked it's
+     * recorded but not sent, so ticking it later doesn't send it (missed
+     * emails are skipped). Returns false if already handled.
      */
     private fun once(p: PollInfo, kind: PollNotificationKind, subject: String, body: String): Boolean {
         if (notifications.existsByPollTypeAndPollIdAndKind(p.kind, p.id, kind)) return false
         notifications.save(PollNotification(pollType = p.kind, pollId = p.id, kind = kind))
-        if (mutes.existsByPollTypeAndPollId(p.kind, p.id)) {
-            log.info("Milestone email {} for {} {} skipped: paused by the creator", kind, p.kind, p.id)
+        if (!optIns.existsByPollTypeAndPollId(p.kind, p.id)) {
+            log.info("Milestone email {} for {} {} skipped: emails are off for this poll", kind, p.kind, p.id)
             return true
         }
         try {

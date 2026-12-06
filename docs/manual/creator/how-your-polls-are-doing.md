@@ -56,7 +56,7 @@ page shows, privacy rules included.
 
 ## Emails about your poll
 
-You get an email:
+If you turn them on, you get an email:
 
 - **when your poll reaches 4 responses:** its results have just become
   visible to everyone;
@@ -65,9 +65,10 @@ You get an email:
 
 Each is sent once per poll.
 
-To pause them for a poll, untick its **Emails** box on your Creator dashboard.
-Anything that happens while paused isn't emailed later; ticking the box again
-only affects future emails. New polls start with emails on.
+These emails are off until you turn them on: tick a poll's **Emails** box on
+your Creator dashboard. New polls start with the box unticked. Untick it to
+stop them again. Anything that happens while the box is unticked isn't emailed
+later; ticking it only affects future emails.
 
 The report protects people's privacy:
 

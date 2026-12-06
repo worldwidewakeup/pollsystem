@@ -35,12 +35,14 @@ class PollMilestoneTest : AbstractIntegrationTest() {
 
     @BeforeEach fun clearMail() = mail.clear()
 
-    private fun poll(creator: User): Long {
+    /** A published poll; [emails] ticks its Emails box (off by default since V53). */
+    private fun poll(creator: User, emails: Boolean = true): Long {
         val d = service.saveDraft(creator, QuestionnaireDraftRequest(
             pollTypeId = 2L, title = "Milestones", summary = "s", closeDate = null,
             questions = listOf(QuestionInput("Q?")), zipcodes = listOf("90001")
         ))
         service.publish(d.id, creator, confirmed = false)
+        if (emails) creatorPolls.setEmails(AppUserDetails(creator), "questionnaire", d.id, SetEmailsRequest(true))
         return d.id
     }
 
@@ -111,10 +113,25 @@ class PollMilestoneTest : AbstractIntegrationTest() {
         creatorPolls.list(AppUserDetails(creator), showArchived = false).single { it.id == id }.emails
 
     @Test
+    fun `a new poll's Emails box starts unticked, and nothing is sent until it's ticked`() {
+        val creator = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "ms-creator")
+        val id = poll(creator, emails = false)
+        assertThat(emailsOn(creator, id)).isFalse()     // off by default (2026-12-06)
+        repeat(3) { vote(id, 20 + it) }                 // results become visible: no email
+        assertThat(sentTo(creator)).isEmpty()
+
+        creatorPolls.setEmails(AppUserDetails(creator), "questionnaire", id, SetEmailsRequest(true))
+        assertThat(emailsOn(creator, id)).isTrue()
+        questionnaireRepo.save(questionnaireRepo.findById(id).get().copy(closeDate = Instant.now().minus(Duration.ofHours(1))))
+        milestones.sendClosingReports()
+        assertThat(sentTo(creator).single().subject).isEqualTo("Your poll \"Milestones\" has closed")
+    }
+
+    @Test
     fun `paused emails are skipped, not caught up, and resuming only affects later ones`() {
         val creator = fixtures.createUser(access = AccessLevel.CREATOR, emailPrefix = "ms-creator")
         val id = poll(creator)
-        assertThat(emailsOn(creator, id)).isTrue()      // on by default
+        assertThat(emailsOn(creator, id)).isTrue()
 
         creatorPolls.setEmails(AppUserDetails(creator), "questionnaire", id, SetEmailsRequest(false))
         assertThat(emailsOn(creator, id)).isFalse()

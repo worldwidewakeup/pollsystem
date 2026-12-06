@@ -61,6 +61,27 @@ logged.
 
 ---
 
+## 2026-12-06 — Prod backend v39: Referendum (V52) and results by place (verified)
+
+**Requested:**
+
+> push it
+
+The user then deployed the prod backend:
+`cd backend && flyctl deploy -a pollsystem-backend -c fly.toml`.
+
+**Verified:**
+
+- Fly release v39 is complete, and `/actuator/health` reports UP.
+- V52 is applied: `/api/poll-types` lists Election, Questionnaire, Ballot
+  Measure, Referendum.
+- `/results/map` returns the new fields (options, choices, each place's
+  votes). The poll checked has no results yet, so they were empty.
+- CI on `5e691ad` (the pushed `main`) passed. Prod's frontend and backend
+  now match.
+
+---
+
 ## 2026-12-05 — Sign-in code: a pasted code keeps all 6 digits
 
 **Requested:**

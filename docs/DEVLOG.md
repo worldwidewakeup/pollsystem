@@ -61,6 +61,32 @@ logged.
 
 ---
 
+## 2026-12-06 — SQL: untick every Emails box on a creator's dashboard
+
+**Requested:**
+
+> what's the sql to uncheck all the 'Emails' checkboxes on this page:
+> http://localhost:3000/creator/dashboard
+
+> move query.sql to docs/SQL/untick-creator-dashboard-Emails.sql
+
+> commit it
+
+**Changed:** `docs/SQL/untick-creator-dashboard-Emails.sql`. A poll's
+Emails box is ticked unless the poll has a `poll_email_mutes` row. The
+script adds one for each of one creator's polls: questionnaires, elections,
+and ballot measures with referendums, archived ones included. It skips polls
+already paused (`ON CONFLICT DO NOTHING`). The creator's email is set in the
+WHERE clause; the committed copy names `content-super@test.local`.
+
+**Verified:** the user ran it on local with
+`docker exec -i pollsystem-db psql -U polladmin -d pollsystem < query.sql`:
+`INSERT 0 622`. Local now has 623 paused polls out of 705.
+
+**Commit:** `db9386d`
+
+---
+
 ## 2026-12-06 — Prod backend v39: Referendum (V52) and results by place (verified)
 
 **Requested:**

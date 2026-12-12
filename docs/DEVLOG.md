@@ -61,6 +61,93 @@ logged.
 
 ---
 
+## 2026-12-11 — Bot defenses: Turnstile, and possible bots flagged by billing state
+
+**Requested:**
+
+> What is the best way to avoid non-human bots from registering and voting?
+
+(Answer: the paid membership already gates voting server-side. Proposed:
+1 Turnstile, 2 act on reused cards, 3 Stripe Radar, 4 compare the card's
+billing zip with the registration zip.)
+
+> Can we go with 1 and 4. For 4, could the /register processing add a
+> validation where if the user's credit card billing zip code doesn't match
+> the zipcode he/she are using for registration then prompt the user for the
+> zipcode the user once lived in for the state and if not a valid zipcode for
+> the state then the user is disallowed registration and the disallowal is
+> noted and reported in a report called disallowed registrations that charts
+> the date, credit card billing zipcode and requested zipcode as well as the
+> phone number?
+
+Then, after the questions (the billing zip is only known after payment):
+
+> Let's revise 1, do the normal registration and check if the card's zip is
+> in the same state as the zip the user is using for registration, if not
+> then mark the person as an a possible bot account but let them register and
+> vote, etc. 2. Not applicable due to change in #1 above. 3. If the
+> registration zipcode and billing zipcode are not from the same state.
+> 4. Super. - Regarding 'Two more things': Correct for the first statement.
+> Regarding the 2nd statement, I don't think we need to add anything to the
+> Privacy policy regarding non-matching zips.
+
+**Decision:**
+
+- A billing state that differs from the registration state only **flags**
+  the account; nobody is refused or refunded. Same state, different zip: no
+  flag.
+- No billing zip from Stripe (or a non-US one): no check.
+- The report is super-only.
+- No Privacy Policy change (the user's call).
+
+**Changed:**
+
+- **Turnstile** (`security/Turnstile.kt`): the backend verifies a token on
+  `/api/auth/magic-link/request` and `/api/auth/register-checkout`.
+  - Off until `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are both set.
+  - `GET /api/auth/turnstile` serves the site key, so Pages needs no settings.
+  - If Cloudflare can't be reached, the request is let through (logged).
+- **Frontend:** new `TurnstileWidget.vue` on Sign in and Register. Submit
+  waits for the token, a token is used once, and a failed check gets its own
+  message (not "no account"). New strings in 9 languages.
+- **V54:** `users.billing_zipcode` and `possible_bot_flags` (one per
+  account, values as at flagging, deleted with the account).
+- **Billing zip:** taken from Checkout's `customer_details.address`, else
+  the card's billing details (`StripePaymentProvider.paymentCard` replaces
+  `cardFingerprint`).
+- **The check** (`auth/PossibleBotCheck`): run when checkout completes (new
+  and returning members) and at complete-profile (Substack members get their
+  zipcode there). A zip crossing a state line counts for each state.
+- **Report:** `GET /api/super/possible-bots`; the page `/super/possible-bots`
+  has a 30-day bar chart and a table (date, billing zip and state,
+  registration zip and state, phone, email). Linked from the Super dashboard.
+- Manual: `super/possible-bots.md`. Traceability rows. `docker-compose.yml`
+  passes the two Turnstile settings through (off by default).
+
+**Verified:**
+
+- `PossibleBotCheckTest` 7 pass, including a signed Stripe checkout webhook
+  with a 97201 billing zip and a 90001 registration zip: flagged, still a
+  paid USER.
+- `TurnstileVerifierTest` 4 pass.
+- `StripeWebhookControllerTest`, `DuplicatePaymentTest`, `AccountDeletionTest`
+  and the auth and rate-limit tests pass.
+- Frontend: vue-tsc clean; all 235 vitest pass (new: widget 3, report 2,
+  login bot-check message 1).
+- Local: V54 applied.
+- e2e `user-registers-submits-poll`, `user-signs-in-and-out-across-tabs` and
+  `user-signs-in-with-code-on-phone` pass (6) with the check off.
+- With Cloudflare's always-pass test keys: no token gets 400, a token gets
+  202 via the real siteverify. A throwaway Playwright check saw the widget
+  fill its token on both forms and the sign-in email go out. Local was set
+  back to the check off.
+- Not verified: whether Stripe Checkout gives the billing zip in live and
+  test mode. Check on staging with a test card.
+
+**Commit:** `8f13394`
+
+---
+
 ## 2026-12-06 — Staging v109 and prod backend v40: Emails box opt-in (V53) (verified)
 
 **Requested:**

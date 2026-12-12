@@ -788,7 +788,9 @@
         "saved": "保存しました。地図はこのサイクルを使います。",
         "error": "選挙サイクルを保存できませんでした",
         "unavailable": "選挙サイクルを読み込めませんでした。"
-      }
+      },
+      "linksPossibleBotsTitle": "ボットの可能性",
+      "linksPossibleBotsDesc": "カードの請求先が登録郵便番号と異なる州にあるメンバー。"
     },
     "adminRequests": {
       "heading": "管理者リクエスト",
@@ -870,6 +872,19 @@
       "invalidJson": "無効な JSON",
       "saveFailed": "保存に失敗しました",
       "loadFailed": "投票種類の読み込みに失敗しました"
+    },
+    "possibleBots": {
+      "title": "ボットの可能性",
+      "intro": "カードの請求先が、登録した郵便番号と異なる州にあるメンバーです。ここで印を付けるだけで、登録や投票は通常どおり行えます。",
+      "chartHeading": "過去30日間に印が付いた件数",
+      "chartTotal": "過去30日間で{n}件",
+      "none": "印が付いたアカウントはありません。",
+      "colDate": "日付",
+      "colBilling": "カード請求先の郵便番号",
+      "colRegistration": "登録郵便番号",
+      "colPhone": "電話番号",
+      "colEmail": "メール",
+      "loadError": "レポートを読み込めませんでした。"
     }
   },
   "manual": {
@@ -968,7 +983,9 @@
   "forms": {
     "phoneInvalid": "電話番号を確認してください：数字と、必要に応じて + ( ) - または空白を使用します（例：(401) 992-4938）。",
     "zipcodeInvalid": "5桁の郵便番号を入力してください（例：98264）。",
-    "ageRequired": "13歳以上であることを確認してください。"
+    "ageRequired": "13歳以上であることを確認してください。",
+    "botCheckWaiting": "ボットでないことを確認しています…",
+    "botCheckFailed": "ボット確認に合格しませんでした。もう一度お試しください。"
   },
   "demo": {
     "notice": "BallotBox のデモアカウントを使用しています。{time} に終了し、その際にこのアカウントで行ったすべてが削除されます。"

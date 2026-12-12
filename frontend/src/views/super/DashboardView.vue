@@ -183,6 +183,14 @@ onMounted(() => {
         <p class="m-0 text-sm text-slate-600">{{ $t('super.dashboard.linksIpManagementDesc') }}</p>
       </router-link>
       <router-link
+        to="/super/possible-bots"
+        class="block rounded-lg border border-slate-200 bg-white p-5 no-underline transition-colors hover:border-slate-800"
+        data-test="link-possible-bots"
+      >
+        <h3 class="mb-1 font-semibold text-slate-800">{{ $t('super.dashboard.linksPossibleBotsTitle') }}</h3>
+        <p class="m-0 text-sm text-slate-600">{{ $t('super.dashboard.linksPossibleBotsDesc') }}</p>
+      </router-link>
+      <router-link
         to="/admin/manage-polls"
         class="block rounded-lg border border-slate-200 bg-white p-5 no-underline transition-colors hover:border-slate-800"
       >

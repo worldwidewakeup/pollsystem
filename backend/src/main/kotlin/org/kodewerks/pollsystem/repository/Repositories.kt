@@ -459,3 +459,8 @@ interface PollEmailOptInRepository : JpaRepository<PollEmailOptIn, Long> {
 interface PollEventRepository : JpaRepository<PollEvent, Long> {
     fun findByPollTypeAndPollIdOrderByIdDesc(pollType: PollKind, pollId: Long): List<PollEvent>
 }
+
+interface PossibleBotFlagRepository : JpaRepository<org.kodewerks.pollsystem.model.PossibleBotFlag, Long> {
+    fun existsByUserId(userId: Long): Boolean
+    fun findAllByOrderByFlaggedAtDesc(): List<org.kodewerks.pollsystem.model.PossibleBotFlag>
+}

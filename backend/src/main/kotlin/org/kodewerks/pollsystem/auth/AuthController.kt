@@ -40,8 +40,17 @@ class AuthController(
     private val billing: PaymentProvider,
     private val env: Environment,
     private val rateLimiter: org.kodewerks.pollsystem.security.RateLimiter,
-    private val demo: org.kodewerks.pollsystem.superadmin.DemoAccountService
+    private val demo: org.kodewerks.pollsystem.superadmin.DemoAccountService,
+    private val turnstile: org.kodewerks.pollsystem.security.TurnstileVerifier,
+    private val turnstileProps: org.kodewerks.pollsystem.security.TurnstileProperties,
+    private val clientIp: org.kodewerks.pollsystem.security.ClientIpResolver,
+    private val possibleBots: PossibleBotCheck
 ) {
+
+    /** The Turnstile site key for the bot check ("" = the check is off). */
+    @GetMapping("/turnstile")
+    fun turnstileConfig(): Map<String, String> =
+        mapOf("siteKey" to if (turnstileProps.enabled) turnstileProps.siteKey else "")
 
     /**
      * Request a magic-link sign-in for an *existing* account. In the pay-first
@@ -52,10 +61,14 @@ class AuthController(
      * Playwright e2e can seed users without going through Stripe.)
      */
     @PostMapping("/magic-link/request")
-    fun requestMagicLink(@Valid @RequestBody req: MagicLinkRequest): ResponseEntity<Void> {
+    fun requestMagicLink(
+        @Valid @RequestBody req: MagicLinkRequest,
+        request: jakarta.servlet.http.HttpServletRequest
+    ): ResponseEntity<Void> {
         // At most a few links per address per 15 minutes: no flooding someone's
         // inbox, no running up the email bill (per IP too, in RateLimitFilter).
         rateLimiter.check(org.kodewerks.pollsystem.security.RateLimiter.MAGIC_LINK_EMAIL, req.email.lowercase())
+        turnstile.require(req.turnstileToken, clientIp.resolve(request))
         val user = users.findByEmail(req.email.lowercase())
             ?: if ("local" in env.activeProfiles) provision(req)
                else throw ResponseStatusException(HttpStatus.NOT_FOUND, "No account for that email")
@@ -94,9 +107,13 @@ class AuthController(
      * so a visitor who abandons checkout leaves no account behind.
      */
     @PostMapping("/register-checkout")
-    fun registerCheckout(@Valid @RequestBody req: GuestCheckoutRequest): Map<String, String> {
+    fun registerCheckout(
+        @Valid @RequestBody req: GuestCheckoutRequest,
+        request: jakarta.servlet.http.HttpServletRequest
+    ): Map<String, String> {
         val email = req.email.lowercase()
         rateLimiter.check(org.kodewerks.pollsystem.security.RateLimiter.CHECKOUT_EMAIL, email)
+        turnstile.require(req.turnstileToken, clientIp.resolve(request))
         if (users.findByEmail(email) != null) {
             throw ResponseStatusException(HttpStatus.CONFLICT, "That email is already registered — sign in instead")
         }
@@ -179,6 +196,8 @@ class AuthController(
             throw ResponseStatusException(HttpStatus.CONFLICT, "Phone already registered to another account")
         }
         val updated = users.save(current.copy(phone = req.phone, zipcode = req.zipcode))
+        // Members who paid before giving a zipcode (the Substack path) are checked now.
+        possibleBots.check(updated)
         return UserDto.from(updated)
     }
 

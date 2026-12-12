@@ -145,6 +145,7 @@ class AccountDeletion(
             "delete from candidate_responses where user_id = ?",
             "delete from ballot_responses where user_id = ?",
             "delete from magic_link_tokens where user_id = ?",
+            "delete from possible_bot_flags where user_id = ?",
             "delete from role_assignments where user_id = ?",
             "delete from creator_requests where user_id = ?",
             "delete from admin_requests where user_id = ?",

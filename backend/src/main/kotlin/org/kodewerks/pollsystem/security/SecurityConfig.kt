@@ -58,6 +58,7 @@ class SecurityConfig(
                     "/api/auth/status",
                     "/api/auth/demo-sign-in",
                     "/api/auth/register-checkout",
+                    "/api/auth/turnstile",
                     "/webhooks/stripe",
                     "/webhooks/stripe-substack",
                     "/webhooks/substack",

@@ -83,6 +83,11 @@ app:
   magic-link:
     ttl-minutes: 15
     base-url: ${APP_BASE_URL:http://localhost:3000}
+  # Cloudflare Turnstile bot check on sign-in emails and registration
+  # (2026-12-11). Both empty by default: the check is off.
+  turnstile:
+    site-key: ${TURNSTILE_SITE_KEY:}
+    secret-key: ${TURNSTILE_SECRET_KEY:}
   stripe:
     webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
     tolerance-seconds: 300

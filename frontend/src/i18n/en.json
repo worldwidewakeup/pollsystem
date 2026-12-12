@@ -950,7 +950,9 @@
         "saved": "Saved. The maps now use this cycle.",
         "error": "Couldn't save the election cycle",
         "unavailable": "The election cycle couldn't be loaded."
-      }
+      },
+      "linksPossibleBotsTitle": "Possible bots",
+      "linksPossibleBotsDesc": "Members whose card is billed in a different state from their registration zipcode."
     },
     "adminRequests": {
       "heading": "Admin Requests",
@@ -1126,6 +1128,19 @@
       "invalidJson": "Invalid JSON",
       "saveFailed": "Save failed",
       "loadFailed": "Failed to load poll types"
+    },
+    "possibleBots": {
+      "title": "Possible bots",
+      "intro": "Members whose card is billed in a different state from the zipcode they registered with. They're only flagged here: they register and vote as usual.",
+      "chartHeading": "Flagged in the last 30 days",
+      "chartTotal": "{n} in the last 30 days",
+      "none": "No accounts have been flagged.",
+      "colDate": "Date",
+      "colBilling": "Card billing zipcode",
+      "colRegistration": "Registration zipcode",
+      "colPhone": "Phone",
+      "colEmail": "Email",
+      "loadError": "Couldn't load the report."
     }
   },
   "billing": {
@@ -1242,7 +1257,9 @@
   "forms": {
     "phoneInvalid": "Please check your phone number: use digits, and optionally + ( ) - or spaces, e.g. (401) 992-4938.",
     "zipcodeInvalid": "Please enter a 5-digit zipcode, e.g. 98264.",
-    "ageRequired": "Please confirm you're 13 or older."
+    "ageRequired": "Please confirm you're 13 or older.",
+    "botCheckWaiting": "Checking that you're not a bot…",
+    "botCheckFailed": "The bot check didn't pass. Please try again."
   },
   "demo": {
     "notice": "You're using the BallotBox demo account. It ends {time}, and everything done in it is deleted then."

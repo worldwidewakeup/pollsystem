@@ -4,6 +4,9 @@ import { createTestingPinia } from '@pinia/testing'
 import { useAuthStore } from '@/stores/auth'
 import RegisterView from './RegisterView.vue'
 
+// The bot-check widget asks the backend for its key: keep tests offline.
+vi.mock('axios')
+
 function mountView() {
   return mount(RegisterView, {
     global: { plugins: [createTestingPinia({ createSpy: vi.fn })], stubs: { 'router-link': true, 'i18n-t': true } }

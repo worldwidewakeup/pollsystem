@@ -14,6 +14,8 @@ export interface RegisterCheckoutRequest {
   zipcode: string
   /** "I'm 13 or older" ticked (Terms: minimum age 13). */
   ageConfirmed: boolean
+  /** Cloudflare Turnstile token, when the bot check is on. */
+  turnstileToken?: string
 }
 
 export const useAuthStore = defineStore('auth', () => {

@@ -743,7 +743,9 @@
         "saved": "已保存。地图现在使用此周期。",
         "error": "无法保存选举周期",
         "unavailable": "无法载入选举周期。"
-      }
+      },
+      "linksPossibleBotsTitle": "疑似机器人",
+      "linksPossibleBotsDesc": "银行卡账单所在州与注册邮编所在州不同的会员。"
     },
     "adminRequests": {
       "heading": "管理员申请",
@@ -825,6 +827,19 @@
       "invalidJson": "无效的 JSON",
       "saveFailed": "保存失败",
       "loadFailed": "加载投票类型失败"
+    },
+    "possibleBots": {
+      "title": "疑似机器人",
+      "intro": "银行卡账单所在州与其注册邮编所在州不同的会员。这里只做标记：他们照常注册和投票。",
+      "chartHeading": "过去 30 天的标记数",
+      "chartTotal": "过去 30 天共 {n} 个",
+      "none": "没有被标记的账户。",
+      "colDate": "日期",
+      "colBilling": "银行卡账单邮编",
+      "colRegistration": "注册邮编",
+      "colPhone": "电话",
+      "colEmail": "电子邮件",
+      "loadError": "无法加载报告。"
     }
   },
   "manual": {
@@ -915,7 +930,9 @@
   "forms": {
     "phoneInvalid": "请检查电话号码：使用数字，可加 + ( ) - 或空格，例如 (401) 992-4938。",
     "zipcodeInvalid": "请输入 5 位邮编，例如 98264。",
-    "ageRequired": "请确认你已年满 13 岁。"
+    "ageRequired": "请确认你已年满 13 岁。",
+    "botCheckWaiting": "正在确认您不是机器人…",
+    "botCheckFailed": "机器人验证未通过，请重试。"
   },
   "demo": {
     "notice": "您正在使用 BallotBox 演示账户。它将于 {time} 结束，届时其中的所有操作都会被删除。"

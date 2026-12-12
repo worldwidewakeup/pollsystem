@@ -743,7 +743,9 @@
         "saved": "Salvo. Os mapas agora usam este ciclo.",
         "error": "Não foi possível salvar o ciclo eleitoral",
         "unavailable": "Não foi possível carregar o ciclo eleitoral."
-      }
+      },
+      "linksPossibleBotsTitle": "Possíveis robôs",
+      "linksPossibleBotsDesc": "Membros cujo cartão é cobrado em um estado diferente do CEP de cadastro."
     },
     "adminRequests": {
       "heading": "Solicitações de Admin",
@@ -825,6 +827,19 @@
       "invalidJson": "JSON inválido",
       "saveFailed": "Falha ao salvar",
       "loadFailed": "Falha ao carregar tipos de enquete"
+    },
+    "possibleBots": {
+      "title": "Possíveis robôs",
+      "intro": "Membros cujo cartão é cobrado em um estado diferente do CEP com que se cadastraram. Eles só são marcados aqui: cadastram-se e votam normalmente.",
+      "chartHeading": "Marcados nos últimos 30 dias",
+      "chartTotal": "{n} nos últimos 30 dias",
+      "none": "Nenhuma conta foi marcada.",
+      "colDate": "Data",
+      "colBilling": "CEP de cobrança do cartão",
+      "colRegistration": "CEP de cadastro",
+      "colPhone": "Telefone",
+      "colEmail": "E-mail",
+      "loadError": "Não foi possível carregar o relatório."
     }
   },
   "manual": {
@@ -915,7 +930,9 @@
   "forms": {
     "phoneInvalid": "Verifique seu telefone: use dígitos e, se quiser, + ( ) - ou espaços, ex.: (401) 992-4938.",
     "zipcodeInvalid": "Digite um CEP de 5 dígitos, ex.: 98264.",
-    "ageRequired": "Confirme que você tem 13 anos ou mais."
+    "ageRequired": "Confirme que você tem 13 anos ou mais.",
+    "botCheckWaiting": "Verificando se você não é um robô…",
+    "botCheckFailed": "A verificação contra robôs não passou. Tente novamente."
   },
   "demo": {
     "notice": "Você está usando a conta de demonstração do BallotBox. Ela termina {time}, e tudo feito nela é apagado então."

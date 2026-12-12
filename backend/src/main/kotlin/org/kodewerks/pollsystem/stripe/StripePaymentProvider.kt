@@ -215,7 +215,10 @@ class StripePaymentProvider(
      * gives the same fingerprint on every account. Null if billing is
      * unconfigured, the lookup fails, or it isn't a card.
      */
-    fun cardFingerprint(subscriptionId: String): String? {
+    /** The card a subscription is paid with: its fingerprint and billing zip, each null if unknown. */
+    data class PaymentCard(val fingerprint: String?, val billingZipcode: String?)
+
+    fun paymentCard(subscriptionId: String): PaymentCard? {
         if (props.apiKey.isBlank() || subscriptionId.isBlank()) return null
         return try {
             val sub = client().subscriptions().retrieve(
@@ -223,8 +226,11 @@ class StripePaymentProvider(
                 com.stripe.param.SubscriptionRetrieveParams.builder().addExpand("default_payment_method").build()
             )
             val raw = sub.lastResponse?.body() ?: return null
-            objectMapper.readTree(raw).path("default_payment_method").path("card").path("fingerprint")
-                .asText("").takeIf { it.isNotBlank() }
+            val pm = objectMapper.readTree(raw).path("default_payment_method")
+            PaymentCard(
+                fingerprint = pm.path("card").path("fingerprint").asText("").takeIf { it.isNotBlank() },
+                billingZipcode = pm.path("billing_details").path("address").path("postal_code").asText("").takeIf { it.isNotBlank() }
+            )
         } catch (e: StripeException) {
             log.warn("Could not retrieve subscription {} for its card: {}", subscriptionId, e.message)
             null

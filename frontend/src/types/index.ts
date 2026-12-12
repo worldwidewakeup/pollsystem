@@ -263,6 +263,8 @@ export interface MagicLinkRequest {
   email: string
   phone?: string
   zipcode?: string
+  /** Cloudflare Turnstile token, when the bot check is on. */
+  turnstileToken?: string
 }
 
 export interface MagicLinkRedeemRequest {

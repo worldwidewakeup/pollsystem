@@ -743,7 +743,9 @@
         "saved": "Gespeichert. Die Karten nutzen jetzt diesen Zyklus.",
         "error": "Der Wahlzyklus konnte nicht gespeichert werden",
         "unavailable": "Der Wahlzyklus konnte nicht geladen werden."
-      }
+      },
+      "linksPossibleBotsTitle": "Mögliche Bots",
+      "linksPossibleBotsDesc": "Mitglieder, deren Karte in einem anderen Bundesstaat abgerechnet wird als ihre Registrierungs-Postleitzahl."
     },
     "adminRequests": {
       "heading": "Admin-Anfragen",
@@ -825,6 +827,19 @@
       "invalidJson": "Ungültiges JSON",
       "saveFailed": "Speichern fehlgeschlagen",
       "loadFailed": "Umfragetypen konnten nicht geladen werden"
+    },
+    "possibleBots": {
+      "title": "Mögliche Bots",
+      "intro": "Mitglieder, deren Karte in einem anderen Bundesstaat abgerechnet wird als die Postleitzahl, mit der sie sich registriert haben. Sie werden hier nur markiert: Sie registrieren sich und stimmen wie gewohnt ab.",
+      "chartHeading": "Markiert in den letzten 30 Tagen",
+      "chartTotal": "{n} in den letzten 30 Tagen",
+      "none": "Es wurden keine Konten markiert.",
+      "colDate": "Datum",
+      "colBilling": "Rechnungs-Postleitzahl der Karte",
+      "colRegistration": "Registrierungs-Postleitzahl",
+      "colPhone": "Telefon",
+      "colEmail": "E-Mail",
+      "loadError": "Der Bericht konnte nicht geladen werden."
     }
   },
   "manual": {
@@ -915,7 +930,9 @@
   "forms": {
     "phoneInvalid": "Bitte prüfen Sie Ihre Telefonnummer: Ziffern, optional + ( ) - oder Leerzeichen, z. B. (401) 992-4938.",
     "zipcodeInvalid": "Bitte geben Sie eine 5-stellige Postleitzahl ein, z. B. 98264.",
-    "ageRequired": "Bitte bestätigen Sie, dass Sie 13 Jahre oder älter sind."
+    "ageRequired": "Bitte bestätigen Sie, dass Sie 13 Jahre oder älter sind.",
+    "botCheckWaiting": "Wir prüfen, dass Sie kein Bot sind…",
+    "botCheckFailed": "Die Bot-Prüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
   },
   "demo": {
     "notice": "Sie verwenden das BallotBox-Demokonto. Es endet {time}, und alles darin Getane wird dann gelöscht."

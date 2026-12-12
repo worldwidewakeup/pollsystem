@@ -49,6 +49,10 @@ data class User(
     @Column(name = "card_fingerprint", length = 64)
     val cardFingerprint: String? = null,
 
+    /** The billing zip of the card the membership was paid with (V54), for the possible-bot check. */
+    @Column(name = "billing_zipcode", length = 10)
+    val billingZipcode: String? = null,
+
     /** Set only on the demo account (V42): when it ends and is deleted. */
     @Column(name = "demo_until")
     val demoUntil: Instant? = null,

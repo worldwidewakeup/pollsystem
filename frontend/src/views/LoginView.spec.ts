@@ -10,6 +10,9 @@ const { pushMock, replaceMock, routeQuery } = vi.hoisted(() => ({
   routeQuery: { value: {} as Record<string, string> }
 }))
 
+// The bot-check widget asks the backend for its key: keep tests offline.
+vi.mock('axios')
+
 vi.mock('vue-router', () => ({
   useRouter: () => ({ push: pushMock, replace: replaceMock }),
   useRoute: () => ({ query: routeQuery.value })
@@ -95,6 +98,21 @@ describe('LoginView (magic-link)', () => {
     await flushPromises()
 
     expect(wrapper.text()).toContain("don't have an account for that email")
+  })
+
+  it('a failed bot check says so, not "no account"', async () => {
+    const wrapper = mountLogin()
+    const auth = useAuthStore()
+    vi.mocked(auth.requestMagicLink).mockRejectedValueOnce({
+      response: { status: 400, data: { message: "The bot check didn't pass. Please try again." } }
+    })
+
+    await wrapper.find('input[type="email"]').setValue('someone@test.local')
+    await wrapper.find('form').trigger('submit.prevent')
+    await flushPromises()
+
+    expect(wrapper.text()).toContain("The bot check didn't pass")
+    expect(wrapper.text()).not.toContain("don't have an account")
   })
 
   it('falls back to a generic message on other errors', async () => {

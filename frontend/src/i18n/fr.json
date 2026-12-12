@@ -788,7 +788,9 @@
         "saved": "Enregistré. Les cartes utilisent maintenant ce cycle.",
         "error": "Impossible d'enregistrer le cycle électoral",
         "unavailable": "Le cycle électoral n'a pas pu être chargé."
-      }
+      },
+      "linksPossibleBotsTitle": "Robots possibles",
+      "linksPossibleBotsDesc": "Membres dont la carte est facturée dans un autre État que celui de leur code postal d'inscription."
     },
     "adminRequests": {
       "heading": "Demandes d'Admin",
@@ -870,6 +872,19 @@
       "invalidJson": "JSON invalide",
       "saveFailed": "Échec de l'enregistrement",
       "loadFailed": "Échec du chargement des types de sondage"
+    },
+    "possibleBots": {
+      "title": "Robots possibles",
+      "intro": "Membres dont la carte est facturée dans un autre État que celui du code postal utilisé à l'inscription. Ils sont seulement signalés ici : ils s'inscrivent et votent normalement.",
+      "chartHeading": "Signalés ces 30 derniers jours",
+      "chartTotal": "{n} ces 30 derniers jours",
+      "none": "Aucun compte n'a été signalé.",
+      "colDate": "Date",
+      "colBilling": "Code postal de facturation",
+      "colRegistration": "Code postal d'inscription",
+      "colPhone": "Téléphone",
+      "colEmail": "E-mail",
+      "loadError": "Impossible de charger le rapport."
     }
   },
   "manual": {
@@ -968,7 +983,9 @@
   "forms": {
     "phoneInvalid": "Vérifiez votre numéro de téléphone : des chiffres, et éventuellement + ( ) - ou des espaces, p. ex. (401) 992-4938.",
     "zipcodeInvalid": "Saisissez un code postal à 5 chiffres, p. ex. 98264.",
-    "ageRequired": "Veuillez confirmer que vous avez 13 ans ou plus."
+    "ageRequired": "Veuillez confirmer que vous avez 13 ans ou plus.",
+    "botCheckWaiting": "Vérification que vous n'êtes pas un robot…",
+    "botCheckFailed": "La vérification anti-robot a échoué. Veuillez réessayer."
   },
   "demo": {
     "notice": "Vous utilisez le compte de démonstration BallotBox. Il prend fin {time}, et tout ce qui y est fait est alors supprimé."

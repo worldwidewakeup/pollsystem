@@ -743,7 +743,9 @@
         "saved": "Guardado. Los mapas usan ahora este ciclo.",
         "error": "No se pudo guardar el ciclo electoral",
         "unavailable": "No se pudo cargar el ciclo electoral."
-      }
+      },
+      "linksPossibleBotsTitle": "Posibles bots",
+      "linksPossibleBotsDesc": "Miembros cuya tarjeta se factura en un estado distinto al de su código postal de registro."
     },
     "adminRequests": {
       "heading": "Solicitudes de Admin",
@@ -825,6 +827,19 @@
       "invalidJson": "JSON no válido",
       "saveFailed": "Error al guardar",
       "loadFailed": "Error al cargar los tipos de encuesta"
+    },
+    "possibleBots": {
+      "title": "Posibles bots",
+      "intro": "Miembros cuya tarjeta se factura en un estado distinto al del código postal con el que se registraron. Solo se marcan aquí: se registran y votan con normalidad.",
+      "chartHeading": "Marcados en los últimos 30 días",
+      "chartTotal": "{n} en los últimos 30 días",
+      "none": "No se ha marcado ninguna cuenta.",
+      "colDate": "Fecha",
+      "colBilling": "Código postal de facturación",
+      "colRegistration": "Código postal de registro",
+      "colPhone": "Teléfono",
+      "colEmail": "Correo",
+      "loadError": "No se pudo cargar el informe."
     }
   },
   "manual": {
@@ -915,7 +930,9 @@
   "forms": {
     "phoneInvalid": "Revisa tu número de teléfono: usa dígitos y, si quieres, + ( ) - o espacios, p. ej. (401) 992-4938.",
     "zipcodeInvalid": "Introduce un código postal de 5 dígitos, p. ej. 98264.",
-    "ageRequired": "Confirma que tienes 13 años o más."
+    "ageRequired": "Confirma que tienes 13 años o más.",
+    "botCheckWaiting": "Comprobando que no eres un bot…",
+    "botCheckFailed": "La comprobación antibots no se superó. Inténtalo de nuevo."
   },
   "demo": {
     "notice": "Está usando la cuenta de demostración de BallotBox. Termina {time} y todo lo hecho en ella se borra entonces."

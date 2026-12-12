@@ -743,7 +743,9 @@
         "saved": "Salvato. Le mappe ora usano questo ciclo.",
         "error": "Impossibile salvare il ciclo elettorale",
         "unavailable": "Impossibile caricare il ciclo elettorale."
-      }
+      },
+      "linksPossibleBotsTitle": "Possibili bot",
+      "linksPossibleBotsDesc": "Membri la cui carta è fatturata in uno stato diverso da quello del CAP di registrazione."
     },
     "adminRequests": {
       "heading": "Richieste Admin",
@@ -825,6 +827,19 @@
       "invalidJson": "JSON non valido",
       "saveFailed": "Salvataggio non riuscito",
       "loadFailed": "Impossibile caricare i tipi di sondaggio"
+    },
+    "possibleBots": {
+      "title": "Possibili bot",
+      "intro": "Membri la cui carta è fatturata in uno stato diverso da quello del CAP con cui si sono registrati. Sono solo segnalati qui: si registrano e votano normalmente.",
+      "chartHeading": "Segnalati negli ultimi 30 giorni",
+      "chartTotal": "{n} negli ultimi 30 giorni",
+      "none": "Nessun account è stato segnalato.",
+      "colDate": "Data",
+      "colBilling": "CAP di fatturazione della carta",
+      "colRegistration": "CAP di registrazione",
+      "colPhone": "Telefono",
+      "colEmail": "Email",
+      "loadError": "Impossibile caricare il report."
     }
   },
   "manual": {
@@ -915,7 +930,9 @@
   "forms": {
     "phoneInvalid": "Controlla il numero di telefono: usa cifre e, se vuoi, + ( ) - o spazi, ad es. (401) 992-4938.",
     "zipcodeInvalid": "Inserisci un CAP di 5 cifre, ad es. 98264.",
-    "ageRequired": "Conferma di avere 13 anni o più."
+    "ageRequired": "Conferma di avere 13 anni o più.",
+    "botCheckWaiting": "Verifica che tu non sia un bot…",
+    "botCheckFailed": "Il controllo anti-bot non è stato superato. Riprova."
   },
   "demo": {
     "notice": "Stai usando l'account demo di BallotBox. Termina {time} e tutto ciò che vi è stato fatto viene allora eliminato."

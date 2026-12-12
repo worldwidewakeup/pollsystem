@@ -38,6 +38,8 @@ suite. Spec names follow `{actor}-{process}`; see `docs/TESTING-E2E.md`._
 | Ballot Measure | Creator | ✅ `BallotMeasure*Test` | ✅ create: `creator-creates-ballot-measure`; respond: `user-answers-election-and-measure`; results: `viewer-searches-views-results` | — | |
 | Referendum | Creator | ✅ `ReferendumTest` | ✅ `creator-creates-referendum` (build, publish, copy onto an election, resident votes, outsider refused) | — | Type 4: own area, residents only |
 | Results by place (map) | Viewer | ✅ `RespondentMapTest`, `RespondentMapFoldTest` | ✅ `viewer-reads-results-map` | — | Votes by party per state/county; Number / Percent / Locations; replaced the results Finder |
+| Bot check (Turnstile) on sign-in + register | Viewer | ✅ `TurnstileVerifierTest` (stubbed Cloudflare) | ➖ off in e2e (no keys); checked once by hand with Cloudflare's test keys | P3 | Unit: `TurnstileWidget.spec`, `LoginView.spec` |
+| Possible bots (billing state ≠ registration state) | Super | ✅ `PossibleBotCheckTest` (incl. the Stripe checkout webhook) | ❌ needs a real Stripe billing zip; the mock provider has none | P3 | Report: `PossibleBotsView.spec` |
 | Generate Respondent Link | Creator | — **not built** | — | — | UML-only; see "Unbuilt use case" below |
 | Submit Admin Request | Creator | ✅ `AdminRequestServiceTest` | ❌ | P3 | |
 | Approve Creator | Admin | ✅ `AdminCreatorRequestsTest` | ✅ `admin-approves-creator` | — | Request → routed admin approves → creator email → wizard opens |

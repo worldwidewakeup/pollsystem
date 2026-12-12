@@ -39,7 +39,8 @@ class StripeWebhookService(
     private val magicLinks: MagicLinkService,
     private val emailer: MagicLinkEmailer,
     private val stripe: StripePaymentProvider,
-    private val mail: org.kodewerks.pollsystem.email.EmailService
+    private val mail: org.kodewerks.pollsystem.email.EmailService,
+    private val possibleBots: org.kodewerks.pollsystem.auth.PossibleBotCheck
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
 
@@ -85,7 +86,12 @@ class StripeWebhookService(
         val periodEnd = subscriptionId?.let { stripe.currentPeriodEnd(it) }
         // The card paid with: another account on the same card is flagged for
         // review (super Manage users), not refused, since a household may share one.
-        val card = subscriptionId?.let { stripe.cardFingerprint(it) }
+        val paid = subscriptionId?.let { stripe.paymentCard(it) }
+        val card = paid?.fingerprint
+        // The billing zip, for the possible-bot check (V54): Checkout's own
+        // record of the address first, else the card's billing details.
+        val billingZip = data.path("customer_details").path("address").path("postal_code").asText("")
+            .takeIf { it.isNotBlank() } ?: paid?.billingZipcode
         if (card != null) {
             val others = users.findByCardFingerprint(card).filter { !it.email.equals(email, ignoreCase = true) }
             if (others.isNotEmpty()) log.warn("Checkout by {} uses a card already on {} other account(s)", email, others.size)
@@ -100,13 +106,15 @@ class StripeWebhookService(
             // A re-subscribing lapsed VIEWER comes back as USER (they re-apply
             // for any former creator/admin role); an active USER+ keeps its level.
             val access = if (existing.access == AccessLevel.VIEWER) AccessLevel.USER else existing.access
-            users.save(existing.copy(
+            val saved = users.save(existing.copy(
                 stripeCustomerId = customerId ?: existing.stripeCustomerId,
                 stripeSubscriptionId = subscriptionId ?: existing.stripeSubscriptionId,
                 access = access,
                 paidUntil = periodEnd ?: existing.paidUntil,
-                cardFingerprint = card ?: existing.cardFingerprint
+                cardFingerprint = card ?: existing.cardFingerprint,
+                billingZipcode = billingZip ?: existing.billingZipcode
             ))
+            possibleBots.check(saved)
             return
         }
 
@@ -139,9 +147,11 @@ class StripeWebhookService(
                 stripeCustomerId = customerId,
                 stripeSubscriptionId = subscriptionId,
                 paidUntil = periodEnd,
-                cardFingerprint = card
+                cardFingerprint = card,
+                billingZipcode = billingZip
             )
         )
+        possibleBots.check(provisioned)
         val signIn = magicLinks.issueToken(provisioned)
         emailer.send(provisioned, signIn)
         log.info("Provisioned paid user {} from checkout and emailed a magic link", email)

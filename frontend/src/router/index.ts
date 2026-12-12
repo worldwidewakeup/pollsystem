@@ -211,6 +211,12 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, minAccess: AccessLevel.SUPER }
   },
   {
+    path: '/super/possible-bots',
+    name: 'PossibleBots',
+    component: () => import('@/views/super/PossibleBotsView.vue'),
+    meta: { requiresAuth: true, minAccess: AccessLevel.SUPER }
+  },
+  {
     path: '/super/manage-users',
     name: 'ManageUsers',
     component: () => import('@/views/super/ManageUsersView.vue'),

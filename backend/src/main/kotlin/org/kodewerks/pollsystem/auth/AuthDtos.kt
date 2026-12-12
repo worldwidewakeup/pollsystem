@@ -17,7 +17,9 @@ import java.time.Instant
 data class MagicLinkRequest(
     @field:Email @field:NotBlank val email: String,
     @field:Pattern(regexp = "^[0-9+\\-() ]{7,20}$") val phone: String? = null,
-    @field:Pattern(regexp = "^[0-9]{5}$") val zipcode: String? = null
+    @field:Pattern(regexp = "^[0-9]{5}$") val zipcode: String? = null,
+    /** Cloudflare Turnstile token, when the bot check is on. */
+    val turnstileToken: String? = null
 )
 
 /** Sign in with the 6-digit code from a sign-in email; spaces are ignored. */
@@ -40,7 +42,9 @@ data class GuestCheckoutRequest(
     @field:Pattern(regexp = "^[0-9+\\-() ]{7,20}$") @field:NotBlank val phone: String,
     @field:Pattern(regexp = "^[0-9]{5}$") @field:NotBlank val zipcode: String,
     /** "I'm 13 or older" ticked on the sign-up form (Terms: minimum age 13, COPPA). */
-    @field:AssertTrue val ageConfirmed: Boolean = false
+    @field:AssertTrue val ageConfirmed: Boolean = false,
+    /** Cloudflare Turnstile token, when the bot check is on. */
+    val turnstileToken: String? = null
 )
 
 /** Email lookup for the login screen's routing decision. */

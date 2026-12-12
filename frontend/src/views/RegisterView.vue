@@ -2,6 +2,7 @@
 import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
+import TurnstileWidget from '@/components/TurnstileWidget.vue'
 import { cleanEmail, cleanPhone, cleanZipcode, PHONE_OK, ZIPCODE_OK } from '@/utils/cleanInput'
 
 const { t } = useI18n()
@@ -16,6 +17,10 @@ const form = reactive({
 const error = ref<string | null>(null)
 const emailTaken = ref(false)
 const submitting = ref(false)
+// The bot check (Turnstile): its token, and whether it's on.
+const botToken = ref('')
+const botNeeded = ref(false)
+const bot = ref<InstanceType<typeof TurnstileWidget> | null>(null)
 
 async function onSubmit() {
   error.value = null
@@ -37,7 +42,8 @@ async function onSubmit() {
       email: form.email,
       phone: form.phone,
       zipcode: form.zipcode,
-      ageConfirmed: form.ageConfirmed
+      ageConfirmed: form.ageConfirmed,
+      turnstileToken: botToken.value || undefined
     })
     window.location.href = url
   } catch (e: any) {
@@ -48,11 +54,14 @@ async function onSubmit() {
       error.value = t('register.errorEmailTaken')
     } else if (status === 409) {
       error.value = t('register.errorPhoneTaken')
+    } else if (status === 400 && msg?.includes('bot check')) {
+      error.value = t('forms.botCheckFailed')
     } else if (status === 400) {
       error.value = msg ?? t('register.errorInvalid')
     } else {
       error.value = t('register.errorGeneric')
     }
+    bot.value?.reset()
     submitting.value = false
   }
 }
@@ -118,9 +127,13 @@ async function onSubmit() {
         <template #terms><router-link to="/legal/terms" class="underline" target="_blank">{{ $t('legal.terms') }}</router-link></template>
         <template #privacy><router-link to="/legal/privacy" class="underline" target="_blank">{{ $t('legal.privacy') }}</router-link></template>
       </i18n-t>
+      <TurnstileWidget ref="bot" v-model="botToken" @needed="botNeeded = $event" />
+      <p v-if="botNeeded && !botToken" class="m-0 text-center text-xs text-slate-500" data-test="bot-check-waiting">
+        {{ $t('forms.botCheckWaiting') }}
+      </p>
       <button
         type="submit"
-        :disabled="submitting"
+        :disabled="submitting || (botNeeded && !botToken)"
         class="rounded bg-emerald-600 px-4 py-2 text-base font-semibold text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {{ submitting ? $t('register.submittingButton') : $t('register.submitButton') }}

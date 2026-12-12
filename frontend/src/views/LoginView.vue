@@ -3,6 +3,7 @@ import { reactive, ref, onMounted, onUnmounted, defineAsyncComponent } from 'vue
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import TurnstileWidget from '@/components/TurnstileWidget.vue'
 import SignInCodeForm from '@/components/SignInCodeForm.vue'
 
 const { t } = useI18n()
@@ -61,6 +62,10 @@ const sentTo = ref<string | null>(null)
 // True when the account exists but its membership has lapsed — we still email a
 // sign-in link, and note that they can renew once signed in.
 const lapsed = ref(false)
+// The bot check (Turnstile): its token, and whether it's on.
+const botToken = ref('')
+const botNeeded = ref(false)
+const bot = ref<InstanceType<typeof TurnstileWidget> | null>(null)
 
 async function onSubmit() {
   error.value = null
@@ -80,16 +85,20 @@ async function onSubmit() {
       return
     }
     lapsed.value = status === 'LAPSED'
-    await auth.requestMagicLink({ email: form.email })
+    await auth.requestMagicLink({ email: form.email, turnstileToken: botToken.value || undefined })
     sentTo.value = form.email
   } catch (e: any) {
     const status = e?.response?.status
-    if (status === 400 || status === 404) {
+    const msg: string = e?.response?.data?.message ?? ''
+    if (status === 400 && msg.includes('bot check')) {
+      error.value = t('forms.botCheckFailed')
+    } else if (status === 400 || status === 404) {
       error.value = t('login.errorNoAccount')
     } else {
       error.value = e?.response?.data?.message ?? t('login.errorGeneric')
     }
   } finally {
+    bot.value?.reset()
     submitting.value = false
   }
 }
@@ -139,9 +148,13 @@ async function onSubmit() {
         />
       </label>
       <p v-if="error" class="text-sm text-red-700">{{ error }}</p>
+      <TurnstileWidget ref="bot" v-model="botToken" @needed="botNeeded = $event" />
+      <p v-if="botNeeded && !botToken" class="m-0 text-center text-xs text-slate-500" data-test="bot-check-waiting">
+        {{ $t('forms.botCheckWaiting') }}
+      </p>
       <button
         type="submit"
-        :disabled="submitting"
+        :disabled="submitting || (botNeeded && !botToken)"
         class="rounded bg-slate-800 px-4 py-2 text-base text-white hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {{ submitting ? $t('login.submittingButton') : $t('login.submitButton') }}

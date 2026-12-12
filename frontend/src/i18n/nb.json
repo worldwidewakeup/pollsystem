@@ -788,7 +788,9 @@
         "saved": "Lagret. Kartene bruker nå denne syklusen.",
         "error": "Kunne ikke lagre valgsyklusen",
         "unavailable": "Valgsyklusen kunne ikke lastes inn."
-      }
+      },
+      "linksPossibleBotsTitle": "Mulige boter",
+      "linksPossibleBotsDesc": "Medlemmer der kortet faktureres i en annen delstat enn registreringspostnummeret."
     },
     "adminRequests": {
       "heading": "Admin-søknader",
@@ -870,6 +872,19 @@
       "invalidJson": "Ugyldig JSON",
       "saveFailed": "Lagring mislyktes",
       "loadFailed": "Kunne ikke laste avstemningstyper"
+    },
+    "possibleBots": {
+      "title": "Mulige boter",
+      "intro": "Medlemmer der kortet faktureres i en annen delstat enn postnummeret de registrerte seg med. De blir bare merket her: de registrerer seg og stemmer som vanlig.",
+      "chartHeading": "Merket de siste 30 dagene",
+      "chartTotal": "{n} de siste 30 dagene",
+      "none": "Ingen kontoer er merket.",
+      "colDate": "Dato",
+      "colBilling": "Kortets fakturapostnummer",
+      "colRegistration": "Registreringspostnummer",
+      "colPhone": "Telefon",
+      "colEmail": "E-post",
+      "loadError": "Kunne ikke laste rapporten."
     }
   },
   "manual": {
@@ -968,7 +983,9 @@
   "forms": {
     "phoneInvalid": "Sjekk telefonnummeret: bruk sifre, og eventuelt + ( ) - eller mellomrom, f.eks. (401) 992-4938.",
     "zipcodeInvalid": "Skriv inn et femsifret postnummer, f.eks. 98264.",
-    "ageRequired": "Bekreft at du er 13 år eller eldre."
+    "ageRequired": "Bekreft at du er 13 år eller eldre.",
+    "botCheckWaiting": "Sjekker at du ikke er en bot…",
+    "botCheckFailed": "Bot-sjekken ble ikke bestått. Prøv igjen."
   },
   "demo": {
     "notice": "Du bruker demokontoen til BallotBox. Den avsluttes {time}, og alt som er gjort i den slettes da."

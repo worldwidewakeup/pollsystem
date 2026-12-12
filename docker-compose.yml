@@ -66,6 +66,11 @@ services:
       APP_BASE_URL: http://localhost:3000
       # Dev-only secret; deployed environments set a real one via Fly secrets.
       JWT_SECRET: local-dev-secret-not-for-production
+      # Cloudflare Turnstile bot check: off unless both are set in your shell.
+      # Cloudflare's always-pass test keys work locally:
+      # TURNSTILE_SITE_KEY=1x00000000000000000000AA TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
       # Cap the JVM heap so the backend can't balloon under the image's
       # MaxRAMPercentage against the shared Docker Desktop VM (guards against the
       # earlier OOM-kills). An explicit -Xmx overrides MaxRAMPercentage.
